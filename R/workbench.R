@@ -9,10 +9,15 @@
 #' R), shows the stage tracker, and lets you record decisions about flags.
 #' The Knowledge graph tab draws and checks a graph of concepts, prerequisites
 #' and items (an example or an uploaded Q-matrix) and fits the confirmatory
-#' model it implies to the data. Every step is written into an R script you can download,
+#' model it implies to the data. The Agents tab starts an agent crew
+#' ([run_crew()]) that drafts a blueprint, writes and checks items and
+#' prepares human review, and shows each checkpoint so you can approve,
+#' reject items or stop the crew. Every step is written into an R script you can download,
 #' so the analysis is reproducible and a good way to learn the R code.
 #'
 #' @param data optional data frame of item responses to start with.
+#' @param pipeline optional pipeline from [mv_pipeline()] to open in the
+#'   Pipeline and Agents tabs, for example one waiting at a crew checkpoint.
 #' @param ... passed to [shiny::runApp()] (e.g. `launch.browser`, `port`).
 #' @return Runs the app; returns nothing useful.
 #' @examples
@@ -21,14 +26,15 @@
 #'   launch_workbench(expand.table(LSAT7))
 #' }
 #' @export
-launch_workbench <- function(data = NULL, ...) {
-  shiny::runApp(workbench_app(data), ...)
+launch_workbench <- function(data = NULL, pipeline = NULL, ...) {
+  shiny::runApp(workbench_app(data, pipeline), ...)
 }
 
 #' @rdname launch_workbench
 #' @export
-workbench_app <- function(data = NULL) {
-  shiny::shinyApp(workbench_ui(), workbench_server(data))
+workbench_app <- function(data = NULL, pipeline = NULL) {
+  if (!is.null(pipeline)) check_pipeline(pipeline)
+  shiny::shinyApp(workbench_ui(), workbench_server(data, pipeline))
 }
 
 example_datasets <- function() {
@@ -229,18 +235,20 @@ workbench_ui <- function() {
       card("Model", shiny::uiOutput("kg_fit_msg"), DT::DTOutput("kg_fit_tab"),
            shiny::verbatimTextOutput("kg_fcor")),
       card("Knowledge graph code", shiny::verbatimTextOutput("kg_code")))),
+    wb_crew_ui(card),
     bslib::nav_spacer(),
     bslib::nav_item(shiny::tags$a("mirt docs", href = "https://philchalmers.github.io/mirt/",
                                   target = "_blank"))
   )
 }
 
-workbench_server <- function(init_data = NULL) {
+workbench_server <- function(init_data = NULL, init_pipeline = NULL) {
   function(input, output, session) {
     rv <- shiny::reactiveValues(model = NULL, sel = NULL, rt = NULL, rt_data = NULL,
                                 fit_code = NULL, rt_code = NULL, error = NULL,
-                                pipe = NULL, pipe_msg = NULL, pipe_data_code = NULL,
-                                kg_fit = NULL)
+                                pipe = init_pipeline, pipe_msg = NULL, pipe_data_code = NULL,
+                                kg_fit = NULL, crew_msg = NULL)
+    wb_crew_server(input, output, session, rv)
 
     raw <- shiny::reactive({
       if (!is.null(init_data) && input$source == "example") {
