@@ -230,34 +230,3 @@ test_that("agent_project and mv_agent_init set up a folder", {
   expect_error(mv_mcp_config(NULL, client = "claude-desktop", mode = "analysis"), "NULL")
 })
 
-test_that("the plugin files are consistent with the server", {
-  root <- testthat::test_path("..", "..")
-  plugin <- file.path(root, "claude-plugin")
-  skip_if_not(dir.exists(plugin))  # not in the built package
-  # the plugin directory only accepts Markdown, text, JSON, YAML and images,
-  # and no MCP server that runs on the user's computer: the server is
-  # connected separately (see the setup skill)
-  files <- list.files(plugin, recursive = TRUE, all.files = TRUE)
-  expect_true(all(grepl("\\.(md|json|png)$", files)), info = paste(files, collapse = ", "))
-  expect_false(file.exists(file.path(plugin, ".mcp.json")))
-  for (f in files) expect_false(startsWith(readLines(file.path(plugin, f), n = 1L, warn = FALSE)[1] %||% "", "#!"), info = f)
-  manifest0 <- jsonlite::read_json(file.path(plugin, ".claude-plugin", "plugin.json"))
-  expect_null(manifest0$mcpServers)
-  setup <- paste(readLines(file.path(plugin, "skills", "setup", "SKILL.md")), collapse = "\n")
-  expect_match(setup, "mirtverse-agent.html#install", fixed = TRUE)
-  # the directory refuses install or server commands in plugin text
-  expect_false(grepl("mcp add|install_github|install.packages|Rscript", setup))
-  manifest <- jsonlite::read_json(file.path(plugin, ".claude-plugin", "plugin.json"))
-  expect_equal(manifest$name, "mirtverse")
-  tools <- vapply(agent_tools(), `[[`, "", "name")
-  for (f in list.files(file.path(plugin, "skills"), "SKILL.md", recursive = TRUE, full.names = TRUE)) {
-    txt <- paste(readLines(f), collapse = "\n")
-    expect_match(txt, "^---\nname: ", info = f)
-    used <- unique(regmatches(txt, gregexpr("`[a-z_]+`", txt))[[1]])
-    used <- gsub("`", "", used)
-    # every snake_case tool-like name in a skill is a real tool or an argument
-    unknown <- setdiff(used[grepl("^[a-z]+_[a-z_]+$", used)],
-                       c(tools, "describe_dataset", "mirtverse_help", "test_info", "p_adjust"))
-    expect_length(unknown, 0)
-  }
-})

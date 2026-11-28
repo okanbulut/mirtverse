@@ -1,5 +1,11 @@
 # mirtverse (development version)
 
+* The mirtverse plugin for Claude Code moved to its own repository,
+  [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin).
+  Install it with `/plugin marketplace add okanbulut/mirtverse-plugin`, then
+  `/plugin install mirtverse@mirtverse`. The old marketplace,
+  `okanbulut/mirtverse`, now points to the new repository, so existing
+  installs keep working.
 * `mv_agent_server()` now works in the folder you open in Claude: It asks
   the client which folder is open (the MCP "roots" of the session) and uses
   the first one as the project folder. A server added once with

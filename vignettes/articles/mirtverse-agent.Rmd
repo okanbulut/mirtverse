@@ -74,12 +74,12 @@ You need three things on your computer.
 Then add the plugin. In Claude Code, type:
 
 ```
-/plugin marketplace add okanbulut/mirtverse
+/plugin marketplace add okanbulut/mirtverse-plugin
 /plugin install mirtverse@mirtverse
 ```
 
 (Recent versions of Claude Code also accept
-`/plugin install mirtverse --marketplace okanbulut/mirtverse` in one step.)
+`/plugin install mirtverse --marketplace okanbulut/mirtverse-plugin` in one step.)
 
 Finally, connect the mirtverse server, once. The plugin brings the skills
 and the analyst agent; the tools come from the MCP server in the mirtverse

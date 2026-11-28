@@ -81,7 +81,7 @@ Every function is listed in the [Reference](https://www.okanbulut.com/mirtverse/
   Claude into a psychometrician that fits models, checks items and DIF,
   scores people, explains the results and leaves a report and an R script,
   all with mirtverse on your own computer:
-  `/plugin marketplace add okanbulut/mirtverse`, then
+  `/plugin marketplace add okanbulut/mirtverse-plugin`, then
   `/plugin install mirtverse@mirtverse`.
   [The mirtverse agent](https://www.okanbulut.com/mirtverse/articles/mirtverse-agent.html)
 - **Generate items.** `generate_items()` drafts multiple-choice items with keys
