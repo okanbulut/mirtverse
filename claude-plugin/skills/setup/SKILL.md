@@ -1,44 +1,38 @@
 ---
 name: setup
-description: Set up or troubleshoot the mirtverse agent - check that R and the mirtverse package are installed and connect the mirtverse MCP server to Claude Code. Use when the mirtverse tools are missing, the server fails to start, or the user asks how to get started with the mirtverse agent.
+description: Set up or troubleshoot the mirtverse agent - check that R and the mirtverse package are in place and that the mirtverse MCP server is connected to Claude Code. Use when the mirtverse tools are missing, the server fails to start, or the user asks how to get started with the mirtverse agent.
 ---
 
 # Set up the mirtverse agent
 
 The skills of this plugin use the tools of the `mirtverse` MCP server. The
 server is part of the mirtverse R package and runs on the user's computer,
-so it is connected once, separately from the plugin. It needs R (4.1 or
-later) and the mirtverse package.
+so the user connects it once, separately from the plugin. It needs R (4.1
+or later) and the mirtverse package.
 
-1. **Check R.** Run `Rscript --version`. If it is missing, tell the user to
-   install R from https://cran.r-project.org (on Windows, see step 4).
-2. **Check the package.** Run
-   `Rscript -e "packageVersion('mirtverse')"`. If it is missing, install it
-   (ask first; it takes a few minutes):
-   `Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org'); remotes::install_github('okanbulut/mirtverse')"`
-3. **Connect the server, once for all projects.** Ask the user before
-   running it, then run:
+Do not install software or connect the server yourself. Point the user to
+the official instructions and help them follow along:
 
-   ```
-   claude mcp add --scope user mirtverse -- Rscript -e "mirtverse::mv_agent_server()"
-   ```
+- R: The R Project's own download page, https://cran.r-project.org.
+- The mirtverse package and the server connection: The "Install" section of
+  the mirtverse agent guide,
+  https://www.okanbulut.com/mirtverse/articles/mirtverse-agent.html#install.
+  It covers Windows, where R is often not on the PATH, and a one-folder
+  setup without the user-wide connection.
 
-   The server works in whatever folder Claude Code is opened in. Ask the
-   user to restart Claude Code (or run `/mcp` and reconnect `mirtverse`),
-   then check that the tools (`project_overview`, `fit_model`, ...) are
-   available. If `claude mcp list` already shows a `mirtverse` server, skip
-   this step and suggest reconnecting it instead.
-4. **If `Rscript` is not on the PATH** (common on Windows), use the full
-   path to Rscript. In R, `mirtverse::mv_mcp_config(NULL, client = "claude-code", mode = "analysis")`
-   prints the exact command for the user's computer. Alternatively, set up
-   one folder with `mirtverse::mv_agent_init("path/to/project")`, which
-   writes a `.mcp.json` with the full path and a `CLAUDE.md` with the
-   agent's instructions; then restart Claude Code in that folder and
-   approve the server.
-5. **Data and results.** The data files go in the project folder (the
-   folder Claude Code was opened in). Results are written to
-   `mirtverse-output/` there.
+When the tools are missing:
 
-For Claude Desktop or other MCP clients,
-`mirtverse::mv_mcp_config("path/to/project", client = "claude-desktop", mode = "analysis")`
-prints the settings to paste.
+1. Ask whether R and the mirtverse package are installed. If not, send the
+   user to the pages above.
+2. Ask the user to look at the connected servers with `/mcp`. If
+   `mirtverse` is listed but not connected, ask them to reconnect it there
+   or restart Claude Code. If it is not listed, send them to the "Install"
+   section of the guide.
+3. Once the server is connected, check that the tools (`project_overview`,
+   `fit_model`, ...) are available and start with `project_overview`.
+
+Data and results: The data files go in the folder the user opened in
+Claude; the server works on the files there. Results are written to
+`mirtverse-output/` in that folder. If a tool says a file is outside the
+project folder, ask the user to open the folder that holds the data and
+start a new session.

@@ -244,7 +244,9 @@ test_that("the plugin files are consistent with the server", {
   manifest0 <- jsonlite::read_json(file.path(plugin, ".claude-plugin", "plugin.json"))
   expect_null(manifest0$mcpServers)
   setup <- paste(readLines(file.path(plugin, "skills", "setup", "SKILL.md")), collapse = "\n")
-  expect_match(setup, "mirtverse::mv_agent_server()", fixed = TRUE)
+  expect_match(setup, "mirtverse-agent.html#install", fixed = TRUE)
+  # the directory refuses install or server commands in plugin text
+  expect_false(grepl("mcp add|install_github|install.packages|Rscript", setup))
   manifest <- jsonlite::read_json(file.path(plugin, ".claude-plugin", "plugin.json"))
   expect_equal(manifest$name, "mirtverse")
   tools <- vapply(agent_tools(), `[[`, "", "name")
