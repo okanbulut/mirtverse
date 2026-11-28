@@ -408,9 +408,10 @@ crew_blueprint <- function(p) {
   cog <- as.character(cells$cognitive %||% rep(NA_character_, nrow(cells)))
   cog[!nzchar(trimws(cog %|NA|% ""))] <- NA_character_
   cells_call <- if (all(is.na(cog)))
-    call("data.frame", content = as.character(cells$content), n = as.integer(cells$n))
-  else call("data.frame", content = as.character(cells$content), cognitive = cog,
-            n = as.integer(cells$n))
+    as.call(list(as.name("data.frame"), content = as.character(cells$content),
+                 n = as.integer(cells$n)))
+  else as.call(list(as.name("data.frame"), content = as.character(cells$content),
+                    cognitive = cog, n = as.integer(cells$n)))
   types <- intersect(tolower(as.character(unlist(bp$item_types))), c("mc", "open"))
   if (!length(types)) types <- "mc"
   args <- list(quote(set_blueprint), quote(p), cells = cells_call,
