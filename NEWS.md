@@ -12,7 +12,12 @@
   effects. `read_swebench()` reads per-task results from a local copy of
   the SWE-bench experiments repository, and `sim_agents()` simulates a
   leaderboard with known answers. New article: "Agent psychometrics".
-
+* The mirtverse plugin for Claude Code moved to its own repository,
+  [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin).
+  Install it with `/plugin marketplace add okanbulut/mirtverse-plugin`, then
+  `/plugin install mirtverse@mirtverse`. The old marketplace,
+  `okanbulut/mirtverse`, now points to the new repository, so existing
+  installs keep working.
 * Agent crews: `mv_agent()` and `mv_crew()` define a team of language-model
   agents with roles (designer, writer, reviewer), each on its own provider
   and model (Claude, OpenAI, Ollama, recorded answers, or any ellmer chat).
