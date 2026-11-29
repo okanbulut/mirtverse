@@ -58,7 +58,8 @@ Suggests:
     haven,
     igraph,
     httpuv,
-    polycor
+    polycor,
+    yaml
 Config/Needs/website: rsconnect
 Config/testthat/edition: 3
 VignetteBuilder: knitr

@@ -1,5 +1,17 @@
 # mirtverse (development version)
 
+* Agent psychometrics: `measure_agents()` treats benchmark tasks as items
+  and AI agents as test takers. One explanatory item response model (eirm)
+  splits each agent's ability into what its language model, its scaffold
+  and the pair contribute, and explains task difficulty with task
+  features. `predict()` gives the ability and expected resolve rate of
+  model and scaffold pairs nobody has run. `agent_cat()` tests a new agent
+  adaptively on a few tasks, on the same scale; `agent_cat_check()` shows
+  how many tasks that takes, against random task sets. `gg_agents()` plots
+  abilities, agents and tasks on one scale, variance shares and feature
+  effects. `read_swebench()` reads per-task results from a local copy of
+  the SWE-bench experiments repository, and `sim_agents()` simulates a
+  leaderboard with known answers. New article: "Agent psychometrics".
 * The mirtverse plugin for Claude Code moved to its own repository,
   [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin).
   Install it with `/plugin marketplace add okanbulut/mirtverse-plugin`, then
