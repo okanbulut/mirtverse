@@ -224,7 +224,7 @@ Session information
      [58] e1071_1.7-17          progressr_1.1.0       survival_3.8-12      
      [61] systemfonts_1.3.4     tools_4.6.2           ragg_1.5.2           
      [64] Rcpp_1.1.2            blme_1.0-8            glue_1.8.1           
-     [67] mnormt_2.1.2          gridExtra_2.3.1       qs2_0.4.0            
+     [67] mnormt_2.1.2          gridExtra_2.3.1       qs2_0.5.0            
      [70] xfun_0.62             mgcv_1.9-4            admisc_0.42          
      [73] eRm_1.0-10            msm_1.9               dplyr_1.2.1          
      [76] shinydashboard_0.7.3  withr_3.0.3           numDeriv_2016.8-1.1  
