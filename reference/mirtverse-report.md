@@ -2,7 +2,7 @@
 
 # IRT analysis report
 
-November 25, 2026 \| mirt 1.48 \| mirtverse 0.6.0
+November 29, 2026 \| mirt 1.48 \| mirtverse 0.6.0
 
 **Contents**
 
@@ -204,50 +204,50 @@ Session information
     loaded via a namespace (and not attached):
       [1] splines_4.6.2        later_1.4.8          eatATA_1.1.2        
       [4] tibble_3.3.1         R.oo_1.27.1          janitor_2.2.1       
-      [7] lifecycle_1.0.5      httr2_1.3.0          rprojroot_2.1.1     
-     [10] globals_0.20.0       MASS_7.3-66          crosstalk_1.2.2     
-     [13] backports_1.5.1      magrittr_2.0.5       sass_0.5.0          
-     [16] rmarkdown_2.32       jquerylib_0.1.4      yaml_2.3.12         
-     [19] httpuv_1.6.17        otel_0.3.0           charport_0.2.0      
-     [22] askpass_1.2.1        sessioninfo_1.2.4    pbapply_1.7-5       
-     [25] RColorBrewer_1.1-3   lubridate_1.9.5      audio_0.1-12        
-     [28] expm_1.0-1           purrr_1.2.2          downlit_0.4.5       
-     [31] R.utils_2.13.0       listenv_1.1.0        testthat_3.3.2      
-     [34] vegan_2.7-8          parallelly_1.50.0    pkgdown_2.2.1       
-     [37] permute_0.10-1       codetools_0.2-20     DT_0.34.0           
-     [40] xml2_1.6.0           tidyselect_1.2.1     farver_2.1.2        
-     [43] base64enc_0.1-6      splines2_0.5.4       mathjaxr_2.0-0      
-     [46] jsonlite_2.0.0       polycor_0.8-2        e1071_1.7-17        
-     [49] progressr_1.1.0      survival_3.8-12      systemfonts_1.3.4   
-     [52] tools_4.6.2          ragg_1.5.2           Rcpp_1.1.2          
-     [55] glue_1.8.1           mnormt_2.1.2         gridExtra_2.3.1     
-     [58] qs2_0.4.0            xfun_0.62            mgcv_1.9-4          
-     [61] admisc_0.42          msm_1.9              eRm_1.0-10          
-     [64] dplyr_1.2.1          withr_3.0.3          beepr_2.0.1         
-     [67] fastmap_1.2.0        fansi_1.0.7          openssl_2.6.0       
-     [70] litedown_1.0         digest_0.6.39        timechange_0.4.0    
-     [73] R6_2.6.1             mime_0.13            textshaping_1.1.0   
-     [76] colorspace_2.1-4     TAM_4.3-25           lpSolve_5.6.23      
-     [79] markdown_2.1         R.methodsS3_1.8.2    utf8_1.2.6          
-     [82] generics_0.1.4       mirtCAT_1.14         Rglpk_0.6-5.1       
-     [85] class_7.3-24         SimDesign_2.28       htmlwidgets_1.6.4   
-     [88] whisker_0.4.1        pkgconfig_2.0.3      gtable_0.3.6        
-     [91] rsconnect_1.12.0     S7_1.0.0             irtQ_1.4.0          
-     [94] brio_1.1.5           htmltools_0.5.9      zigg_0.0.2          
-     [97] scales_1.4.0         snakecase_0.11.1     knitr_1.52          
-    [100] rstudioapi_0.19.0    reshape2_1.4.5       checkmate_2.3.4     
-    [103] nlme_3.1-171         curl_8.2.0           proxy_0.4-29        
-    [106] cachem_1.1.0         stringr_1.6.0        parallel_4.6.2      
-    [109] desc_1.4.3           pillar_1.11.1        grid_4.6.2          
-    [112] vctrs_0.7.3          slam_0.1-56          promises_1.5.0      
-    [115] CDM_8.3-14           xtable_1.8-8         Deriv_4.3.6         
-    [118] cluster_2.1.8.3      dcurver_0.9.3        GPArotation_2026.8-2
-    [121] evaluate_1.0.5       mvtnorm_1.5-0        cli_3.6.6           
-    [124] compiler_4.6.2       rlang_1.3.0          future.apply_1.21.0 
-    [127] labeling_0.4.3       plyr_1.8.9           fs_2.1.0            
-    [130] stringi_1.8.9        psych_2.6.9          viridisLite_0.4.3   
-    [133] Matrix_1.7-6         patchwork_1.3.2      future_1.82.0       
-    [136] ggplot2_4.0.4        statmod_1.5.2        ltm_1.2-0           
-    [139] shiny_1.15.0         Rfast_2.1.5.2        fontawesome_0.5.3   
-    [142] clipr_0.8.1          memoise_2.0.1        RcppParallel_6.2.1  
-    [145] bslib_0.12.0        
+      [7] lifecycle_1.0.5      httr2_1.3.0          ellmer_0.5.2        
+     [10] rprojroot_2.1.1      globals_0.20.0       MASS_7.3-66         
+     [13] crosstalk_1.2.2      backports_1.5.1      magrittr_2.0.5      
+     [16] sass_0.5.0           rmarkdown_2.32       jquerylib_0.1.4     
+     [19] yaml_2.3.12          httpuv_1.6.17        otel_0.3.0          
+     [22] charport_0.3.0       askpass_1.2.1        sessioninfo_1.2.4   
+     [25] pbapply_1.7-5        RColorBrewer_1.1-3   lubridate_1.9.5     
+     [28] audio_0.1-12         expm_1.0-1           purrr_1.2.2         
+     [31] downlit_0.4.5        R.utils_2.13.0       coro_1.1.0          
+     [34] listenv_1.1.0        testthat_3.3.2       vegan_2.7-8         
+     [37] parallelly_1.50.0    pkgdown_2.2.1        permute_0.10-1      
+     [40] codetools_0.2-20     DT_0.34.0            xml2_1.6.0          
+     [43] tidyselect_1.2.1     farver_2.1.2         base64enc_0.1-6     
+     [46] splines2_0.5.4       mathjaxr_2.0-0       jsonlite_2.0.0      
+     [49] polycor_0.8-2        e1071_1.7-17         progressr_1.1.0     
+     [52] survival_3.8-12      systemfonts_1.3.4    tools_4.6.2         
+     [55] ragg_1.5.2           Rcpp_1.1.2           glue_1.8.1          
+     [58] mnormt_2.1.2         gridExtra_2.3.1      qs2_0.4.0           
+     [61] xfun_0.62            mgcv_1.9-4           admisc_0.42         
+     [64] msm_1.9              eRm_1.0-10           dplyr_1.2.1         
+     [67] withr_3.0.3          beepr_2.0.1          fastmap_1.2.0       
+     [70] fansi_1.0.7          openssl_2.6.0        litedown_1.0        
+     [73] digest_0.6.39        timechange_0.4.0     R6_2.6.1            
+     [76] mime_0.13            textshaping_1.1.0    colorspace_2.1-4    
+     [79] TAM_4.3-25           lpSolve_5.6.23       markdown_2.1        
+     [82] R.methodsS3_1.8.2    utf8_1.2.6           generics_0.1.4      
+     [85] mirtCAT_1.14         Rglpk_0.6-5.1        class_7.3-24        
+     [88] SimDesign_2.28       htmlwidgets_1.6.4    whisker_0.4.1       
+     [91] pkgconfig_2.0.3      gtable_0.3.6         rsconnect_1.12.0    
+     [94] S7_1.0.0             irtQ_1.4.0           brio_1.1.5          
+     [97] htmltools_0.5.9      zigg_0.0.2           scales_1.4.0        
+    [100] snakecase_0.11.1     knitr_1.52           rstudioapi_0.19.0   
+    [103] reshape2_1.4.5       checkmate_2.3.4      nlme_3.1-171        
+    [106] curl_8.2.0           proxy_0.4-29         cachem_1.1.0        
+    [109] stringr_1.6.0        parallel_4.6.2       desc_1.4.3          
+    [112] pillar_1.11.1        grid_4.6.2           vctrs_0.7.3         
+    [115] slam_0.1-56          promises_1.5.0       CDM_8.3-14          
+    [118] xtable_1.8-8         Deriv_4.3.6          cluster_2.1.8.3     
+    [121] dcurver_0.9.3        GPArotation_2026.8-2 evaluate_1.0.5      
+    [124] mvtnorm_1.5-0        cli_3.6.6            compiler_4.6.2      
+    [127] rlang_1.3.0          future.apply_1.21.0  labeling_0.4.3      
+    [130] plyr_1.8.9           fs_2.1.0             stringi_1.8.9       
+    [133] psych_2.6.9          viridisLite_0.4.3    Matrix_1.7-6        
+    [136] patchwork_1.3.2      future_1.82.0        ggplot2_4.0.4       
+    [139] statmod_1.5.2        ltm_1.2-0            shiny_1.15.0        
+    [142] Rfast_2.1.5.2        fontawesome_0.5.3    clipr_0.8.1         
+    [145] memoise_2.0.1        RcppParallel_6.2.1   bslib_0.12.0        

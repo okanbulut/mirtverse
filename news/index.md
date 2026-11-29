@@ -2,6 +2,47 @@
 
 ## mirtverse (development version)
 
+- Agent crews:
+  [`mv_agent()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+  and
+  [`mv_crew()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+  define a team of language-model agents with roles (designer, writer,
+  reviewer), each on its own provider and model (Claude, OpenAI, Ollama,
+  recorded answers, or any ellmer chat).
+  [`run_crew()`](https://www.okanbulut.com/mirtverse/reference/run_crew.md)
+  lets the crew draft a blueprint from a plain-language brief, write
+  items, check them without the key, revise flagged items, screen them
+  for bias and write the human review packet. It stops at checkpoints:
+  After a drafted blueprint, at open review or block flags, and at human
+  review.
+  [`decide()`](https://www.okanbulut.com/mirtverse/reference/decide.md)
+  records a person’s decision (approve, edit or stop) next to what the
+  crew recommended and moves the crew on;
+  [`checkpoint()`](https://www.okanbulut.com/mirtverse/reference/decide.md)
+  shows why it stopped and
+  [`crew_log()`](https://www.okanbulut.com/mirtverse/reference/crew_log.md)
+  lists what each agent did, with requests and cost. `budget_usd` caps
+  spending. Every step runs through the ordinary pipeline functions, so
+  it is in the pipeline’s code, log and report. New article: “Agent
+  crews”.
+
+- [`revise_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+  sends items with fixable flags (disputed keys, invalid keys, weak
+  distractors, incomplete rubrics) back to the item writer with what the
+  checks found, then checks them again.
+  [`reject_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+  takes items out of the pool.
+
+- [`mv_tools()`](https://www.okanbulut.com/mirtverse/reference/mv_tools.md)
+  returns the analysis tools of the mirtverse agent as ellmer tools, so
+  any chat (OpenAI, Gemini, Ollama and others, not only Claude through
+  MCP) can fit models, check items and DIF, score people and write
+  reports with mirtverse.
+
+- Workbench: A new Agents tab starts a crew, shows each checkpoint with
+  the open flags and the agents’ proposals, and records decisions.
+  `launch_workbench(pipeline = )` opens a pipeline saved or paused in R.
+
 - [`mv_agent_server()`](https://www.okanbulut.com/mirtverse/reference/mv_agent_server.md)
   now works in the folder you open in Claude: It asks the client which
   folder is open (the MCP “roots” of the session) and uses the first one
@@ -14,11 +55,13 @@
   project folder, the error now says what to do: Open the folder that
   holds the data, or pin a folder with
   [`mv_agent_init()`](https://www.okanbulut.com/mirtverse/reference/mv_agent_init.md).
+
 - Book: Long R code and output now wrap inside the page in the PDF
   edition, and display equations scroll sideways on narrow screens
   instead of running off the page. The knowledge tracing update rule
   (Chapter 20) is split over three lines and now shows the update after
   a wrong answer too.
+
 - Plot titles and legends that were cut off at the default figure width
   now fit:
   [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)

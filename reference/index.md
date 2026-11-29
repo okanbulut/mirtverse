@@ -48,6 +48,9 @@ checks and flags to consider before each next stage.
   [`add_items()`](https://www.okanbulut.com/mirtverse/reference/generate_items.md)
   [`verify_items()`](https://www.okanbulut.com/mirtverse/reference/generate_items.md)
   : Pipeline stage: Item generation
+- [`revise_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+  [`reject_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+  : Revise flagged items or take items out of the pool
 - [`review_packet()`](https://www.okanbulut.com/mirtverse/reference/review_packet.md)
   [`read_reviews()`](https://www.okanbulut.com/mirtverse/reference/review_packet.md)
   : Pipeline stage: Item review
@@ -437,6 +440,26 @@ Claude Code, or set up a folder by hand.
   : Run the mirtverse analysis agent server
 - [`mv_agent_init()`](https://www.okanbulut.com/mirtverse/reference/mv_agent_init.md)
   : Set up a folder for the mirtverse agent in Claude Code
+
+## Agent crews
+
+Language-model agents with roles, on any provider, that run pipeline
+stages together and stop at checkpoints for a person; the analysis tools
+for any ellmer chat.
+
+- [`mv_agent()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+  [`mv_crew()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+  : Agents and crews that run pipeline stages with a person at each
+  checkpoint
+- [`run_crew()`](https://www.okanbulut.com/mirtverse/reference/run_crew.md)
+  : Run a crew through the pipeline, stopping at checkpoints
+- [`decide()`](https://www.okanbulut.com/mirtverse/reference/decide.md)
+  [`checkpoint()`](https://www.okanbulut.com/mirtverse/reference/decide.md)
+  : Record a decision at a crew checkpoint
+- [`crew_log()`](https://www.okanbulut.com/mirtverse/reference/crew_log.md)
+  : What each agent of a crew did
+- [`mv_tools()`](https://www.okanbulut.com/mirtverse/reference/mv_tools.md)
+  : mirtverse analysis tools for any ellmer chat
 
 ## Package
 

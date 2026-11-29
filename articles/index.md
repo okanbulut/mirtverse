@@ -73,6 +73,14 @@ A short path for each kind of user.
   your test data with item response theory: Model choice, item checks,
   DIF, scores, plots, a report and a reproducible R script.
 
+- [Agent crews: Language models that work together, with a person at
+  every
+  checkpoint](https://www.okanbulut.com/mirtverse/articles/agent-crew.md):
+
+  Let a crew of language-model agents draft a blueprint, write and check
+  items and prepare human review, on any provider, while you approve,
+  change or stop the work at each checkpoint.
+
 - [Sharing results with a
   dashboard](https://www.okanbulut.com/mirtverse/articles/dashboards.md):
 

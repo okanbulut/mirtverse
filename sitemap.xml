@@ -2,6 +2,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/404.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/LICENSE-text.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/adopt.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/articles/agent-crew.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-hub.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-reading.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-translation.html</loc></url>
@@ -65,6 +66,8 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/copy_chapter.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/copy_lab.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/copy_workshop.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/crew_log.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/decide.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/design_field_test.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/dif.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/drop_items.html</loc></url>
@@ -116,6 +119,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mirtverse-package.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mirtverse-report.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/monitor_bank.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/mv_agent.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_agent_init.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_agent_server.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_ask.html</loc></url>
@@ -147,6 +151,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_plan.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_report.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mv_rules.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/mv_tools.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/new_course.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/new_lab.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/numeracy.html</loc></url>
@@ -161,6 +166,8 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/reexports.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/retire_items.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/review_packet.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/revise_items.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/run_crew.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/run_lab.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/run_script.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/score_open.html</loc></url>
