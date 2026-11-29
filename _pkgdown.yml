@@ -69,6 +69,8 @@ navbar:
         href: articles/mv-ask-guide.html
       - text: Let Claude run the analysis
         href: articles/mirtverse-agent.html
+      - text: Agent crews with checkpoints
+        href: articles/agent-crew.html
       - text: Generate and verify items
         href: reference/generate_items.html
       - text: Generate items from item models
@@ -109,6 +111,7 @@ articles:
   - response-times
   - articles/mv-ask-guide
   - articles/mirtverse-agent
+  - articles/agent-crew
   - articles/dashboards
   - articles/mirtify
   - articles/assessment-pipeline
@@ -162,6 +165,7 @@ reference:
   - mv_pipeline
   - set_blueprint
   - generate_items
+  - revise_items
   - review_packet
   - design_field_test
   - add_responses
@@ -348,6 +352,17 @@ reference:
   contents:
   - mv_agent_server
   - mv_agent_init
+- title: Agent crews
+  desc: >
+    Language-model agents with roles, on any provider, that run pipeline
+    stages together and stop at checkpoints for a person; the analysis tools
+    for any ellmer chat.
+  contents:
+  - mv_agent
+  - run_crew
+  - decide
+  - crew_log
+  - mv_tools
 - title: Package
   contents:
   - mirtverse-package

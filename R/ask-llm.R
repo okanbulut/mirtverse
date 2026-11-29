@@ -112,6 +112,7 @@ key_vars <- c(claude = "ANTHROPIC_API_KEY", openai = "OPENAI_API_KEY", ollama = 
 `%||%` <- function(x, y) if (is.null(x) || (length(x) == 1L && is.na(x))) y else x
 
 provider_label <- function(provider, model = NULL) {
+  if (inherits(provider, "mv_agent")) return(agent_label(provider))
   lab <- switch(provider, claude = "Claude", openai = "OpenAI GPT", ollama = "Ollama",
                 none = , rules = "the built-in keyword parser",
                 replay = "recorded responses")
@@ -183,6 +184,7 @@ ask_model <- function(provider, model = NULL) {
 }
 
 make_chat <- function(provider, model, system_prompt) {
+  if (inherits(provider, "mv_agent")) return(agent_chat(provider, system_prompt))
   if (provider == "replay") return(replay_chat(system_prompt))
   chat <- provider_chat(provider, model, system_prompt)
   rec <- getOption("mirtverse.record")

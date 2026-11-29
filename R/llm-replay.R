@@ -162,7 +162,7 @@ replay_caller <- function() {
     if (is.call(f) && identical(f[[1]], as.name("::"))) f <- f[[3]]
     if (is.name(f)) as.character(f) else ""
   }, "")
-  hit <- fns[fns %in% c("mv_ask", "generate_items", "verify_items", "score_open",
+  hit <- fns[fns %in% c("mv_ask", "generate_items", "verify_items", "revise_items", "run_crew", "decide", "score_open",
                         "review_packet", "simulate_llm_respondents", "mv_kg_extract")]
   if (length(hit)) hit[length(hit)] else NA_character_
 }
