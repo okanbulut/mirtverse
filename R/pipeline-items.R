@@ -326,6 +326,7 @@ fk_grade <- function(text) {
 # ---- Language model calls ---------------------------------------------------
 
 item_llm <- function(provider, model) {
+  if (inherits(provider, "mv_agent")) return(list(provider = provider, model = NULL))
   provider <- ask_provider(provider)
   if (provider == "rules")
     stop("Item generation needs a language model; run mv_ask_setup() to choose one ",
@@ -425,4 +426,141 @@ llm_verify_item <- function(llm, stem, options) {
       partly_correct = ellmer::type_boolean("Is it partly correct?"))),
     note = ellmer::type_string("One sentence on any problem with the item, or empty.", required = FALSE)),
     echo = "none")
+}
+
+#' Revise flagged items or take items out of the pool
+#'
+#' `revise_items()` sends items the checks flagged back to a language model
+#' (the item writer) together with what the checks found, and replaces each
+#' item with the revised version under the same id. Multiple-choice items are
+#' then answered again without the key ([verify_items()]), and the item
+#' generation checks run again, so a revision that does not fix the problem
+#' stays flagged. A crew ([run_crew()]) does this for up to `max_rounds`
+#' rounds before a person sees the items.
+#'
+#' `reject_items()` sets items' status to `"rejected"`, so they leave the
+#' pool: Later stages, coverage counts and the review packet skip them. The
+#' items stay in `p$items` with their history.
+#'
+#' Every revision is recorded in the item's `source` (for example
+#' `"AI: Claude; revised by AI: Claude"`), in the log and in the pipeline's
+#' code.
+#'
+#' @param p a pipeline with items from [generate_items()] or [add_items()].
+#' @param ids items to revise. Defaults to every item with an open
+#'   `key_check`, `invalid_key`, `distractor` or `rubric_incomplete` flag.
+#' @param provider,model the language model that revises; see
+#'   [mv_ask_setup()]. An agent from [mv_agent()] also works.
+#' @param verifier the language model that checks revised multiple-choice
+#'   items; defaults to `provider`.
+#' @param instructions optional extra instructions for the writer.
+#' @return The pipeline with the items replaced (or rejected) and the item
+#'   generation checks run again.
+#' @seealso [generate_items()], [run_crew()]
+#' @examples
+#' \dontrun{
+#' p <- generate_items(p)
+#' flags(p, stage = "generation")
+#' p <- revise_items(p)               # every item with a fixable flag
+#' p <- reject_items(p, "G004", note = "Off topic")
+#' }
+#' @export
+revise_items <- function(p, ids = NULL, provider = NULL, model = NULL, verifier = NULL,
+                         instructions = NULL) {
+  check_pipeline(p)
+  cl <- match.call()
+  if (is.null(p$items)) stop("The pipeline has no items.", call. = FALSE)
+  ids <- ids %||% revisable_items(p)
+  bad <- setdiff(ids, p$items$id)
+  if (length(bad)) stop("Unknown item(s): ", paste(bad, collapse = ", "), call. = FALSE)
+  if (!length(ids)) {
+    if (p$verbose) message("No items to revise.")
+    return(p)
+  }
+  llm <- item_llm(provider, model)
+  it <- p$items
+  n_options <- max(c(4L, lengths(it$options)))
+  for (id in ids) {
+    j <- match(id, it$id)
+    tp <- it$type[j]
+    issues <- p$flags[p$flags$stage == "generation" & p$flags$status == "open" &
+                        p$flags$target == id, , drop = FALSE]
+    rev <- llm_revise_item(llm, it, j, issues, instructions,
+                           if (tp == "mc") length(it$options[[j]]) else n_options)
+    row <- items_from_llm(list(rev), it$cell[j], tp)
+    if (!nrow(row)) next
+    it$stem[j] <- row$stem
+    it$options[j] <- row$options
+    it$key[j] <- row$key
+    it$rationales[j] <- row$rationales
+    it$rubric[j] <- row$rubric
+    it$max_score[j] <- row$max_score
+    it$grade[j] <- fk_grade(row$stem)
+    it$source[j] <- sprintf("%s; revised by AI: %s", it$source[j] %|NA|% "unknown",
+                            provider_label(llm$provider, llm$model))
+    for (nm in c("key_check", "verify_answer", "weak_distractors", "verify_note"))
+      it[[nm]][j] <- NA_character_
+  }
+  p$items <- it
+  mc <- ids[it$type[match(ids, it$id)] == "mc"]
+  if (length(mc)) {
+    v <- if (is.null(verifier)) llm else item_llm(verifier, NULL)
+    p <- verify_items(p, ids = mc, provider = v$provider, model = v$model, .rerun = FALSE)
+  }
+  p <- finish_generation(p, sprintf("%d item(s) revised by %s: %s", length(ids),
+                                    provider_label(llm$provider, llm$model),
+                                    paste(ids, collapse = ", ")),
+                         event = "revise items")
+  add_code(p, cl)
+}
+
+#' @rdname revise_items
+#' @param items for `reject_items()`, ids of the items to reject.
+#' @param note for `reject_items()`, the reason, kept in the log.
+#' @export
+reject_items <- function(p, items, note = "") {
+  check_pipeline(p)
+  cl <- match.call()
+  if (is.null(p$items)) stop("The pipeline has no items.", call. = FALSE)
+  bad <- setdiff(items, p$items$id)
+  if (length(bad)) stop("Unknown item(s): ", paste(bad, collapse = ", "), call. = FALSE)
+  p$items$status[p$items$id %in% items] <- "rejected"
+  about <- p$flags$stage %in% c("generation", "review") & p$flags$status == "open" &
+    vapply(strsplit(p$flags$target, " & ", fixed = TRUE), function(t) any(t %in% items),
+           logical(1))
+  p$flags$status[about] <- "fixed"
+  p$flags$note[about] <- if (nzchar(note)) paste("Item rejected:", note) else "Item rejected"
+  p <- finish_generation(p, sprintf("%s rejected%s", paste(items, collapse = ", "),
+                                    if (nzchar(note)) paste0(": ", note) else ""),
+                         event = "reject items")
+  add_code(p, cl)
+}
+
+# items with an open flag that a rewrite can fix
+revisable_items <- function(p) {
+  f <- p$flags
+  hit <- f$stage == "generation" & f$status == "open" &
+    f$check %in% c("key_check", "invalid_key", "distractor", "rubric_incomplete")
+  ids <- unique(f$target[hit])
+  intersect(ids, p$items$id[p$items$status != "rejected"])
+}
+
+llm_revise_item <- function(llm, it, j, issues, instructions, n_options) {
+  tp <- it$type[j]
+  chat <- make_chat(llm$provider, llm$model, paste(item_writer_prompt(),
+    "You are now revising one of your items after a check found problems. Keep what the item measures and its content cell; fix every problem listed. Return the whole revised item.",
+    sep = "\n"))
+  found <- if (nrow(issues))
+    sprintf("- %s: %s. %s", issues$check, issues$value, issues$advice) else "- (none listed)"
+  note <- it$verify_note[j]
+  q <- paste(c(
+    sprintf("Content cell: %s", it$cell[j] %|NA|% "not stated"),
+    "Item:", item_text(it, j),
+    if (tp == "mc") sprintf("Key: %s", it$key[j]),
+    if (tp == "open") c("Rubric:", rubric_text(it$rubric[[j]])),
+    "", "Problems found:", found,
+    if (!is.na(note) && nzchar(note)) sprintf("Checker's note: %s", note),
+    if (!is.null(instructions)) c("", "Further instructions:", instructions)),
+    collapse = "\n")
+  chat$chat_structured(q, type = item_type_spec(tp, n_options), echo = "none")
 }

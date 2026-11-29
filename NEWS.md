@@ -1,5 +1,30 @@
 # mirtverse (development version)
 
+* Agent crews: `mv_agent()` and `mv_crew()` define a team of language-model
+  agents with roles (designer, writer, reviewer), each on its own provider
+  and model (Claude, OpenAI, Ollama, recorded answers, or any ellmer chat).
+  `run_crew()` lets the crew draft a blueprint from a plain-language brief,
+  write items, check them without the key, revise flagged items, screen
+  them for bias and write the human review packet. It stops at
+  checkpoints: After a drafted blueprint, at open review or block flags,
+  and at human review. `decide()` records a person's decision (approve,
+  edit or stop) next to what the crew recommended and moves the crew on;
+  `checkpoint()` shows why it stopped and `crew_log()` lists what each
+  agent did, with requests and cost. `budget_usd` caps spending. Every step
+  runs through the ordinary pipeline functions, so it is in the pipeline's
+  code, log and report. New article: "Agent crews".
+* `revise_items()` sends items with fixable flags (disputed keys, invalid
+  keys, weak distractors, incomplete rubrics) back to the item writer with
+  what the checks found, then checks them again. `reject_items()` takes
+  items out of the pool.
+* `mv_tools()` returns the analysis tools of the mirtverse agent as ellmer
+  tools, so any chat (OpenAI, Gemini, Ollama and others, not only Claude
+  through MCP) can fit models, check items and DIF, score people and write
+  reports with mirtverse.
+* Workbench: A new Agents tab starts a crew, shows each checkpoint with the
+  open flags and the agents' proposals, and records decisions.
+  `launch_workbench(pipeline = )` opens a pipeline saved or paused in R.
+
 * `mv_agent_server()` now works in the folder you open in Claude: It asks
   the client which folder is open (the MCP "roots" of the session) and uses
   the first one as the project folder. A server added once with
