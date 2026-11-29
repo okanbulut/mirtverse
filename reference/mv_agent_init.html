@@ -52,6 +52,7 @@ afterwards and approve the mirtverse server when Claude asks."><meta property="o
     <li><a class="dropdown-item" href="../articles/mv-ask-guide.html">mv_ask(): From a sentence to a tested R script</a></li>
     <li><a class="dropdown-item" href="../articles/mirtverse-agent.html">The mirtverse agent for Claude</a></li>
     <li><a class="dropdown-item" href="../articles/agent-crew.html">Agent crews: Language models that work together, with a person at every checkpoint</a></li>
+    <li><a class="dropdown-item" href="../articles/agent-psychometrics.html">Agent psychometrics: Measuring AI agents like test takers</a></li>
     <li><a class="dropdown-item" href="../articles/dashboards.html">Sharing results with a dashboard</a></li>
     <li><a class="dropdown-item" href="../articles/mirtify.html">Moving from ltm, eRm, TAM or irtQ to mirt</a></li>
     <li><a class="dropdown-item" href="../articles/assessment-pipeline.html">An assessment pipeline from blueprint to bank monitoring</a></li>
@@ -82,6 +83,7 @@ afterwards and approve the mirtverse server when Claude asks."><meta property="o
     <li><a class="dropdown-item" href="../articles/mv-ask-guide.html">Write analysis code from plain language</a></li>
     <li><a class="dropdown-item" href="../articles/mirtverse-agent.html">Let Claude run the analysis</a></li>
     <li><a class="dropdown-item" href="../articles/agent-crew.html">Agent crews with checkpoints</a></li>
+    <li><a class="dropdown-item" href="../articles/agent-psychometrics.html">Measure AI agents like test takers</a></li>
     <li><a class="dropdown-item" href="../reference/generate_items.html">Generate and verify items</a></li>
     <li><a class="dropdown-item" href="../reference/item_model.html">Generate items from item models</a></li>
     <li><a class="dropdown-item" href="../reference/predict_difficulty.html">Predict item difficulty from text</a></li>
@@ -157,7 +159,7 @@ results should be reported.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"math-test"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mv_agent_init</span><span class="op">(</span><span class="va">dir</span>, title <span class="op">=</span> <span class="st">"Grade 8 math test, spring 2026"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote CLAUDE.md and .mcp.json in /tmp/RtmpPbZi1q/math-test.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote CLAUDE.md and .mcp.json in /tmp/RtmpOxbB5V/math-test.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Put your data files in the folder, open it in Claude Code (`claude` in a terminal),</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> approve the mirtverse server, and ask, for example: "Analyze exam.csv".</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">dir</span>, all.files <span class="op">=</span> <span class="cn">TRUE</span>, no.. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>

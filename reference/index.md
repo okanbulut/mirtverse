@@ -305,6 +305,10 @@ a knowledge graph.
 
 ## Graphics
 
+- [`gg_agents()`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  [`autoplot(`*`<mv_agent_irt>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  [`autoplot(`*`<mv_agent_cat_check>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  : Plot agent measurement results
 - [`gg_coverage()`](https://www.okanbulut.com/mirtverse/reference/gg_coverage.md)
   : Draw the coverage strip
 - [`gg_dif()`](https://www.okanbulut.com/mirtverse/reference/gg_dif.md)
@@ -460,6 +464,28 @@ for any ellmer chat.
   : What each agent of a crew did
 - [`mv_tools()`](https://www.okanbulut.com/mirtverse/reference/mv_tools.md)
   : mirtverse analysis tools for any ellmer chat
+
+## Agent psychometrics
+
+Measure AI agents with item response theory: Separate model and scaffold
+ability, predict pairs nobody has run, and test new agents adaptively.
+
+- [`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md)
+  : Measure AI agents with item response theory
+- [`predict(`*`<mv_agent_irt>`*`)`](https://www.okanbulut.com/mirtverse/reference/predict.mv_agent_irt.md)
+  : Predict agents that were never run
+- [`agent_cat()`](https://www.okanbulut.com/mirtverse/reference/agent_cat.md)
+  : Test a new agent adaptively
+- [`agent_cat_check()`](https://www.okanbulut.com/mirtverse/reference/agent_cat_check.md)
+  : Check how few tasks adaptive testing needs
+- [`gg_agents()`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  [`autoplot(`*`<mv_agent_irt>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  [`autoplot(`*`<mv_agent_cat_check>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
+  : Plot agent measurement results
+- [`read_swebench()`](https://www.okanbulut.com/mirtverse/reference/read_swebench.md)
+  : Read SWE-bench style agent runs
+- [`sim_agents()`](https://www.okanbulut.com/mirtverse/reference/sim_agents.md)
+  : Simulate agent runs with known abilities
 
 ## Package
 

@@ -4,6 +4,7 @@ pkgdown_sha: ~
 articles:
   articles/adopt: adopt.html
   articles/agent-crew: agent-crew.html
+  articles/agent-psychometrics: agent-psychometrics.html
   articles/ai-hub: ai-hub.html
   articles/ai-reading: ai-reading.html
   articles/ai-translation: ai-translation.html
@@ -33,7 +34,7 @@ articles:
   articles/videos: videos.html
   articles/which-model: which-model.html
   workbench: workbench.html
-last_built: 2026-11-29T03:27Z
+last_built: 2026-11-29T04:22Z
 urls:
   reference: https://www.okanbulut.com/mirtverse/reference
   article: https://www.okanbulut.com/mirtverse/articles

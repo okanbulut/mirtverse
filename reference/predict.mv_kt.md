@@ -43,9 +43,9 @@ head(predict(kt))
 #>   student skill   item   step correct p_known_before p_correct p_known
 #>   <chr>   <chr>   <chr> <int>   <int>          <dbl>     <dbl>   <dbl>
 #> 1 3cjD21W Plot pi NA        1       1          0.676     0.619   0.973
-#> 2 JJGL4Ig Plot pi NA        1       0          0.676     0.619   0.192
+#> 2 JJGL4Ig Plot pi NA        1       0          0.676     0.619   0.191
 #> 3 JJGL4Ig Plot pi NA        2       1          0.696     0.636   0.976
 #> 4 Y6120Vs Plot pi NA        1       1          0.676     0.619   0.973
-#> 5 ZBj33oo Plot pi NA        1       0          0.676     0.619   0.192
+#> 5 ZBj33oo Plot pi NA        1       0          0.676     0.619   0.191
 #> 6 1T4w47X Plot pi NA        1       1          0.676     0.619   0.973
 ```

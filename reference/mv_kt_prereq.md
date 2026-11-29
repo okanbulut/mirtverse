@@ -94,14 +94,14 @@ tidy(check)
 #>    <chr>  <chr> <lgl>         <dbl>      <dbl>  <dbl>  <dbl>    <dbl>      <dbl>
 #>  1 equiv… comp… FALSE        0.0173      0.175 10.1   156.   1.05e-35     0.699 
 #>  2 commo… add_… TRUE         0.0263      0.127  4.82   96.6  8.29e-23     0.580 
-#>  3 meani… equi… TRUE         0.0620      0.210  3.39   89.4  3.24e-21     0.583 
-#>  4 equiv… comm… TRUE         0.0186      0.153  8.22   88.4  5.45e-21     0.790 
-#>  5 meani… mixed TRUE         0.0594      0.202  3.40   44.1  3.20e-11     0.852 
+#>  3 meani… equi… TRUE         0.0620      0.211  3.39   89.4  3.24e-21     0.583 
+#>  4 equiv… comm… TRUE         0.0184      0.152  8.24   88.2  6.04e-21     0.790 
+#>  5 meani… mixed TRUE         0.0594      0.202  3.39   44.0  3.23e-11     0.852 
 #>  6 mixed  add_… TRUE         0.0196      0.127  6.46   23.9  1.00e- 6     0.909 
-#>  7 commo… mixed FALSE        0.195       0.430  2.20   11.1  8.54e- 4     0.0490
+#>  7 commo… mixed FALSE        0.195       0.429  2.20   11.1  8.58e- 4     0.0490
 #>  8 equiv… add_… FALSE        0.0393      0.133  3.40    9.69 1.85e- 3     0.937 
-#>  9 compa… mixed FALSE        0.191       0.276  1.45    6.86 8.82e- 3     0.155 
-#> 10 mixed  comm… FALSE        0.238       0.148  0.619   5.89 1.52e- 2     0.920 
+#>  9 compa… mixed FALSE        0.191       0.276  1.45    6.86 8.81e- 3     0.155 
+#> 10 mixed  comm… FALSE        0.237       0.147  0.619   5.87 1.54e- 2     0.920 
 #> # ℹ 20 more rows
 #> # ℹ 2 more variables: n_attempts <int>, verdict <chr>
 ```

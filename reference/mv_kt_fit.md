@@ -150,14 +150,14 @@ kt
 #> 2 skill(s), 256 student(s), 1007 attempt(s)
 #>              skill prior learn guess  slip
 #>  Plot whole number 0.930 0.449 0.500 0.071
-#>            Plot pi 0.676 0.624 0.051 0.108
+#>            Plot pi 0.675 0.624 0.051 0.108
 #> Fit on the same logs: RMSE 0.370, accuracy 0.809, AUC 0.718
 tidy(kt)
 #> # A tibble: 2 × 11
 #>   skill prior learn forget  guess   slip n_students n_attempts loglik iterations
 #>   <chr> <dbl> <dbl>  <dbl>  <dbl>  <dbl>      <int>      <int>  <dbl>      <int>
-#> 1 Plot… 0.930 0.449      0 0.5    0.0707        256        590  -182.         76
-#> 2 Plot… 0.676 0.624      0 0.0512 0.108         253        417  -253.        107
+#> 1 Plot… 0.930 0.449      0 0.5    0.0707        256        590  -182.         82
+#> 2 Plot… 0.675 0.624      0 0.0513 0.108         253        417  -253.        343
 #> # ℹ 1 more variable: converged <lgl>
 glance(kt)
 #> # A tibble: 1 × 9

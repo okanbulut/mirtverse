@@ -3,6 +3,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/LICENSE-text.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/adopt.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/agent-crew.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-hub.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-reading.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/articles/ai-translation.html</loc></url>
@@ -41,6 +42,8 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/acknowledge.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/add_lab_section.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/add_responses.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/agent_cat.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/agent_cat_check.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/agreement_report.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/ai_audit.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/aigfield.html</loc></url>
@@ -80,6 +83,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/fractions_logs.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/generate_isomorphs.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/generate_items.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/gg_agents.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/gg_coverage.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/gg_dif.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/gg_empirical.html</loc></url>
@@ -114,6 +118,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/launch_workbench.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/link_to_bank.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/linking.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/measure_agents.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mirtify.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mirtify_crosswalk.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/mirtverse-package.html</loc></url>
@@ -157,12 +162,14 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/numeracy.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/openended.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/pipeline_report.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/predict.mv_agent_irt.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/predict.mv_kt.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/predict.mv_scorer.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/predict_difficulty.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/preview_lab.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/profile_data.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/rater_facets.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/read_swebench.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/reexports.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/retire_items.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/review_packet.html</loc></url>
@@ -176,6 +183,7 @@
 <url><loc>https://www.okanbulut.com/mirtverse/reference/select_model.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/set_blueprint.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/set_cuts.html</loc></url>
+<url><loc>https://www.okanbulut.com/mirtverse/reference/sim_agents.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/sim_rt.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/simulate_cat.html</loc></url>
 <url><loc>https://www.okanbulut.com/mirtverse/reference/simulate_llm_respondents.html</loc></url>

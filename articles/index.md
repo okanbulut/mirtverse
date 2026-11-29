@@ -81,6 +81,14 @@ A short path for each kind of user.
   items and prepare human review, on any provider, while you approve,
   change or stop the work at each checkpoint.
 
+- [Agent psychometrics: Measuring AI agents like test
+  takers](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md):
+
+  Treat benchmark tasks as items and AI agents as test takers: Separate
+  what the language model contributes from what the scaffold
+  contributes, predict pairs nobody has run, and test a new agent on a
+  few adaptive tasks.
+
 - [Sharing results with a
   dashboard](https://www.okanbulut.com/mirtverse/articles/dashboards.md):
 
