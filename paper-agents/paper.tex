@@ -20,7 +20,7 @@
 \newcommand{\pkg}[1]{\textbf{#1}}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\title{Model or Scaffold? Decomposing Coding-Agent Ability\\ with Explanatory Item Response Theory}
+\title{Model or Scaffold? Decomposing the Ability of AI Coding Agents\\ with Explanatory Item Response Theory}
 \author{Okan Bulut\,\orcidlink{0000-0001-5853-1267}\thanks{Correspondence concerning this article should be
 addressed to Okan Bulut, Centre for Research in Applied Measurement and Evaluation, University of Alberta,
 6-110 Education Centre North, 11210 87 Ave NW, Edmonton, AB T6G 2G5, Canada. Email: \href{mailto:bulut@ualberta.ca}{bulut@ualberta.ca}}\\[0.4em]
@@ -117,9 +117,9 @@ leaderboard uses one harness, repeated attempts and a fixed reference scaffold. 
 \code{predict()}, \code{agent\_cat()} and \code{agent\_cat\_check()}, are part of the R package
 \pkg{mirtverse} \parencite{bulut2026mirtverse}.
 
-\section{Related work}
+\section{Related Work}
 
-\paragraph{IRT for AI evaluation.} \textcite{lalor2016building} first used IRT abilities in place of
+\paragraph{IRT for AI Evaluation.} \textcite{lalor2016building} first used IRT abilities in place of
 accuracy for NLP models, and \textcite{martinezplumed2019irt} applied IRT to classifiers at the instance
 level. \textcite{rodriguez2021evaluation} showed that difficulty and discrimination make leaderboards
 more reliable. \textcite{polo2024tiny} used IRT to estimate full-benchmark scores from about a hundred
@@ -129,7 +129,7 @@ and raised validity. \textcite{zhou2026lost} examined benchmark quality with ric
 takers and many items, and that item parameters are poorly recovered with 30 test takers; they
 recommend checking recovery by simulating from one's own fitted model, which we do in Study~1.
 
-\paragraph{Agents and scaffolds.} \textcite{ge2026agent} introduced the additive model--scaffold
+\paragraph{Agents and Scaffolds.} \textcite{ge2026agent} introduced the additive model--scaffold
 decomposition summarized above, together with task features drawn from issue text, patches and tests.
 \textcite{ndzomga2026efficient} studied task subsets for agent benchmarks under scaffold shift and
 found that rankings survive where absolute scores do not. \textcite{liu2026converged} showed that the
@@ -139,7 +139,7 @@ Our work differs from these in using a single likelihood-based model that treats
 pair as random effects, which gives a variance partition, a formal test of additivity and standard
 errors in one fit.
 
-\section{The model}
+\section{The Model}
 
 Let $y_{aj} \in \{0, 1\}$ record whether run $a$ resolved task $j$. Each run uses model $m(a)$ and
 scaffold $s(a)$. The cross-classified explanatory model is
@@ -157,7 +157,7 @@ $\mathbf{x}_j$ (here the repository) explain part of the difficulty and $\vareps
 the Rasch model with random persons and random items. When a run attempts a task $n_{aj}$ times, as in
 Study~3, $y_{aj}$ counts the successes and the same model is binomial.
 
-\paragraph{The pair term.} $\delta_a$ is the part of a run's ability that its model and scaffold do not
+\paragraph{The Pair Term.} $\delta_a$ is the part of a run's ability that its model and scaffold do not
 explain. In a design where each pair is run once, it is the model $\times$ scaffold interaction plus
 run-to-run noise, plus anything else that differs between runs with the same labels, such as a newer
 scaffold version or a different number of attempts. The purely additive model of
@@ -165,7 +165,7 @@ scaffold version or a different number of attempts. The purely additive model of
 likelihood ratio test of it is conservative because the null value lies on the boundary
 \parencite{self1987boundary}.
 
-\paragraph{The variance partition.} The shares $\sigma^2_\mu$, $\sigma^2_\gamma$ and $\sigma^2_\delta$
+\paragraph{The Variance Partition.} The shares $\sigma^2_\mu$, $\sigma^2_\gamma$ and $\sigma^2_\delta$
 of $\sigma^2_\mu + \sigma^2_\gamma + \sigma^2_\delta$ say how much of the spread in ability comes from the
 model, the scaffold and the pair. They are only meaningful where the design separates the three: If a
 scaffold is run with one model only, its $\gamma_s$ and that model's $\mu_m$ are identified only through
@@ -181,13 +181,13 @@ uncertainty in the task difficulties, the reported standard error of a run's abi
 standard deviation of $\theta_a$ given its own results, the fitted difficulties and a normal prior with
 the mean and SD of the fitted abilities (an expected a posteriori estimate on a grid).
 
-\paragraph{Predicting an unseen pair.} For a model and scaffold that were run separately but never
+\paragraph{Predicting an Unseen Pair.} For a model and scaffold that were run separately but never
 together, the predicted ability is $\hat\mu_m + \hat\gamma_s$, and its standard error adds the conditional
 variances of the two effects and $\hat\sigma^2_\delta$, since the new pair's own $\delta$ is unknown. A
 model or scaffold never seen gets a zero effect and its full variance. The predicted resolve rate averages
 $\operatorname{logit}^{-1}(\hat\theta - \hat b_j)$ over tasks.
 
-\paragraph{Adaptive testing.} A new run can be tested on a few tasks chosen one at a time
+\paragraph{Adaptive Testing.} A new run can be tested on a few tasks chosen one at a time
 \parencite{weiss1984cat, vanderlinden2010cat}. After each result we update the expected a posteriori
 ability, and the next task is the unused task whose difficulty is closest to the current estimate,
 which maximizes Fisher information under the Rasch model. \code{agent\_cat\_check()} replays this for
@@ -218,7 +218,7 @@ scaffold, 39 of the 65 scaffolds were run with a single model, and 34 scaffolds 
 mini-swe-agent, a fixed reference scaffold, accounts for 39 runs. Twelve model--scaffold cells hold
 more than one run. The connected core has 35 runs, 10 models and 10 scaffolds.
 
-\section{Study 1: Recovery in simulated leaderboards}
+\section{Study 1: Recovery in Simulated Leaderboards}
 
 \paragraph{Design.} Following \textcite{jiang2026trust} and \textcite{morris2019sim}, we simulated
 leaderboards close to the real one and checked what the model recovers. Each leaderboard had 15 models
@@ -261,7 +261,7 @@ The simulation has two lessons for the real data. The model recovers what it sho
 
 \section{Study 2: SWE-bench Verified}
 
-\subsection{Does knowing the model and scaffold help?}
+\subsection{Does Knowing the Model and Scaffold Help?}
 
 Table~\ref{tab:fits} compares three nested models. Adding model and scaffold effects to the Rasch model
 improved fit ($\chi^2(2) = 116.0$, $p < .001$; AIC and BIC both lower), and adding the repository as a task
@@ -292,7 +292,7 @@ runs resolved fits better than the Rasch model by AIC (50,663 against 53,181) an
 abilities from \pkg{mirt} correlate .999 with the M1 abilities, so the Rasch form costs little for ranking
 runs; we keep it because it is what the cross-classified model needs.
 
-\subsection{How is ability variance shared?}
+\subsection{How Is Ability Variance Shared?}
 
 Figure~\ref{fig:variance} shows the partition. On all 166 runs, model differences account for 53\% of
 the ability variance ($\hat\sigma^2_\mu = 1.66$), scaffold differences for 38\% ($\hat\sigma^2_\gamma =
@@ -354,7 +354,7 @@ ordered by their mean. Empty cells were never run.}
 \label{fig:core}
 \end{figure}
 
-\subsection{Predicting runs nobody has made}
+\subsection{Predicting Runs Nobody Has Made}
 
 We split the 166 runs into five folds at random, refitted M1 on four folds, and predicted each held-out run from its model and scaffold alone, before seeing any of its results. Held-out runs fall into four groups: Runs whose exact pair is also in the training folds (24 runs, mostly repeated submissions), runs whose model and scaffold were both seen but never together (36), runs with one of the two seen (83), and runs with neither seen (23). We compare the predicted resolve rate with three baselines: The grand mean of training runs, the mean of training runs with the same model, and an additive rule on rates (model mean plus scaffold mean minus grand mean).
 
@@ -388,7 +388,7 @@ Neither seen & 23 & 11.8 & 11.8 & 11.8 & 11.7 & 0.44 & 1.00 \\
 \label{fig:holdout}
 \end{figure}
 
-\subsection{Testing a new run on a few tasks}
+\subsection{Testing a New Run on a Few Tasks}
 
 For each held-out run we also ran an adaptive test on its own results, using the task difficulties from the other four folds, and compared it with random task sets of the same length scored by the same model (Figure~\ref{fig:cat}). Ten adaptive tasks gave abilities that correlated .94 with the full-benchmark abilities, against .88 for ten random tasks; 25 adaptive tasks reached .98 (random: .95), and 50 reached .99 (random: .97). The expected resolve rate from 25 adaptive tasks was within 3.2 points of the run's real resolve rate on average, against 4.8 points for 25 random tasks scored by the model and 7.0 points for the raw proportion resolved in those 25 tasks. A run that costs hundreds of dollars on all 500 tasks can thus be placed on the leaderboard's scale from a few dozen, provided the leaderboard's difficulties are available, as \textcite{ge2026agent} and \textcite{hofmann2025fluid} also found.
 
@@ -413,7 +413,7 @@ more than one model, and Terminus 2 accounts for 33 runs. The connected core kee
 scaffolds. We fitted Equation~\ref{eq:model} with binomial counts and no task features; each fit took a few
 seconds.
 
-\paragraph{Variance partition.} Adding model and scaffold effects to the Rasch model improved fit greatly
+\paragraph{Variance Partition.} Adding model and scaffold effects to the Rasch model improved fit greatly
 ($\chi^2(2) = 212.8$). On all runs, the model carries 88\% of the ability variance ($\hat\sigma^2_\mu = 2.40$),
 the scaffold 8\% ($\hat\sigma^2_\gamma = 0.22$) and the pair 4\% ($\hat\sigma^2_\delta = 0.10$); in the
 connected core the shares are 91\%, 5\% and 4\% (Figure~\ref{fig:variance}). All three terms are needed in
@@ -425,7 +425,7 @@ optimizer (\code{bobyqa}), with the uncleaned names (87\%, 10\%, 4\%), without e
 with only the 117 runs that made five attempts on at least 90\% of tasks (89\%, 7\%, 4\%), or with majority-vote
 binary scoring as in \textcite{ge2026agent} (89\%, 8\%, 3\%).
 
-\paragraph{A fixed reference scaffold.} Because the same models were run in Terminus 2 and in other scaffolds,
+\paragraph{A Fixed Reference Scaffold.} Because the same models were run in Terminus 2 and in other scaffolds,
 the model effects can be checked against an external standard. We refitted the model without any Terminus 2
 run and compared each model's effect with the ability of its Terminus 2 run, estimated by the Rasch model on
 all runs. For the 25 models with both, the correlation was .95 (Spearman .93; Figure~\ref{fig:terminus}). A
@@ -440,7 +440,7 @@ same model's Terminus 2 run.}
 \label{fig:terminus}
 \end{figure}
 
-\paragraph{Predicting held-out runs.} We left out each run in turn, refitted the model on the other 142 and
+\paragraph{Predicting Held-Out Runs.} We left out each run in turn, refitted the model on the other 142 and
 predicted the run from its model and scaffold. For the 102 runs whose model and scaffold had both been seen in
 other runs, the predicted resolve rate was off by 4.1 percentage points on average, against 4.9 for the mean of
 runs with the same model, 12.1 for the additive rule on rates and 18.4 for the grand mean, and the 95\%
@@ -461,19 +461,19 @@ interaction contrasts of \textcite{liu2026converged}, but the departure is small
 decomposition of \textcite{ge2026agent} predicts new pairs well, within 4 to 7 percentage points when both the
 model and the scaffold have been seen.
 
-\paragraph{What the pair term means.} $\delta_a$ mixes three things: Genuine interaction (a scaffold tuned
+\paragraph{What the Pair Term Means.} $\delta_a$ mixes three things: Genuine interaction (a scaffold tuned
 to one model family), differences hidden by the labels (scaffold versions, attempt budgets, prompts), and
 run-to-run noise. Repeated SWE-bench submissions with the same labels differed more than measurement error
 allows, so the third and second kinds are part of it. A leaderboard that recorded the model, scaffold version
 and attempt budget in a fixed form, as \textcite{liu2026converged} also ask, and that kept attempt-level
 results, would let the model separate these.
 
-\paragraph{Data quality.} Two of the 168 SWE-bench runs had task-level files that contradict their reported
+\paragraph{Data Quality.} Two of the 168 SWE-bench runs had task-level files that contradict their reported
 scores. Left in, they inflated the pair variance more than fivefold (from 0.29 to 1.67 logits$^2$), because
 a run that scores zero is an extreme pair effect. Anyone fitting such models to public leaderboard files should
 check task-level totals against reported scores first.
 
-\paragraph{Practical advice.} Leaderboard maintainers who want to say what scaffolds contribute need
+\paragraph{Practical Advice.} Leaderboard maintainers who want to say what scaffolds contribute need
 designs in which several scaffolds run the same models, ideally with repeated runs. A reference scaffold
 such as mini-swe-agent, run with every new model, gives model comparisons that hold the scaffold fixed;
 running a few strong models in every new scaffold would do the same for scaffolds. On both leaderboards, the choice of model matters far more than the choice of scaffold, but users should
@@ -487,7 +487,7 @@ than their protocols (tasks, time span, models), so the contrast between them is
 a controlled comparison. The adaptive-testing check reuses runs that also set the difficulties, which flatters it
 slightly; the held-out folds address this for prediction.
 
-\section*{Software and data availability}
+\section*{Software and Data Availability}
 
 The analyses use R \parencite{rcore2026}, \pkg{eirm} \parencite{bulut2021eirm}, \pkg{lme4}
 \parencite{bates2015lme4}, \pkg{mirt} \parencite{chalmers2012mirt} and \pkg{mirtverse}
@@ -496,7 +496,7 @@ reproduce every number and figure are in the repository's \code{paper-agents} fo
 are available from \url{https://github.com/SWE-bench/experiments}, and the Terminal-Bench 2.0 results from
 \url{https://github.com/dariakryvosheieva/agent-psychometrics} (MIT license).
 
-\section*{Use of generative AI}
+\section*{Use of Generative AI}
 
 The author used Claude, an AI assistant from Anthropic, to help write the analysis code. The author designed the study, checked every analysis and number, and takes full responsibility for the content.
 

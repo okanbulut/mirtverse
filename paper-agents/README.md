@@ -1,7 +1,7 @@
 # Model or Scaffold? (preprint)
 
-Code and LaTeX source for the preprint "Model or Scaffold? Decomposing Coding-Agent Ability with
-Explanatory Item Response Theory".
+Code and LaTeX source for the preprint "Model or Scaffold? Decomposing the Ability of AI Coding Agents
+with Explanatory Item Response Theory".
 
 1. Get the SWE-bench results (not redistributed here):
    `git clone --depth 1 --filter=blob:none --sparse https://github.com/SWE-bench/experiments`,
