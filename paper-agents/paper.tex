@@ -41,19 +41,18 @@ We frame the question as a cross-classified explanatory item response model
 model--scaffold pair are crossed random effects on ability, tasks are random items, and task features
 explain difficulty. Fitted as a generalized linear mixed model with standard software, the model
 gives a variance partition, a likelihood ratio test of additivity, and standard errors for every
-ability and every prediction. We apply it to all 168 public runs of SWE-bench Verified (84,000
-task results), to 143 runs of Terminal-Bench 2.0 with repeated attempts (62,682 attempts), and to
-simulated leaderboards. On SWE-bench Verified, 15\% of the ability variance sits with the model, 40\%
-with the scaffold and 45\% with the pair, but 93 of 111 models appear in only one scaffold. Where
-models and scaffolds cross, the scaffold variance falls to zero and the pair term carries half of the
-variance ($\chi^2(1) = 1870$). Terminal-Bench 2.0, which runs every submission in one harness with
-five attempts per task and runs many models in a fixed reference scaffold, gives a different picture:
-88\% of the variance sits with the model, 8\% with the scaffold and 4\% with the pair. Additivity is
-still rejected there, but the departure is small, a model's effect estimated without the reference
-scaffold correlates .95 with its ability in that scaffold, and a held-out run is predicted from its
-model and scaffold within 4 percentage points. The large pair variance on SWE-bench Verified therefore
-reflects heterogeneous submissions more than model--scaffold interaction. Adaptive testing with the
-fitted difficulties recovers full-benchmark ability from a few dozen tasks (25 tasks: $r = .97$). Everything runs in the R package \pkg{mirtverse}.
+ability and every prediction. We apply it to 166 public runs of SWE-bench Verified (83,000 task
+results), to 143 runs of Terminal-Bench 2.0 with repeated attempts (62,682 attempts), and to
+simulated leaderboards. On all SWE-bench Verified runs, 53\% of the ability variance sits with the
+model, 38\% with the scaffold and 9\% with the pair, but 93 of 111 models appear in only one scaffold,
+so model and scaffold are largely confounded. Where models and scaffolds cross, the model carries 81\%,
+the scaffold 14\% and the pair 5\%. Terminal-Bench 2.0, whose leaderboard runs every submission in one
+harness with five attempts per task, gives the same picture: 88\% model, 8\% scaffold and 4\% pair. On
+both benchmarks the pair term is statistically needed, so ability is not strictly additive, but the
+departure is small. A model's effect estimated without a fixed reference scaffold correlates .95 with
+its ability in that scaffold, and a held-out run is predicted from its model and scaffold within 4 to 7
+percentage points. Adaptive testing with the fitted difficulties recovers full-benchmark ability from a
+few dozen tasks (25 tasks: $r = .98$). Everything runs in the R package \pkg{mirtverse}.
 
 \medskip\noindent\textbf{Keywords:} Item response theory, explanatory IRT, AI agents, SWE-bench,
 benchmark evaluation, computerized adaptive testing
@@ -112,8 +111,8 @@ unseen pair comes with a standard error, and we check the coverage of the result
 held-out runs.
 \end{enumerate}
 
-We report a simulation study of parameter recovery (Study~1), an analysis of all 168 public runs
-of SWE-bench Verified (Study~2), and a replication on Terminal-Bench 2.0 (Study~3), a benchmark whose
+We report a simulation study of parameter recovery (Study~1), an analysis of 166 public runs of
+SWE-bench Verified (Study~2), and a replication on Terminal-Bench 2.0 (Study~3), a benchmark whose
 leaderboard uses one harness, repeated attempts and a fixed reference scaffold. The functions used here, \code{measure\_agents()},
 \code{predict()}, \code{agent\_cat()} and \code{agent\_cat\_check()}, are part of the R package
 \pkg{mirtverse} \parencite{bulut2026mirtverse}.
@@ -164,7 +163,7 @@ run-to-run noise, plus anything else that differs between runs with the same lab
 scaffold version or a different number of attempts. The purely additive model of
 \textcite{ge2026agent} sets $\sigma^2_\delta = 0$; this is a restriction on a variance parameter, and a
 likelihood ratio test of it is conservative because the null value lies on the boundary
-\parencite{gelman2007}.
+\parencite{self1987boundary}.
 
 \paragraph{The variance partition.} The shares $\sigma^2_\mu$, $\sigma^2_\gamma$ and $\sigma^2_\delta$
 of $\sigma^2_\mu + \sigma^2_\gamma + \sigma^2_\delta$ say how much of the spread in ability comes from the
@@ -199,9 +198,14 @@ the same length.
 
 We read every run in the \code{evaluation/verified} folder of the SWE-bench experiments repository
 \parencite{swebench2026experiments} in November 2026: 168 runs submitted between October 2023 and
-September 2026, each scored on all 500 tasks, for 84,000 results. A task that a run did not attempt or
-did not produce a patch for counts as unresolved, the convention the leaderboard uses. The mean resolve
-rate is .525, runs range from 0 to .792, and 27 tasks were resolved by no run.
+September 2026, each scored on all 500 tasks. A task that a run did not attempt or did not produce a patch
+for counts as unresolved, the convention the leaderboard uses. As a quality check, we compared each run's
+resolve rate computed from its task-level results with the resolve rate reported in its metadata. All
+runs agreed within one percentage point except two whose task-level files are broken: A Gemini 3 Pro run
+in mini-swe-agent reports 69.6\% but marks every task unresolved, and a Claude 3.7 Sonnet run in
+mini-swe-agent reports 52.8\% but marks 89.8\% of tasks unresolved. We dropped both, which leaves 166 runs
+and 83,000 results. The mean resolve rate is .531, runs range from .004 to .792, and 27 tasks were
+resolved by no run.
 
 Each run's \code{metadata.yaml} names its model and its scaffold, but not in a standard form
 \parencite[see also][]{liu2026converged}. We lowercased names, removed organization prefixes, URLs and
@@ -211,11 +215,8 @@ scaffold family. Runs that do not disclose the model (34 runs) get a model of th
 use several models (23 runs) are treated as one ensemble model. The cleaned data have 111 models (77
 disclosed single models) and 65 scaffolds. The design is sparse: 93 of the 111 models appear in a single
 scaffold, 39 of the 65 scaffolds were run with a single model, and 34 scaffolds have a single run.
-mini-swe-agent, a fixed reference scaffold, accounts for 41 runs. Thirteen model--scaffold cells hold
-more than one run. The connected core has 38 runs, 11 models and 10 scaffolds.
-
-The analysis code is in the \code{paper-agents} folder of the \pkg{mirtverse} repository. The SWE-bench
-results are not redistributed with it, and \code{read\_swebench()} reads them from a local copy.
+mini-swe-agent, a fixed reference scaffold, accounts for 39 runs. Twelve model--scaffold cells hold
+more than one run. The connected core has 35 runs, 10 models and 10 scaffolds.
 
 \section{Study 1: Recovery in simulated leaderboards}
 
@@ -256,47 +257,49 @@ Scaffold & Pair & Model & Scaffold & Pair & Model & Scaffold & $r$ & MAE & Cover
 \label{fig:sim}
 \end{figure}
 
-The simulation has two lessons for the real data. The model recovers what it should when the design is crossed, so a large pair variance in the real data is not an estimation artifact. And when the pair SD is near 1, as it is on SWE-bench Verified, no method that knows only the model and the scaffold can predict a new pair closely.
+The simulation has two lessons for the real data. The model recovers what it should when the design is crossed, including small pair variances, so the variance partitions in Studies~2 and~3 are not estimation artifacts. And the size of the pair SD decides how well a new pair can be predicted: The real pair SDs (0.3 to 0.6 logits) are close to the favorable condition.
 
 \section{Study 2: SWE-bench Verified}
 
 \subsection{Does knowing the model and scaffold help?}
 
 Table~\ref{tab:fits} compares three nested models. Adding model and scaffold effects to the Rasch model
-improved fit ($\chi^2(2) = 55.6$, $p < .001$; AIC and BIC both lower), and adding the repository as a task
-feature improved it further ($\chi^2(11) = 35.2$, $p < .001$), although BIC prefers the model without it.
-The repository explains 7\% of the variance in task difficulty: Scikit-learn tasks are clearly easier than the astropy baseline ($p = .001$), and the other repositories differ less clearly. Ability estimates are very precise (median SE 0.14 logits,
-reliability .99), because each run took all 500 tasks.
+improved fit ($\chi^2(2) = 116.0$, $p < .001$; AIC and BIC both lower), and adding the repository as a task
+feature improved it further ($\chi^2(11) = 35.3$, $p < .001$), although BIC prefers the model without it.
+The repository explains 7\% of the variance in task difficulty: Scikit-learn tasks are clearly easier than the
+astropy baseline ($p < .001$), and the other repositories differ less clearly. Ability estimates are very
+precise (median SE 0.14 logits, reliability .99), because each run took all 500 tasks. Each fit took a few
+minutes.
 
 \begin{table}[t]
 \centering
-\caption{Model comparison on 168 runs $\times$ 500 tasks.}
+\caption{Model comparison on 166 runs $\times$ 500 tasks.}
 \label{tab:fits}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrr}
 \toprule
-Model & Parameters & AIC & BIC & Minutes \\
+Model & Parameters & AIC & BIC \\
 \midrule
-M0: Rasch (run and task random) & 3 & 55,501.8 & 55,529.8 & 0.3 \\
-M1: + model and scaffold & 5 & 55,450.3 & 55,497.0 & 2.0 \\
-M2: + repository & 16 & 55,437.1 & 55,586.5 & 6.8 \\
+M0: Rasch (run and task random) & 3 & 55,118.2 & 55,146.2 \\
+M1: + model and scaffold & 5 & 55,006.2 & 55,052.9 \\
+M2: + repository & 16 & 54,992.9 & 55,142.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 A 2PL model fitted with \pkg{mirt} \parencite{chalmers2012mirt} to the 473 tasks that some but not all
-runs resolved fits better than the Rasch model by AIC (51,118 against 53,572) and BIC (54,074 against
-55,053), and the median discrimination is 2.3. Abilities from the two models correlate .994, and Rasch
+runs resolved fits better than the Rasch model by AIC (50,663 against 53,181) and BIC (53,607 against
+54,656), and the median discrimination is 2.3. Abilities from the two models correlate .995, and Rasch
 abilities from \pkg{mirt} correlate .999 with the M1 abilities, so the Rasch form costs little for ranking
 runs; we keep it because it is what the cross-classified model needs.
 
 \subsection{How is ability variance shared?}
 
-Figure~\ref{fig:variance} shows the partition. On all 168 runs, model differences account for 15\% of
-the ability variance ($\hat\sigma^2_\mu = 0.57$), scaffold differences for 40\% ($\hat\sigma^2_\gamma =
-1.51$) and the pair for 45\% ($\hat\sigma^2_\delta = 1.67$). Read naively, scaffolds matter almost three
-times as much as models. The design does not support that reading. With 93 models in one scaffold and 39
-scaffolds with one model, most runs are the only evidence for both their model and their scaffold, and
-the split between $\mu$ and $\gamma$ for those runs is set by the prior, not the data.
+Figure~\ref{fig:variance} shows the partition. On all 166 runs, model differences account for 53\% of
+the ability variance ($\hat\sigma^2_\mu = 1.66$), scaffold differences for 38\% ($\hat\sigma^2_\gamma =
+1.19$) and the pair for 9\% ($\hat\sigma^2_\delta = 0.29$). The scaffold share is hard to trust. With 93
+models in one scaffold and 39 scaffolds with one model, most runs are the only evidence for both their model
+and their scaffold, and the split between $\mu$ and $\gamma$ for those runs is set mostly by the
+random-effects prior, not by the data.
 
 \begin{figure}[t]
 \centering
@@ -309,36 +312,39 @@ connected core.}
 \end{figure}
 
 In the connected core, where every model was run in at least two scaffolds and every scaffold with at
-least two models, the picture changes. The scaffold variance goes to zero ($\hat\sigma^2_\gamma < 10^{-10}$),
-the model carries 48\% ($\hat\sigma^2_\mu = 3.82$) and the pair 52\% ($\hat\sigma^2_\delta = 4.11$). Likelihood
-ratio tests in the core (Table~\ref{tab:core}) say the same thing: Dropping the scaffold term changes nothing,
-dropping the model term costs $\chi^2(1) = 6.5$ ($p = .011$), and dropping the pair term costs
-$\chi^2(1) = 1870$. Without the pair term, the additive model puts 17\% of the variance on scaffolds
-($\hat\sigma^2_\gamma = 1.05$), so an additive fit attributes to scaffolds what is really specific to
-particular pairs. The partition is not an artifact of undisclosed or ensemble runs: Refitting M1 on the 111 runs with one disclosed model (59 models, 39 scaffolds) gives 25\% model, 23\% scaffold and 52\% pair.
+least two models, the model carries 81\% of the variance ($\hat\sigma^2_\mu = 5.11$), the scaffold 14\%
+($\hat\sigma^2_\gamma = 0.85$) and the pair 5\% ($\hat\sigma^2_\delta = 0.31$). With only 10 models and 10 scaffolds these shares are imprecise: Parametric bootstrap intervals (100
+replications) run from .54 to .93 for the model, .02 to .39 for the scaffold and .02 to .14 for the pair, and
+a second optimizer gave the same estimates. Likelihood ratio tests
+in the core (Table~\ref{tab:core}) agree: Dropping the model term costs $\chi^2(1) = 24.7$ and dropping the
+pair term $\chi^2(1) = 184.9$ (both $p < .001$), while the scaffold term is not significant
+($\chi^2(1) = 2.6$, $p = .11$; the test is conservative at the boundary). Without the pair term, the additive
+model puts 19\% of the variance on scaffolds, so an additive fit moves some pair-specific variance onto
+scaffolds. The partition is not an artifact of undisclosed or ensemble runs: Refitting M1 on the 109 runs with
+one disclosed model (59 models, 39 scaffolds) gives 68\% model, 24\% scaffold and 7\% pair.
 
 \begin{table}[t]
 \centering
-\caption{Likelihood ratio tests in the connected core (38 runs, 11 models, 10 scaffolds). Each row
+\caption{Likelihood ratio tests in the connected core (35 runs, 10 models, 10 scaffolds). Each row
 drops one term from the full model with model, scaffold, pair and task effects.}
 \label{tab:core}
 \begin{tabular}{lrrr}
 \toprule
 Term dropped & $\chi^2$ & df & $p$ \\
 \midrule
-Scaffold & 0.0 & 1 & 1.00 \\
-Model & 6.5 & 1 & .011 \\
-Model--scaffold pair & 1869.9 & 1 & $< .001$ \\
+Scaffold & 2.6 & 1 & .11 \\
+Model & 24.7 & 1 & $< .001$ \\
+Model--scaffold pair & 184.9 & 1 & $< .001$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On all 168 runs, the additive model is also rejected: Dropping the pair term from M1 raises the deviance by
-1,960 on one degree of freedom, and the pair SD is 1.29 logits, larger than the model SD. Figure~\ref{fig:core}
-shows why. Within the core, the same model gains or loses tens of percentage points between scaffolds, and the
-gain is not the same for different models: Claude 3.7 Sonnet resolved 62\% of tasks in SWE-agent but 10\% in mini-swe-agent, while Claude Sonnet 4 scored about the same in both, and Gemini 3 Pro resolved 37\% in mini-swe-agent and 77\% in live-swe-agent. Among model pairs run in the same two scaffolds, the ordering of
-the two models reversed in 1 of 16 comparisons (Claude 3 Opus and GPT-4 in SWE-agent and a retrieval
-baseline), so reversals are rare, but the size of the gap changes a great deal.
+On all 166 runs, the additive model is also rejected: Dropping the pair term from M1 raises the deviance by
+228 on one degree of freedom. The pair SD is 0.54 logits, against 1.29 for models. Figure~\ref{fig:core} shows
+both patterns. Rows differ much more than columns, so the model matters most, but the scaffold that helps one
+model does not always help another: EPAM's agent gave Claude 3.5 Sonnet its best result (53\%) and GPT-4o one of
+its worst (26\%, against 38\% to 39\% in Agentless and AutoCodeRover). Among model pairs run in the same two
+scaffolds, the ordering of the two models reversed in 2 of 15 comparisons, both with small gaps.
 
 \begin{figure}[t]
 \centering
@@ -350,11 +356,11 @@ ordered by their mean. Empty cells were never run.}
 
 \subsection{Predicting runs nobody has made}
 
-We split the 168 runs into five folds at random, refitted M1 on four folds, and predicted each held-out run from its model and scaffold alone, before seeing any of its results. Held-out runs fall into four groups: Runs whose exact pair is also in the training folds (24 runs, mostly repeated submissions), runs whose model and scaffold were both seen but never together (36), runs with one of the two seen (86), and runs with neither seen (22). We compare the predicted resolve rate with three baselines: The grand mean of training runs, the mean of training runs with the same model, and an additive rule on rates (model mean plus scaffold mean minus grand mean).
+We split the 166 runs into five folds at random, refitted M1 on four folds, and predicted each held-out run from its model and scaffold alone, before seeing any of its results. Held-out runs fall into four groups: Runs whose exact pair is also in the training folds (24 runs, mostly repeated submissions), runs whose model and scaffold were both seen but never together (36), runs with one of the two seen (83), and runs with neither seen (23). We compare the predicted resolve rate with three baselines: The grand mean of training runs, the mean of training runs with the same model, and an additive rule on rates (model mean plus scaffold mean minus grand mean).
 
-Table~\ref{tab:holdout} and Figure~\ref{fig:holdout} show that no method predicts a new run well. For the 36 unseen pairs whose model and scaffold were both seen, the explanatory model misses the resolve rate by 11.9 points on average, against 10.3 for the model mean and 14.7 for the additive rule on rates. This is what a pair SD of 1.3 logits implies: Knowing the model and the scaffold leaves most of a run's distinctive ability unknown. The model's advantage is that it knows this. Its 95\% intervals for these runs' abilities covered the full-benchmark ability in 94\% of cases, and the intervals for runs with an unseen model or scaffold were wide enough to cover all of them. For repeated runs of a pair already in the training data, the prediction is the earlier run's own ability with its small standard error, and those intervals covered only 46\% of the time: Two submissions with the same model and scaffold labels differ far more than measurement error allows, which is direct evidence that part of $\delta_a$ is run-to-run and version-to-version variation rather than a stable interaction.
+Table~\ref{tab:holdout} and Figure~\ref{fig:holdout} show the results. For the 36 unseen pairs whose model and scaffold were both seen, the explanatory model missed the resolve rate by 7.4 points on average, about as well as the mean of the same model's other runs (7.2) and much better than the additive rule on rates (13.7) or the grand mean (19.3). Its 95\% intervals for these runs' abilities covered the full-benchmark ability in 94\% of cases. When only one of the two was seen, the error rose to 11.2 points, and with neither seen the model can only predict the average. For repeated runs of a pair already in the training data, the prediction is close (4.6 points), but its interval, which uses the earlier run's small standard error, covered only 58\% of the time: Two submissions with the same labels differ more than measurement error allows, so part of $\delta_a$ is run-to-run and version-to-version variation.
 
-Task-level log loss tells the same story. For unseen pairs, the model's predicted probabilities beat the task's training resolve rate (0.43 against 0.50 per task), because they combine the task's difficulty with the run's predicted level. Within a run, however, the model orders tasks only by difficulty, so its within-run AUC (.91) is the same as that of the task resolve rate; most of the discrimination in task-level prediction comes from the tasks, not from knowing the agent.
+Task-level log loss tells the same story. For unseen pairs, the model's predicted probabilities beat the task's training resolve rate (0.35 against 0.49 per task), because they combine the task's difficulty with the run's predicted level. Within a run, however, the model orders tasks only by difficulty, so its within-run AUC (.92) is the same as that of the task resolve rate; most of the discrimination in task-level prediction comes from the tasks, not from knowing the agent.
 
 \begin{table}[t]
 \centering
@@ -367,10 +373,10 @@ Task-level log loss tells the same story. For unseen pairs, the model's predicte
 \cmidrule(lr){3-6}
 Held-out run & $n$ & Grand & Model & Additive & IRT & Log loss & Coverage \\
 \midrule
-Same pair in training & 24 & 14.8 & 10.1 & 15.7 & 11.5 & 0.63 & .46 \\
-Model and scaffold seen apart & 36 & 19.1 & 10.3 & 14.7 & 11.9 & 0.43 & .94 \\
-One of them seen & 86 & 16.7 & 15.3 & 9.2 & 11.4 & 0.39 & 1.00 \\
-Neither seen & 22 & 11.9 & 11.9 & 11.9 & 11.9 & 0.45 & 1.00 \\
+Same pair in training & 24 & 14.4 & 4.5 & 10.3 & 4.6 & 0.34 & .58 \\
+Model and scaffold seen apart & 36 & 19.3 & 7.2 & 13.7 & 7.4 & 0.35 & .94 \\
+One of them seen & 83 & 16.1 & 15.7 & 9.6 & 11.2 & 0.40 & .96 \\
+Neither seen & 23 & 11.8 & 11.8 & 11.8 & 11.7 & 0.44 & 1.00 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -384,7 +390,7 @@ Neither seen & 22 & 11.9 & 11.9 & 11.9 & 11.9 & 0.45 & 1.00 \\
 
 \subsection{Testing a new run on a few tasks}
 
-For each held-out run we also ran an adaptive test on its own results, using the task difficulties from the other four folds, and compared it with random task sets of the same length scored by the same model (Figure~\ref{fig:cat}). Ten adaptive tasks gave abilities that correlated .94 with the full-benchmark abilities, against .87 for ten random tasks; 25 adaptive tasks reached .97 (random: .95), and 50 reached .99 (random: .97). The expected resolve rate from 25 adaptive tasks was within 3.6 points of the run's real resolve rate on average, against 4.8 points for 25 random tasks scored by the model and 6.9 points for the raw proportion resolved in those 25 tasks. A run that costs hundreds of dollars on all 500 tasks can thus be placed on the leaderboard's scale from a few dozen, provided the leaderboard's difficulties are available, as \textcite{ge2026agent} and \textcite{hofmann2025fluid} also found.
+For each held-out run we also ran an adaptive test on its own results, using the task difficulties from the other four folds, and compared it with random task sets of the same length scored by the same model (Figure~\ref{fig:cat}). Ten adaptive tasks gave abilities that correlated .94 with the full-benchmark abilities, against .88 for ten random tasks; 25 adaptive tasks reached .98 (random: .95), and 50 reached .99 (random: .97). The expected resolve rate from 25 adaptive tasks was within 3.2 points of the run's real resolve rate on average, against 4.8 points for 25 random tasks scored by the model and 7.0 points for the raw proportion resolved in those 25 tasks. A run that costs hundreds of dollars on all 500 tasks can thus be placed on the leaderboard's scale from a few dozen, provided the leaderboard's difficulties are available, as \textcite{ge2026agent} and \textcite{hofmann2025fluid} also found.
 
 \begin{figure}[t]
 \centering
@@ -397,7 +403,7 @@ For each held-out run we also ran an adaptive test on its own results, using the
 
 \paragraph{Data.} Terminal-Bench 2.0 \parencite{merrill2026terminal} has 89 tasks done in a computer terminal,
 from compiling software to cryptanalysis. Its leaderboard runs every submission through one evaluation harness,
-asks for five attempts per task, and its authors ran most models themselves in a fixed reference scaffold,
+asks for five attempts per task, and its authors ran many models themselves in a fixed reference scaffold,
 Terminus 2. We used the per-attempt results that \textcite{ge2026agent} collected from the leaderboard and
 released under the MIT license: 143 runs submitted between October 2025 and May 2026, with 62,682 attempts
 (47.2\% successful). Most runs made five attempts per task. We cleaned model and scaffold names as in Study~2
@@ -412,8 +418,12 @@ seconds.
 the scaffold 8\% ($\hat\sigma^2_\gamma = 0.22$) and the pair 4\% ($\hat\sigma^2_\delta = 0.10$); in the
 connected core the shares are 91\%, 5\% and 4\% (Figure~\ref{fig:variance}). All three terms are needed in
 the core: Dropping the scaffold costs $\chi^2(1) = 15.3$, the model $\chi^2(1) = 145.4$ and the pair
-$\chi^2(1) = 181.2$ (all $p < .001$). So additivity is rejected here too, but the pair SD is 0.31 logits,
-against 1.29 on SWE-bench Verified, and an additive model is a good approximation.
+$\chi^2(1) = 181.2$ (all $p < .001$). So additivity is rejected here too, but the pair SD is 0.31 logits, close
+to the 0.56 of the SWE-bench core, and an additive model is a good approximation. Parametric bootstrap intervals (100 replications) for the shares on all runs were .82 to .93 for the
+model, .04 to .14 for the scaffold and .02 to .06 for the pair. The partition barely moved with another
+optimizer (\code{bobyqa}), with the uncleaned names (87\%, 10\%, 4\%), without ensemble runs (87\%, 8\%, 4\%),
+with only the 117 runs that made five attempts on at least 90\% of tasks (89\%, 7\%, 4\%), or with majority-vote
+binary scoring as in \textcite{ge2026agent} (89\%, 8\%, 3\%).
 
 \paragraph{A fixed reference scaffold.} Because the same models were run in Terminus 2 and in other scaffolds,
 the model effects can be checked against an external standard. We refitted the model without any Terminus 2
@@ -442,35 +452,37 @@ intervals covered the run's ability 93\% of the time. With only one of the two s
 The model--scaffold question has a measurement answer and a design answer. The measurement answer is that
 a cross-classified explanatory IRT model, fitted with standard mixed-model software in seconds to minutes,
 separates the parts of an agent's ability as far as the data allow, tests additivity directly, and attaches
-uncertainty to every number. The design answer is that the two leaderboards allow very different conclusions.
-On SWE-bench Verified, the apparent dominance of scaffolds comes from runs whose model and scaffold appear
-nowhere else, and where models and scaffolds cross, about half of the variance is specific to the pair. On
-Terminal-Bench 2.0, where one harness runs every submission, each task is attempted five times and most models
-also run in a fixed reference scaffold, the language model accounts for nearly 90\% of the variance, scaffolds
-for 5\% to 8\%, and the pair for 4\%. Both findings reject strict additivity, in line with the interaction
-contrasts of \textcite{liu2026converged}, but on the controlled leaderboard the departure is small enough that
-the additive decomposition of \textcite{ge2026agent} predicts new pairs well.
+uncertainty to every number. The design answer is that the split is only trustworthy where models and
+scaffolds cross. On all SWE-bench Verified runs, scaffolds seem to carry 38\% of the variance, but most of
+those runs are the only evidence for both their model and their scaffold. Where the design crosses, both
+leaderboards say the same thing: The language model accounts for 81\% to 91\% of the ability variance,
+scaffolds for 5\% to 14\%, and the specific pair for 4\% to 5\%. Both reject strict additivity, in line with the
+interaction contrasts of \textcite{liu2026converged}, but the departure is small enough that the additive
+decomposition of \textcite{ge2026agent} predicts new pairs well, within 4 to 7 percentage points when both the
+model and the scaffold have been seen.
 
 \paragraph{What the pair term means.} $\delta_a$ mixes three things: Genuine interaction (a scaffold tuned
 to one model family), differences hidden by the labels (scaffold versions, attempt budgets, prompts), and
-run-to-run noise. The contrast between the two leaderboards suggests that most of the pair variance on
-SWE-bench Verified is of the second and third kind. Its submissions span almost three years, use their own
-harnesses and attempt budgets, and are scored on a single attempt, and repeated submissions with the same
-labels differed far more than measurement error allows. Terminal-Bench 2.0 holds the harness and the number of
-attempts fixed, and its pair variance is less than a tenth as large. A leaderboard that
-recorded the model, scaffold version and attempt budget in a fixed form, as \textcite{liu2026converged} also
-ask, would let the model separate these.
+run-to-run noise. Repeated SWE-bench submissions with the same labels differed more than measurement error
+allows, so the third and second kinds are part of it. A leaderboard that recorded the model, scaffold version
+and attempt budget in a fixed form, as \textcite{liu2026converged} also ask, and that kept attempt-level
+results, would let the model separate these.
+
+\paragraph{Data quality.} Two of the 168 SWE-bench runs had task-level files that contradict their reported
+scores. Left in, they inflated the pair variance more than fivefold (from 0.29 to 1.67 logits$^2$), because
+a run that scores zero is an extreme pair effect. Anyone fitting such models to public leaderboard files should
+check task-level totals against reported scores first.
 
 \paragraph{Practical advice.} Leaderboard maintainers who want to say what scaffolds contribute need
 designs in which several scaffolds run the same models, ideally with repeated runs. A reference scaffold
 such as mini-swe-agent, run with every new model, gives model comparisons that hold the scaffold fixed;
-running a few strong models in every new scaffold would do the same for scaffolds. Under such controls, the choice of model matters far more than the choice of scaffold, but users should
+running a few strong models in every new scaffold would do the same for scaffolds. On both leaderboards, the choice of model matters far more than the choice of scaffold, but users should
 still test a model in the scaffold they will deploy, because the pair term is never zero.
 
 \paragraph{Limitations.} The data are observational and self-submitted: Teams choose models and scaffolds
 together, so none of the effects is causal. The Rasch form fits worse than the 2PL, although the rankings
 barely change; a cross-classified 2PL would let discrimination vary but is harder to fit. Tasks are scored
-by the benchmark's tests, which can be weak or leaked \parencite{liang2026illusion}. The two benchmarks differ in more
+by the benchmark's tests, and public tasks may have leaked into training data \parencite{liang2026illusion}. The two benchmarks differ in more
 than their protocols (tasks, time span, models), so the contrast between them is suggestive rather than
 a controlled comparison. The adaptive-testing check reuses runs that also set the difficulties, which flatters it
 slightly; the held-out folds address this for prediction.

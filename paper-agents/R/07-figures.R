@@ -9,7 +9,7 @@ fits <- readRDS("results/fits.rds"); core <- readRDS("results/core.rds")
 sh <- function(v, lab) { v <- v[c("model", "scaffold", "agent")]; v[is.na(v)] <- 0
   data.frame(sample = lab, part = c("model", "scaffold", "pair"), share = v / sum(v), var = v) }
 v1 <- setNames(fits$variance$variance, fits$variance$group)
-d1 <- rbind(sh(v1, "All 168 runs"),
+d1 <- rbind(sh(v1, sprintf("All %d runs", nrow(fits$agents))),
             sh(core$var_full, sprintf("Connected core (%d runs)", core$runs)),
             sh(c(core$var_no_pair, agent = 0), "Core, additive model\n(no pair term)"))
 if (!is.null(core$sens)) {
