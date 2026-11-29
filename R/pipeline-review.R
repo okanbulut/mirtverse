@@ -65,7 +65,8 @@ review_packet <- function(p, file = "review-packet.csv", reviewers = NULL, ai_sc
                      item = vapply(seq_len(nrow(it)), function(j) item_text(it, j), character(1)),
                      key = ifelse(it$type == "mc", it$key, ""),
                      rubric = vapply(it$rubric, rubric_text, character(1)),
-                     source = it$source, ai_screen = ifelse(is.na(it$ai_screen), "", it$ai_screen),
+                     source = it$source, ai_screen = ifelse(is.na(it$ai_screen), "",
+                                        ifelse(nzchar(it$ai_screen), it$ai_screen, "No concerns")),
                      stringsAsFactors = FALSE)[keep, , drop = FALSE]
   if (!is.null(reviewers))
     rows <- do.call(rbind, lapply(reviewers, function(r) cbind(rows, reviewer = r)))

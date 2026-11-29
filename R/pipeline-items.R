@@ -340,6 +340,7 @@ item_writer_prompt <- function() paste(
   "Follow item-writing guidelines: one clear problem per stem; no clues to the answer; no 'all of the above' or 'none of the above'; options of similar length and form; exactly one correct option; distractors that reflect real misconceptions; fair, accessible and free of cultural, gender or regional bias.",
   "For open-ended items, write a rubric with a descriptor and a short anchor response for every score point from 0 to the maximum.",
   "Do not repeat items you are shown as existing.",
+  "Write mathematics as plain text that reads the same everywhere (3/8, 2 1/4, x^2, 4 x 5), never LaTeX or markup, and use the same style in the stem and every option.",
   sep = "\n")
 
 item_type_spec <- function(tp, n_options) {

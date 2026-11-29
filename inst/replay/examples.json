@@ -29,13 +29,13 @@
       }
     },
     {
-      "key": "0eaf78bc14398c62650a0e9e6bde03ff",
+      "key": "a622ab3b3d7eb0359ef458f4aa98e31a",
       "function_name": "generate_items",
       "provider": "authored",
       "model": "",
       "recorded": "2026-11-02",
       "structured": true,
-      "system": "You are an experienced assessment developer writing items for a test.\nWrite original items that measure the stated construct and content cell, at the stated cognitive level, for the stated population.\nFollow item-writing guidelines: one clear problem per stem; no clues to the answer; no 'all of the above' or 'none of the above'; options of similar length and form; exactly one correct option; distractors that reflect real misconceptions; fair, accessible and free of cultural, gender or regional bias.\nFor open-ended items, write a rubric with a descriptor and a short anchor response for every score point from 0 to the maximum.\nDo not repeat items you are shown as existing.",
+      "system": "You are an experienced assessment developer writing items for a test.\nWrite original items that measure the stated construct and content cell, at the stated cognitive level, for the stated population.\nFollow item-writing guidelines: one clear problem per stem; no clues to the answer; no 'all of the above' or 'none of the above'; options of similar length and form; exactly one correct option; distractors that reflect real misconceptions; fair, accessible and free of cultural, gender or regional bias.\nFor open-ended items, write a rubric with a descriptor and a short anchor response for every score point from 0 to the maximum.\nDo not repeat items you are shown as existing.\nWrite mathematics as plain text that reads the same everywhere (3/8, 2 1/4, x^2, 4 x 5), never LaTeX or markup, and use the same style in the stem and every option.",
       "prompt": "Construct: Grade 7 numeracy\nTest takers: Grade 7 students\nScore use: classroom diagnostic\nContent: Ratios and rates\nCognitive level: Apply\nWrite 2 multiple-choice (4 options) item(s).",
       "response": {
         "items": [
@@ -75,13 +75,13 @@
       }
     },
     {
-      "key": "7649a02af8393c621524c0e0ade3f933",
+      "key": "e67dc3ae5ef199629d271dd20585bfc8",
       "function_name": "generate_items",
       "provider": "authored",
       "model": "",
       "recorded": "2026-11-02",
       "structured": true,
-      "system": "You are an experienced assessment developer writing items for a test.\nWrite original items that measure the stated construct and content cell, at the stated cognitive level, for the stated population.\nFollow item-writing guidelines: one clear problem per stem; no clues to the answer; no 'all of the above' or 'none of the above'; options of similar length and form; exactly one correct option; distractors that reflect real misconceptions; fair, accessible and free of cultural, gender or regional bias.\nFor open-ended items, write a rubric with a descriptor and a short anchor response for every score point from 0 to the maximum.\nDo not repeat items you are shown as existing.",
+      "system": "You are an experienced assessment developer writing items for a test.\nWrite original items that measure the stated construct and content cell, at the stated cognitive level, for the stated population.\nFollow item-writing guidelines: one clear problem per stem; no clues to the answer; no 'all of the above' or 'none of the above'; options of similar length and form; exactly one correct option; distractors that reflect real misconceptions; fair, accessible and free of cultural, gender or regional bias.\nFor open-ended items, write a rubric with a descriptor and a short anchor response for every score point from 0 to the maximum.\nDo not repeat items you are shown as existing.\nWrite mathematics as plain text that reads the same everywhere (3/8, 2 1/4, x^2, 4 x 5), never LaTeX or markup, and use the same style in the stem and every option.",
       "prompt": "Construct: Grade 7 numeracy\nTest takers: Grade 7 students\nScore use: classroom diagnostic\nContent: Measurement\nCognitive level: Apply\nWrite 2 multiple-choice (4 options) item(s).\n\nExisting items (do not repeat):\n- A recipe uses 3 cups of flour for every 2 cups of milk. How many cups of flour are needed with 8 cups of milk?\n- A cyclist rides 45 km in 3 hours at a steady speed. How far does the cyclist ride in 5 hours at the same speed?",
       "response": {
         "items": [

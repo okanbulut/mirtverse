@@ -454,17 +454,35 @@ crew_generation <- function(p) {
       }
     }
   }
+  # Revision rounds count per item over the whole stage, so an edit at a
+  # checkpoint does not send items already revised back for more rounds.
+  # Items flagged only for weak distractors get one round: Reviewer models
+  # often keep calling distractors implausible, so a person decides after that.
   for (round in seq_len(crew$max_rounds)) {
-    ids <- revisable_items(p)
+    ids <- crew_revisable(p)
     if (!length(ids)) break
     p <- crew_call(p, bquote(revise_items(p, ids = .(ids), provider = crew$writer,
                                           verifier = crew$reviewer)))
+    done <- p$crew_state$revisions %||% integer(0)
+    done[ids] <- (done[ids] %|NA|% 0L) + 1L
+    p$crew_state$revisions <- done
     left <- intersect(ids, revisable_items(p))
     p <- crew_add_log(p, "generation", crew$writer$name, "revised",
                       sprintf("Round %d: %d flagged item(s) revised; %d still flagged", round,
                               length(ids), length(left)))
   }
   p
+}
+
+crew_revisable <- function(p) {
+  ids <- revisable_items(p)
+  if (!length(ids)) return(ids)
+  done <- p$crew_state$revisions %||% integer(0)
+  n <- unname(done[ids]); n[is.na(n)] <- 0L
+  f <- p$flags[p$flags$stage == "generation" & p$flags$status == "open", , drop = FALSE]
+  distractor_only <- vapply(ids, function(i) all(f$check[f$target == i] %in% c("distractor", "readability")), TRUE)
+  limit <- ifelse(distractor_only, min(1L, p$crew$max_rounds), p$crew$max_rounds)
+  ids[n < limit]
 }
 
 crew_review <- function(p) {
