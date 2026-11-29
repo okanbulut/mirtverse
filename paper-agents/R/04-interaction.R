@@ -1,6 +1,6 @@
 # Study 2c: Is ability additive in model and scaffold? Compare M1 with the
 # purely additive model (no run-level term) and count rank reversals.
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 d <- readRDS("cache/swe.rds"); fits <- readRDS("cache/fits.rds"); m1 <- fits$m1
 long <- data.frame(y = d$resolved, task = factor(d$task), model = factor(d$model),
                    scaffold = factor(d$scaffold), agent = factor(d$agent))

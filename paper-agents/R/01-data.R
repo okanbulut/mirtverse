@@ -1,8 +1,9 @@
 # Read SWE-bench Verified runs from a local clone of
 # https://github.com/SWE-bench/experiments (evaluation/verified) and clean
 # model and scaffold names. The raw results are not redistributed here.
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 source("R/00-clean.R")
+for (f in c("cache", "results", "figures")) dir.create(f, showWarnings = FALSE)
 swe_path <- Sys.getenv("SWE_EXPERIMENTS", "/tmp/swe")
 d <- read_swebench(swe_path)
 d <- clean_runs(d)

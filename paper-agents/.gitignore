@@ -11,3 +11,6 @@ results/
 paper.pdf
 *.bcf
 *.run.xml
+jds/out/
+jds/paper-jds.pdf
+jds/build.log

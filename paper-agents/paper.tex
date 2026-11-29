@@ -200,8 +200,8 @@ We read every run in the \code{evaluation/verified} folder of the SWE-bench expe
 \parencite{swebench2026experiments} in November 2026: 168 runs submitted between October 2023 and
 September 2026, each scored on all 500 tasks. A task that a run did not attempt or did not produce a patch
 for counts as unresolved, the convention the leaderboard uses. As a quality check, we compared each run's
-resolve rate computed from its task-level results with the resolve rate reported in its metadata. All
-runs agreed within one percentage point except two whose task-level files are broken: A Gemini 3 Pro run
+resolve rate computed from its task-level results with the resolve rate reported in its metadata, which 41 runs
+give. All of these agreed within one percentage point except two whose task-level files are broken: A Gemini 3 Pro run
 in mini-swe-agent reports 69.6\% but marks every task unresolved, and a Claude 3.7 Sonnet run in
 mini-swe-agent reports 52.8\% but marks 89.8\% of tasks unresolved. We dropped both, which leaves 166 runs
 and 83,000 results. The mean resolve rate is .531, runs range from .004 to .792, and 27 tasks were
@@ -468,10 +468,11 @@ allows, so the third and second kinds are part of it. A leaderboard that recorde
 and attempt budget in a fixed form, as \textcite{liu2026converged} also ask, and that kept attempt-level
 results, would let the model separate these.
 
-\paragraph{Data Quality.} Two of the 168 SWE-bench runs had task-level files that contradict their reported
-scores. Left in, they inflated the pair variance more than fivefold (from 0.29 to 1.67 logits$^2$), because
+\paragraph{Data Quality.} Two of the 41 SWE-bench runs that report a score in their metadata had task-level
+files that contradict it; the other 127 runs report none, so they could not be checked this way. Left in, they inflated the pair variance more than fivefold (from 0.29 to 1.67 logits$^2$), because
 a run that scores zero is an extreme pair effect. Anyone fitting such models to public leaderboard files should
-check task-level totals against reported scores first.
+check task-level totals against reported scores first, and leaderboards should store the reported score
+with every run.
 
 \paragraph{Practical Advice.} Leaderboard maintainers who want to say what scaffolds contribute need
 designs in which several scaffolds run the same models, ideally with repeated runs. A reference scaffold

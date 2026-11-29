@@ -1,5 +1,5 @@
 # Study 1: Parameter recovery and prediction of unseen model x scaffold pairs.
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 reps <- as.integer(Sys.getenv("SIM_REPS", "10"))
 cores <- as.integer(Sys.getenv("SIM_CORES", "2"))
 conds <- expand.grid(n_tasks = c(200, 500), observed = c(0.3, 0.6), sd_scaffold = c(0.3, 0.8), sd_agent = c(0.3, 1))

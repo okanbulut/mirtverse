@@ -1,5 +1,5 @@
 # Study 2a: Fit Rasch (M0), model + scaffold (M1) and + repository (M2).
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 d <- readRDS("cache/swe.rds")
 tm <- function(expr) { t0 <- Sys.time(); v <- expr; attr(v, "minutes") <- as.numeric(difftime(Sys.time(), t0, units = "mins")); v }
 m0 <- tm(measure_agents(d, model = NULL, scaffold = NULL))

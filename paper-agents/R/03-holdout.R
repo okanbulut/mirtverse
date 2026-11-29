@@ -1,7 +1,7 @@
 # Study 2b: Held-out agents. Five folds over runs; each fold refits M1 on the
 # other runs, then (a) predicts held-out runs from their model and scaffold
 # alone and (b) tests them adaptively with the fold's task difficulties.
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 d <- readRDS("cache/swe.rds")
 set.seed(2026)
 agents <- unique(d$agent)

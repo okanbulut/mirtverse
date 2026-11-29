@@ -2,7 +2,7 @@
 # are needed? Likelihood ratio tests for each crossed effect, plus the raw
 # resolve-rate matrix for the figure. Then a sensitivity fit of M1 on
 # disclosed, single-model runs only.
-suppressMessages(devtools::load_all("..", quiet = TRUE))
+if (file.exists("../DESCRIPTION")) suppressMessages(devtools::load_all("..", quiet = TRUE)) else library(mirtverse)
 d <- readRDS("cache/swe.rds")
 ctrl <- lme4::glmerControl(optimizer = "nloptwrap", calc.derivs = FALSE)
 a <- d[!duplicated(d$agent), ]

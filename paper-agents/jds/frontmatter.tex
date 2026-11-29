@@ -1,0 +1,53 @@
+% The `linenumber` option is necessary for ease of reviewer referencing
+\documentclass[linenumber]{jdsart}
+
+\volume{0}
+\issue{0}
+\pubyear{2027}
+\articletype{research-article}
+\doi{0000}
+
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{xurl}
+\emergencystretch=2em
+\graphicspath{{../}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory}
+\runtitle{Model or Scaffold?}
+
+\author[1]{\inits{O.}\fnms{Okan}~\snm{Bulut}\thanksref{c1}\ead{bulut@ualberta.ca}}
+\thankstext[type=corresp,id=c1]{Corresponding author. 6-110 Education Centre North, 11210 87 Ave NW,
+Edmonton, AB T6G 2G5, Canada.}
+\address[1]{Centre for Research in Applied Measurement and Evaluation, \institution{University of Alberta},
+\cny{Canada}}
+
+\begin{abstract}
+A coding agent is a language model inside a scaffold, the program that gives the model its tools,
+prompts and retries. Leaderboards report one resolve rate per agent and cannot say how much
+belongs to the model and how much to the scaffold. We frame the question as a cross-classified
+explanatory item response model: Model, scaffold and the model--scaffold pair are crossed
+random effects on ability, and tasks are random items. Fitted as a generalized linear mixed model, it
+gives a variance partition, a likelihood ratio test of additivity, and standard errors for
+abilities and predictions. We apply it to simulated leaderboards, 166 runs of SWE-bench Verified
+and 143 runs of Terminal-Bench 2.0. On all SWE-bench runs, model and scaffold are largely confounded,
+because most models appear in only one scaffold. Where models and scaffolds cross, the model carries
+81\% to 91\% of the ability variance, the scaffold 5\% to 14\% and the pair 4\% to 5\%. Ability is
+not strictly additive, but the departure is small: A held-out run is predicted from its model and
+scaffold within 4 to 7 percentage points. Adaptive testing recovers full-benchmark ability from 25
+tasks with a correlation of .98.
+\end{abstract}
+
+\begin{keyword}
+\kwd{Benchmark evaluation}
+\kwd{Computerized adaptive testing}
+\kwd{Crossed random effects}
+\kwd{Generalized linear mixed models}
+\kwd{SWE-bench}
+\end{keyword}
+
+\end{frontmatter}
