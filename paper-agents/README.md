@@ -1,0 +1,12 @@
+# Model or scaffold? (preprint)
+
+Code and LaTeX source for the preprint "Model or scaffold? Decomposing coding-agent ability with
+explanatory item response theory".
+
+1. Get the SWE-bench results (not redistributed here):
+   `git clone --depth 1 --filter=blob:none --sparse https://github.com/SWE-bench/experiments`,
+   then `git sparse-checkout set evaluation/verified`, and set `SWE_EXPERIMENTS` to the clone.
+2. From this folder, run the scripts in `R/` in order (`00-clean.R` is sourced by `01-data.R`).
+   `03-holdout.R` and `05-sim.R` take the longest (about 10 to 30 minutes each).
+3. `R/07-figures.R` writes `figures/`, then build the PDF:
+   `pdflatex paper && biber paper && pdflatex paper && pdflatex paper`.
