@@ -170,3 +170,36 @@ test_that("the workbench Agents tab shows a checkpoint and records decisions", {
     expect_true(nrow(crew_log(rv$pipe)) > 5)
   })
 })
+
+test_that("revision rounds count per item, and weak distractors get one round", {
+  crew <- fake_crew(ask = "always")
+  p <- run_crew(mv_pipeline("Fractions"), crew, brief = "Grade 6 fractions quiz", verbose = FALSE)
+  p <- decide(p, "approve", verbose = FALSE)
+  rev <- p$crew_state$revisions
+  expect_true(length(rev) >= 1 && all(rev >= 1))
+  first <- names(rev)[1]
+  p <- decide(p, "edit", drop = p$items$id[nrow(p$items)], note = "Drop one", verbose = FALSE)
+  expect_equal(p$crew_state$revisions[[first]], rev[[first]])   # not revised again
+
+  # an open distractor flag on an item revised once is left for the person;
+  # a disputed key on the same item still gets its second round
+  f <- p$flags[1, ]
+  f$stage <- "generation"; f$status <- "open"; f$level <- "review"
+  f$check <- "distractor"; f$target <- first
+  p$flags <- rbind(p$flags, f)
+  p$crew_state$revisions[[first]] <- 1L
+  expect_false(first %in% crew_revisable(p))
+  f$check <- "key_check"; f$level <- "block"
+  p$flags <- rbind(p$flags, f)
+  expect_true(first %in% crew_revisable(p))
+  p$crew_state$revisions[[first]] <- 2L
+  expect_false(first %in% crew_revisable(p))
+})
+
+test_that("the review packet says when the AI screen found no concerns", {
+  crew <- fake_crew()
+  p <- run_crew(mv_pipeline("Fractions"), crew, brief = "Grade 6 fractions quiz", verbose = FALSE)
+  p <- decide(p, "approve", verbose = FALSE)
+  pk <- utils::read.csv(checkpoint(p)$packet, stringsAsFactors = FALSE)
+  expect_true(all(pk$ai_screen == "No concerns"))
+})

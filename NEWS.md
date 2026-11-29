@@ -12,6 +12,13 @@
   effects. `read_swebench()` reads per-task results from a local copy of
   the SWE-bench experiments repository, and `sim_agents()` simulates a
   leaderboard with known answers. New article: "Agent psychometrics".
+* Agent crews spend less and settle faster: Revision rounds now count per
+  item over the whole generation stage, so rejecting items at a checkpoint
+  no longer sends items already revised back for more rounds, and items
+  flagged only for weak distractors get one revision before a person
+  decides. In a live run this halved the requests. Item writers now write
+  mathematics as plain text (3/8, not LaTeX) in the stem and every option,
+  and the review packet says "No concerns" when the AI screen found none.
 * The mirtverse plugin for Claude Code moved to its own repository,
   [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin).
   Install it with `/plugin marketplace add okanbulut/mirtverse-plugin`, then
