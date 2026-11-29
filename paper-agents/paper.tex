@@ -42,13 +42,18 @@ model--scaffold pair are crossed random effects on ability, tasks are random ite
 explain difficulty. Fitted as a generalized linear mixed model with standard software, the model
 gives a variance partition, a likelihood ratio test of additivity, and standard errors for every
 ability and every prediction. We apply it to all 168 public runs of SWE-bench Verified (84,000
-task results) and report a simulation study of recovery. Across all runs, 15\% of the ability
-variance sits with the model, 40\% with the scaffold and 45\% with the pair. The scaffold share is
-not trustworthy, however: 93 of 111 models appear in only one scaffold, so model and scaffold are
-mostly confounded. In the connected core where they cross (38 runs, 11 models, 10 scaffolds), the
-scaffold variance falls to zero once the pair term is in the model, model differences carry about
-half of the variance, and the pair term is strongly needed ($\chi^2(1) = 1870$). Ability is not
-additive in model and scaffold on this leaderboard. As a result, knowing a run's model and scaffold predicts its resolve rate only to within about 12 percentage points on held-out runs, although the model's intervals for these predictions have close to nominal coverage. Adaptive testing with the fitted difficulties recovers full-benchmark ability from a few dozen tasks (25 tasks: $r = .97$). Everything runs in the R package \pkg{mirtverse}.
+task results), to 143 runs of Terminal-Bench 2.0 with repeated attempts (62,682 attempts), and to
+simulated leaderboards. On SWE-bench Verified, 15\% of the ability variance sits with the model, 40\%
+with the scaffold and 45\% with the pair, but 93 of 111 models appear in only one scaffold. Where
+models and scaffolds cross, the scaffold variance falls to zero and the pair term carries half of the
+variance ($\chi^2(1) = 1870$). Terminal-Bench 2.0, which runs every submission in one harness with
+five attempts per task and runs many models in a fixed reference scaffold, gives a different picture:
+88\% of the variance sits with the model, 8\% with the scaffold and 4\% with the pair. Additivity is
+still rejected there, but the departure is small, a model's effect estimated without the reference
+scaffold correlates .95 with its ability in that scaffold, and a held-out run is predicted from its
+model and scaffold within 4 percentage points. The large pair variance on SWE-bench Verified therefore
+reflects heterogeneous submissions more than model--scaffold interaction. Adaptive testing with the
+fitted difficulties recovers full-benchmark ability from a few dozen tasks (25 tasks: $r = .97$). Everything runs in the R package \pkg{mirtverse}.
 
 \medskip\noindent\textbf{Keywords:} Item response theory, explanatory IRT, AI agents, SWE-bench,
 benchmark evaluation, computerized adaptive testing
@@ -107,8 +112,9 @@ unseen pair comes with a standard error, and we check the coverage of the result
 held-out runs.
 \end{enumerate}
 
-We report a simulation study of parameter recovery (Study~1) and an analysis of all 168 public runs
-of SWE-bench Verified (Study~2). The functions used here, \code{measure\_agents()},
+We report a simulation study of parameter recovery (Study~1), an analysis of all 168 public runs
+of SWE-bench Verified (Study~2), and a replication on Terminal-Bench 2.0 (Study~3), a benchmark whose
+leaderboard uses one harness, repeated attempts and a fixed reference scaffold. The functions used here, \code{measure\_agents()},
 \code{predict()}, \code{agent\_cat()} and \code{agent\_cat\_check()}, are part of the R package
 \pkg{mirtverse} \parencite{bulut2026mirtverse}.
 
@@ -149,7 +155,8 @@ run $a$ is $\theta_a = \mu_{m(a)} + \gamma_{s(a)} + \delta_a$. The task's diffic
 $b_j = -\beta_0 + \mathbf{x}_j^\top\boldsymbol{\beta} + \varepsilon_j$, in which task features
 $\mathbf{x}_j$ (here the repository) explain part of the difficulty and $\varepsilon_j$ is the rest
 \parencite{deboeck2004explanatory}. Without $\mu$, $\gamma$ and features, Equation~\ref{eq:model} is
-the Rasch model with random persons and random items.
+the Rasch model with random persons and random items. When a run attempts a task $n_{aj}$ times, as in
+Study~3, $y_{aj}$ counts the successes and the same model is binomial.
 
 \paragraph{The pair term.} $\delta_a$ is the part of a run's ability that its model and scaffold do not
 explain. In a design where each pair is run once, it is the model $\times$ scaffold interaction plus
@@ -295,8 +302,9 @@ the split between $\mu$ and $\gamma$ for those runs is set by the prior, not the
 \centering
 \includegraphics[width=\linewidth]{figures/fig-variance.pdf}
 \caption{Share of ability variance that belongs to the language model, the scaffold and the particular
-model--scaffold pair, in all runs, in the connected core where models and scaffolds cross, in the core
-without a pair term, and in runs with one disclosed model.}
+model--scaffold pair. SWE-bench Verified: All runs, the connected core where models and scaffolds cross, the
+core without a pair term, and runs with one disclosed model. Terminal-Bench 2.0 (Study~3): All runs and the
+connected core.}
 \label{fig:variance}
 \end{figure}
 
@@ -385,37 +393,86 @@ For each held-out run we also ran an adaptive test on its own results, using the
 \label{fig:cat}
 \end{figure}
 
+\section{Study 3: Terminal-Bench 2.0}
+
+\paragraph{Data.} Terminal-Bench 2.0 \parencite{merrill2026terminal} has 89 tasks done in a computer terminal,
+from compiling software to cryptanalysis. Its leaderboard runs every submission through one evaluation harness,
+asks for five attempts per task, and its authors ran most models themselves in a fixed reference scaffold,
+Terminus 2. We used the per-attempt results that \textcite{ge2026agent} collected from the leaderboard and
+released under the MIT license: 143 runs submitted between October 2025 and May 2026, with 62,682 attempts
+(47.2\% successful). Most runs made five attempts per task. We cleaned model and scaffold names as in Study~2
+and gave each of the 9 runs with several models a model of its own. The design is much better crossed than
+SWE-bench Verified: 29 of the 55 models appear in more than one scaffold, 23 of the 45 scaffolds were run with
+more than one model, and Terminus 2 accounts for 33 runs. The connected core keeps 98 runs, 26 models and 18
+scaffolds. We fitted Equation~\ref{eq:model} with binomial counts and no task features; each fit took a few
+seconds.
+
+\paragraph{Variance partition.} Adding model and scaffold effects to the Rasch model improved fit greatly
+($\chi^2(2) = 212.8$). On all runs, the model carries 88\% of the ability variance ($\hat\sigma^2_\mu = 2.40$),
+the scaffold 8\% ($\hat\sigma^2_\gamma = 0.22$) and the pair 4\% ($\hat\sigma^2_\delta = 0.10$); in the
+connected core the shares are 91\%, 5\% and 4\% (Figure~\ref{fig:variance}). All three terms are needed in
+the core: Dropping the scaffold costs $\chi^2(1) = 15.3$, the model $\chi^2(1) = 145.4$ and the pair
+$\chi^2(1) = 181.2$ (all $p < .001$). So additivity is rejected here too, but the pair SD is 0.31 logits,
+against 1.29 on SWE-bench Verified, and an additive model is a good approximation.
+
+\paragraph{A fixed reference scaffold.} Because the same models were run in Terminus 2 and in other scaffolds,
+the model effects can be checked against an external standard. We refitted the model without any Terminus 2
+run and compared each model's effect with the ability of its Terminus 2 run, estimated by the Rasch model on
+all runs. For the 25 models with both, the correlation was .95 (Spearman .93; Figure~\ref{fig:terminus}). A
+model's effect learned from other scaffolds is thus close to its ability in a scaffold that held everything
+else fixed, as \textcite{ge2026agent} also found with variational estimates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig-terminus.pdf}
+\caption{Terminal-Bench 2.0: Model effects estimated without any Terminus 2 run, against the ability of the
+same model's Terminus 2 run.}
+\label{fig:terminus}
+\end{figure}
+
+\paragraph{Predicting held-out runs.} We left out each run in turn, refitted the model on the other 142 and
+predicted the run from its model and scaffold. For the 102 runs whose model and scaffold had both been seen in
+other runs, the predicted resolve rate was off by 4.1 percentage points on average, against 4.9 for the mean of
+runs with the same model, 12.1 for the additive rule on rates and 18.4 for the grand mean, and the 95\%
+intervals covered the run's ability 93\% of the time. With only one of the two seen (31 runs), the error was
+10.9 points (coverage .90), and with neither (8 runs) it was 19.6 points.
+
 \section{Discussion}
 
 The model--scaffold question has a measurement answer and a design answer. The measurement answer is that
-a cross-classified explanatory IRT model, fitted with standard mixed-model software in a few minutes,
+a cross-classified explanatory IRT model, fitted with standard mixed-model software in seconds to minutes,
 separates the parts of an agent's ability as far as the data allow, tests additivity directly, and attaches
-uncertainty to every number. The design answer is that on today's leaderboard the data do not allow much.
-The apparent dominance of scaffolds on all runs comes from runs whose model and scaffold appear nowhere
-else. Where models and scaffolds cross, model differences are real, a scaffold main effect is not visible,
-and about half of the variance is specific to the pair. This agrees with the interaction contrasts of
-\textcite{liu2026converged} and qualifies the additivity reported by \textcite{ge2026agent}: An additive model
-predicts held-out responses well, because most of the signal in a response is the task's difficulty, but it
-still misattributes variance and understates the uncertainty of a prediction for a new pair.
+uncertainty to every number. The design answer is that the two leaderboards allow very different conclusions.
+On SWE-bench Verified, the apparent dominance of scaffolds comes from runs whose model and scaffold appear
+nowhere else, and where models and scaffolds cross, about half of the variance is specific to the pair. On
+Terminal-Bench 2.0, where one harness runs every submission, each task is attempted five times and most models
+also run in a fixed reference scaffold, the language model accounts for nearly 90\% of the variance, scaffolds
+for 5\% to 8\%, and the pair for 4\%. Both findings reject strict additivity, in line with the interaction
+contrasts of \textcite{liu2026converged}, but on the controlled leaderboard the departure is small enough that
+the additive decomposition of \textcite{ge2026agent} predicts new pairs well.
 
 \paragraph{What the pair term means.} $\delta_a$ mixes three things: Genuine interaction (a scaffold tuned
 to one model family), differences hidden by the labels (scaffold versions, attempt budgets, prompts), and
-run-to-run noise. The 13 repeated cells give a rough floor for the third, and the cleaning step merges
-scaffold versions, so some of $\delta_a$ is version drift rather than interaction. A leaderboard that
+run-to-run noise. The contrast between the two leaderboards suggests that most of the pair variance on
+SWE-bench Verified is of the second and third kind. Its submissions span almost three years, use their own
+harnesses and attempt budgets, and are scored on a single attempt, and repeated submissions with the same
+labels differed far more than measurement error allows. Terminal-Bench 2.0 holds the harness and the number of
+attempts fixed, and its pair variance is less than a tenth as large. A leaderboard that
 recorded the model, scaffold version and attempt budget in a fixed form, as \textcite{liu2026converged} also
 ask, would let the model separate these.
 
 \paragraph{Practical advice.} Leaderboard maintainers who want to say what scaffolds contribute need
 designs in which several scaffolds run the same models, ideally with repeated runs. A reference scaffold
 such as mini-swe-agent, run with every new model, gives model comparisons that hold the scaffold fixed;
-running a few strong models in every new scaffold would do the same for scaffolds. Users choosing a model
-should test it in the scaffold they will deploy, because the pair matters as much as the model.
+running a few strong models in every new scaffold would do the same for scaffolds. Under such controls, the choice of model matters far more than the choice of scaffold, but users should
+still test a model in the scaffold they will deploy, because the pair term is never zero.
 
 \paragraph{Limitations.} The data are observational and self-submitted: Teams choose models and scaffolds
 together, so none of the effects is causal. The Rasch form fits worse than the 2PL, although the rankings
 barely change; a cross-classified 2PL would let discrimination vary but is harder to fit. Tasks are scored
-by the benchmark's tests, which can be weak or leaked \parencite{liang2026illusion}. All runs come from one
-benchmark, and the adaptive-testing check reuses runs that also set the difficulties, which flatters it
+by the benchmark's tests, which can be weak or leaked \parencite{liang2026illusion}. The two benchmarks differ in more
+than their protocols (tasks, time span, models), so the contrast between them is suggestive rather than
+a controlled comparison. The adaptive-testing check reuses runs that also set the difficulties, which flatters it
 slightly; the held-out folds address this for prediction.
 
 \section*{Software and data availability}
@@ -424,7 +481,8 @@ The analyses use R \parencite{rcore2026}, \pkg{eirm} \parencite{bulut2021eirm}, 
 \parencite{bates2015lme4}, \pkg{mirt} \parencite{chalmers2012mirt} and \pkg{mirtverse}
 \parencite{bulut2026mirtverse}, available at \url{https://github.com/okanbulut/mirtverse}. The scripts that
 reproduce every number and figure are in the repository's \code{paper-agents} folder. The SWE-bench results
-are available from \url{https://github.com/SWE-bench/experiments}.
+are available from \url{https://github.com/SWE-bench/experiments}, and the Terminal-Bench 2.0 results from
+\url{https://github.com/dariakryvosheieva/agent-psychometrics} (MIT license).
 
 \section*{Use of generative AI}
 

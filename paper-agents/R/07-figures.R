@@ -16,6 +16,21 @@ if (!is.null(core$sens)) {
   vs <- setNames(core$sens$variance$variance, core$sens$variance$group)
   d1 <- rbind(d1, sh(vs, sprintf("Disclosed single-model\nruns (%d)", core$sens$runs)))
 }
+d1$bench <- "SWE-bench\nVerified"
+if (file.exists("results/terminal.rds")) {
+  tb <- readRDS("results/terminal.rds")
+  tv <- function(v) { names(v)[names(v) == "run"] <- "agent"; v }
+  d2 <- rbind(sh(tv(tb$var_m1), sprintf("All %d runs ", tb$desc$runs)),
+              sh(tv(tb$core$var), sprintf("Connected core (%d runs) ", tb$core$runs)))
+  d2$bench <- "Terminal-\nBench 2.0"
+  d1 <- rbind(d1, d2)
+  dt <- tb$terminus$data
+  p6 <- ggplot(dt, aes(model_effect, terminus_ability)) + geom_smooth(method = "lm", se = FALSE, colour = "grey70", linewidth = 0.5) +
+    geom_point(colour = "#1c5cab", size = 2) +
+    labs(x = "Model effect, estimated without Terminus 2 runs", y = "Ability in Terminus 2",
+         subtitle = sprintf("%d models, r = %.2f", nrow(dt), tb$terminus$cor))
+  save(p6, "fig-terminus.pdf", w = 4, h = 3.4)
+}
 d1$sample <- factor(d1$sample, rev(unique(d1$sample)))
 d1$part <- factor(d1$part, c("model", "scaffold", "pair"))
 p1 <- ggplot(d1, aes(share, sample, fill = part)) + geom_col(width = 0.6, position = position_stack(reverse = TRUE)) +
@@ -23,8 +38,9 @@ p1 <- ggplot(d1, aes(share, sample, fill = part)) + geom_col(width = 0.6, positi
             size = 3, colour = ifelse(d1$part == "scaffold", "black", "white")) +
   scale_fill_manual(values = pal, labels = c("Language model", "Scaffold", "Model-scaffold pair")) +
   scale_x_continuous(labels = scales::percent, expand = c(0, 0)) +
+  facet_grid(bench ~ ., scales = "free_y", space = "free_y") + theme(strip.text.y = element_text(angle = 0, hjust = 0)) +
   labs(x = "Share of ability variance", y = NULL, fill = NULL)
-save(p1, "fig-variance.pdf", h = 2.8)
+save(p1, "fig-variance.pdf", h = 3.6)
 
 # 2. The connected core: resolve rate of every run
 r <- core$rates
