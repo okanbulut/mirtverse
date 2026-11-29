@@ -71,6 +71,8 @@ navbar:
         href: articles/mirtverse-agent.html
       - text: Agent crews with checkpoints
         href: articles/agent-crew.html
+      - text: Measure AI agents like test takers
+        href: articles/agent-psychometrics.html
       - text: Generate and verify items
         href: reference/generate_items.html
       - text: Generate items from item models
@@ -112,6 +114,7 @@ articles:
   - articles/mv-ask-guide
   - articles/mirtverse-agent
   - articles/agent-crew
+  - articles/agent-psychometrics
   - articles/dashboards
   - articles/mirtify
   - articles/assessment-pipeline
@@ -363,6 +366,18 @@ reference:
   - decide
   - crew_log
   - mv_tools
+- title: Agent psychometrics
+  desc: >
+    Measure AI agents with item response theory: Separate model and scaffold
+    ability, predict pairs nobody has run, and test new agents adaptively.
+  contents:
+  - measure_agents
+  - predict.mv_agent_irt
+  - agent_cat
+  - agent_cat_check
+  - gg_agents
+  - read_swebench
+  - sim_agents
 - title: Package
   contents:
   - mirtverse-package
