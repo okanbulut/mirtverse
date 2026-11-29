@@ -10,7 +10,10 @@
   "plugins": [
     {
       "name": "mirtverse",
-      "source": "./claude-plugin",
+      "source": {
+        "source": "github",
+        "repo": "okanbulut/mirtverse-plugin"
+      },
       "description": "Analyze test data with item response theory: Model choice, item checks, DIF, scores, plots, plain-language interpretation, HTML reports and reproducible R scripts."
     }
   ]
