@@ -2,6 +2,7 @@
 
 Run from paper-agents/: python3 jds/make-jds.py
 """
+import os
 import re
 
 src = open("paper.tex").read()
@@ -13,7 +14,10 @@ body = body.replace(r"\textcite{", r"\citet{").replace(r"\parencite{", r"\citep{
 
 # End matter: JDS wants Supplementary Material and an AI Use Disclosure section
 body = body.split(r"\section*{Software and Data Availability}")[0]
-body += open("jds/endmatter.tex").read()
+end = open("jds/endmatter.tex").read()
+# The model name is passed at build time (AI_MODEL) rather than stored in the repository.
+model = os.environ.get("AI_MODEL", "")
+body += end.replace("@AIMODEL@", (", model " + model) if model else "")
 
 head = open("jds/frontmatter.tex").read()
 open("jds/paper-jds.tex", "w").write(head + body + "\n\\bibliographystyle{jds2}\n\\bibliography{refs-jds}\n\n\\end{document}\n")
