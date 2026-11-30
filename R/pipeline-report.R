@@ -228,6 +228,16 @@ standards_html <- function(p) {
                        "sej_raw", "sej_theta", "sem", "adopted")]),
     if (!is.null(st$reliability))
       list(h$h4("Panel reliability (ICC)"), html_table(as.data.frame(st$reliability))),
+    if (!is.null(st$beuk))
+      list(h$h4("Beuk compromise (reality check)"),
+           h$p(sprintf(paste("Panelists also estimated the pass rate they expect. The Beuk",
+                             "compromise is where the line through the panel's means meets the",
+                             "pass rate by cut (%s scores)%s."),
+                       st$beuk$source[1],
+                       if (identical(st$compromise, "beuk")) "; it gives the adopted cut" else "")),
+           html_table(as.data.frame(st$beuk)[, c("round", "label", "mean_cut", "mean_pass_rate",
+                                                 "pass_rate_at_cut", "beuk_raw", "beuk_theta",
+                                                 "beuk_pass_rate")])),
     h$h4(sprintf("Impact of round %d", last)), html_table(imp))
 }
 

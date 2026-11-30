@@ -928,7 +928,8 @@ The *modified Angoff* method repeats the ratings over rounds, with
 discussion and impact data in between; the *Yes/No* variant asks only
 whether the just-qualified person would answer correctly. The standard
 error of judgment (SEJ) shows how much the cut depends on who sat on the
-panel.
+panel. The *Beuk compromise* checks an Angoff cut against the data: It
+balances the panel's cut with the pass rate the panel expects.
 
 **In R:** `rating_sheet()` makes the panel's form, `item_map()` builds the
 ordered item booklet for a Bookmark panel, and `set_standards()` turns each

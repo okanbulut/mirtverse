@@ -33,6 +33,20 @@
 #'   example `rp = 0.5`, or adjusted for guessing with `rp_rule = "guessing"`
 #'   (see [item_map()]). Use the same booklet the panel saw.
 #'
+#' The Beuk (1984) compromise is a reality check for the Angoff methods,
+#' which use no test-taker data: Panelists also estimate the pass rate they
+#' expect (the share of test takers at or above the cut), in `pass_rates` or
+#' a `pass_rate` column of `ratings`. A line through the panel's mean cut and
+#' mean expected pass rate, with slope the ratio of the standard deviations
+#' of the expected pass rates and the cuts, meets the curve of pass rates by
+#' cut (from the observed summed scores, or the model's score
+#' distribution when responses are missing or a form is used). The summed
+#' score where they meet is the Beuk compromise, in `p$standards$beuk` next to
+#' the panel's cut and the pass rate at it. It is reported every round; with
+#' `compromise = "beuk"` it is also the adopted cut. A large gap between the
+#' panel's expected pass rate and the pass rate at its cut is flagged
+#' (`pass_rate_gap`).
+#'
 #' For Angoff ratings of a polytomous item, the rating is the expected item
 #' score of the borderline candidate, between 0 and the maximum score (the
 #' extended Angoff method).
@@ -63,6 +77,9 @@
 #'   panelist's own cut: The panelist's ratings do not follow the items'
 #'   difficulty (van der Linden, 1982).
 #' * `cut_order` (review): A panelist's cuts are not in increasing order.
+#' * `pass_rate_gap` (info): With expected pass rates, the panel's mean
+#'   expected pass rate and the pass rate at its cut differ by more than
+#'   `pass_rate_gap`.
 #'
 #' Plus the decision-quality checks of [set_cuts()] for the adopted cuts.
 #'
@@ -92,6 +109,13 @@
 #'   the Angoff methods) or `"median"` (the default for Bookmark).
 #' @param adjust number of SEJs added to the panel's cut before it is
 #'   adopted, for example `-1`. Defaults to 0.
+#' @param pass_rates optional expected pass rates for the Beuk compromise
+#'   (Angoff methods): A data frame with columns `panelist` and `pass_rate`
+#'   (proportion or percentage), and `cut` when there is more than one; or a
+#'   numeric vector named by panelist. A `pass_rate` column in `ratings` (on
+#'   any row of the panelist and cut) works too.
+#' @param compromise `"none"` (adopt the panel's cut) or `"beuk"` (adopt the
+#'   Beuk compromise).
 #' @param form optional fixed form number from [assemble_forms()].
 #' @param theta optional population of abilities for the impact and decision
 #'   quality (defaults to the calibration sample's EAP estimates).
@@ -99,9 +123,15 @@
 #'   cut, spread and SEJ for each round and cut), `panelists` (every
 #'   panelist's cut in every round), `impact` (share of test takers in each
 #'   category, overall and by group, for each round), `feedback` (item
-#'   feedback for the Angoff methods, latest round) and `reliability` (ICCs
-#'   for the Angoff methods); and `p$cuts` from [set_cuts()].
+#'   feedback for the Angoff methods, latest round), `reliability` (ICCs
+#'   for the Angoff methods) and, with expected pass rates, `beuk` (the Beuk
+#'   compromise for each round and cut) and `score_curve` (pass rate by
+#'   summed score); and `p$cuts` from [set_cuts()].
 #' @references
+#' Beuk, C. H. (1984). A method for reaching a compromise between absolute
+#' and relative standards in examinations. *Journal of Educational
+#' Measurement, 21*(2), 147-152.
+#'
 #' Angoff, W. H. (1971). Scales, norms, and equivalent scores. In R. L.
 #' Thorndike (Ed.), *Educational measurement* (2nd ed., pp. 508-600).
 #' American Council on Education.
@@ -138,8 +168,13 @@
 #' p$standards$feedback         # items to discuss before round 2
 #' r2 <- r1
 #' r2$rating <- (r1$rating + 0.6) / 2   # ratings move toward consensus
-#' p <- set_standards(p, r2, method = "modified_angoff", labels = c("Fail", "Pass"))
+#' # Beuk reality check: Each panelist's expected pass rate (%)
+#' expected <- c("1" = 70, "2" = 60, "3" = 75, "4" = 65, "5" = 55, "6" = 70)
+#' p <- set_standards(p, r2, method = "modified_angoff", labels = c("Fail", "Pass"),
+#'                    pass_rates = expected)
 #' p$standards$panel
+#' p$standards$beuk
+#' gg_standards(p, type = "beuk")
 #' gg_standards(p)
 #'
 #' # Bookmark: Pages from the ordered item booklet
@@ -153,12 +188,14 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
                           round = NULL, labels = NULL, scale = NULL, rp = 0.67,
                           rp_rule = c("fixed", "guessing"), guess = NULL,
                           bookmark_cut = c("before", "at", "midpoint"), center = NULL,
-                          adjust = 0, form = NULL, theta = NULL) {
+                          adjust = 0, pass_rates = NULL, compromise = c("none", "beuk"),
+                          form = NULL, theta = NULL) {
   check_pipeline(p)
   cl <- match.call()
   method <- match.arg(method)
   bookmark_cut <- match.arg(bookmark_cut)
   rp_rule <- match.arg(rp_rule)
+  compromise <- match.arg(compromise)
   if (is.null(p$model)) stop("Calibrate the pipeline with calibrate() first.", call. = FALSE)
   enforce_gate(p, "cuts")
   angoff <- method != "bookmark"
@@ -191,6 +228,26 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
   pan <- if (angoff) angoff_panelists(r$data, items, method) else
     bookmark_panelists(r$data, booklet, items, bookmark_cut)
   panel <- panel_cuts(pan, items, center, nc, angoff)
+  pr <- standard_pass_rates(pass_rates, ratings, r$data, labels)
+  if (!angoff && (!is.null(pr) || compromise == "beuk"))
+    stop("The Beuk compromise works with the Angoff methods.", call. = FALSE)
+  if (compromise == "beuk" && is.null(pr))
+    stop(paste("The Beuk compromise needs each panelist's expected pass rate: Give `pass_rates`,",
+               "or a `pass_rate` column in `ratings`."), call. = FALSE)
+  beuk <- curve <- NULL
+  if (!is.null(pr)) {
+    curve <- score_pass_curve(p, items, form, theta)
+    pan$pass_rate <- pr$pass_rate[match(paste(pan$panelist, pan$cut), paste(pr$panelist, pr$cut))]
+    beuk <- beuk_compromise(pan, curve, items, nc)
+    beuk$label <- labels[-1]
+    if (compromise == "beuk") {
+      if (anyNA(beuk$beuk_raw))
+        stop("The Beuk line does not cross the pass-rate curve; the compromise is undefined.",
+             call. = FALSE)
+      if (is.unsorted(beuk$beuk_raw, strictly = TRUE))
+        stop("The Beuk compromise cuts are not in increasing order.", call. = FALSE)
+    }
+  }
   if (is.unsorted(panel$theta, strictly = TRUE) || anyNA(panel$theta))
     stop("The panel's cuts are not in increasing order; check the ratings of each cut.",
          call. = FALSE)
@@ -203,7 +260,9 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
   if (adjust != 0 && anyNA(panel$sej_theta))
     stop("`adjust` needs a standard error of judgment, so at least two panelists (or tables).",
          call. = FALSE)
-  adopted <- if (scale == "raw") panel$raw else panel$theta
+  adopted <- if (compromise == "beuk") {
+    if (scale == "raw") beuk$beuk_raw else beuk$beuk_theta
+  } else if (scale == "raw") panel$raw else panel$theta
   if (adjust != 0)
     adopted <- adopted + adjust * if (scale == "raw") panel$sej_raw else panel$sej_theta
   if (scale == "raw") adopted <- pmin(pmax(adopted, 1e-8), sum(items$ncat - 1L))
@@ -239,6 +298,15 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
         sprintf("r = %.2f", pan$consistency[low]), sprintf("r >= %s", ru$rater_cor), "info",
         "The panelist's ratings do not follow item difficulty; review the borderline candidate and the item data with the panelist.")
   }
+  if (!is.null(beuk)) {
+    gap <- abs(beuk$mean_pass_rate - beuk$pass_rate_at_cut)
+    far <- !is.na(gap) & gap > ru$pass_rate_gap
+    add("pass_rate_gap", tgt[far],
+        sprintf("panel expects %.0f%% to pass; %.0f%% pass at its cut", 100 * beuk$mean_pass_rate[far],
+                100 * beuk$pass_rate_at_cut[far]),
+        sprintf("gap <= %s", ru$pass_rate_gap), "info",
+        "The panel's cut and its expected pass rate disagree; show the panel the Beuk compromise and the score distribution before the final vote.")
+  }
   if (nc > 1L) {
     th <- tapply(seq_len(nrow(pan)), pan$panelist, function(i) {
       x <- pan$theta[i][order(pan$cut[i])]
@@ -252,7 +320,8 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
   p <- apply_cuts(p, cuts = adopted, scale = scale, labels = labels, panel = NULL,
                   form = form, theta = theta, extra = bind_flags(out))
   p$cuts$panel_sd <- panel$sd_theta
-  p$cuts$standards <- sprintf("%s, round %d", standard_method_label(method), round)
+  p$cuts$standards <- sprintf("%s, round %d%s", standard_method_label(method), round,
+                              if (compromise == "beuk") ", Beuk compromise" else "")
 
   keep <- function(old, new) {
     if (is.null(old)) return(as_tbl(new))
@@ -267,17 +336,22 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
                         table = pan$table, cut = pan$cut, label = labels[-1][pan$cut],
                         raw = pan$raw, theta = pan$theta, stringsAsFactors = FALSE)
   pan_tab$consistency <- if (angoff) pan$consistency else NA_real_
+  pan_tab$pass_rate <- if (!is.null(pan$pass_rate)) pan$pass_rate else NA_real_
+  beuk_tab <- if (!is.null(beuk)) data.frame(round = round, beuk, stringsAsFactors = FALSE)
   imp_tab <- data.frame(round = round, impact, stringsAsFactors = FALSE)
   rel_tab <- if (!is.null(reliability))
     data.frame(round = round, cut = reliability$cut, label = labels[-1][reliability$cut],
                reliability[, c("icc_single", "icc_panel")])
   p$standards <- list(
     method = method, labels = labels, scale = scale, center = center, adjust = adjust,
-    rp = if (!angoff) rp, rp_rule = if (!angoff) rp_rule, bookmark_cut = if (!angoff) bookmark_cut, form = form,
+    compromise = compromise, rp = if (!angoff) rp, rp_rule = if (!angoff) rp_rule,
+    bookmark_cut = if (!angoff) bookmark_cut, form = form,
     panel = keep(prev$panel, panel_tab),
     panelists = keep(prev$panelists, pan_tab),
     impact = keep(prev$impact, imp_tab),
     reliability = if (!is.null(rel_tab)) keep(prev$reliability, rel_tab) else prev$reliability,
+    beuk = if (!is.null(beuk_tab)) keep(prev$beuk, beuk_tab) else prev$beuk,
+    score_curve = curve,
     feedback = if (!is.null(feedback)) as_tbl(feedback),
     booklet = booklet)
   p$standards$panel <- p$standards$panel[order(p$standards$panel$round, p$standards$panel$cut), ]
@@ -293,6 +367,11 @@ set_standards <- function(p, ratings, method = c("angoff", "modified_angoff", "y
       message(sprintf("  %s: raw %.1f (SEJ %.2f), theta %.2f (SEJ %.2f); %.0f%% at or above.",
                       labels[k + 1L], panel$raw[k], panel$sej_raw[k], panel$theta[k],
                       panel$sej_theta[k], 100 * sum(above$share[(k + 1L):(nc + 1L)])))
+    if (!is.null(beuk))
+      for (k in seq_len(nc))
+        message(sprintf("  Beuk check, %s: Panel expects %.0f%% to pass, %.0f%% pass at its cut; Beuk compromise raw %.1f (%.0f%% pass).",
+                        labels[k + 1L], 100 * beuk$mean_pass_rate[k], 100 * beuk$pass_rate_at_cut[k],
+                        beuk$beuk_raw[k], 100 * beuk$beuk_pass_rate[k]))
   }
   report_stage_flags(p, "cuts")
   p
@@ -306,7 +385,10 @@ standard_method_label <- function(method)
 #'
 #' Makes the form panelists fill in for [set_standards()]: One row per
 #' panelist, cut and item for the Angoff methods, or per panelist and cut for
-#' the Bookmark method, with an empty `rating` or `page` column. Write it to a
+#' the Bookmark method, with an empty `rating` or `page` column. The Angoff
+#' form also has a `pass_rate` column for the Beuk compromise: Each panelist
+#' writes the expected pass rate on one of their rows for each cut (or leaves
+#' it empty). Write it to a
 #' spreadsheet with [utils::write.csv()], fill it in, and read it back.
 #'
 #' @param p a calibrated pipeline.
@@ -349,6 +431,7 @@ rating_sheet <- function(p, panelists, method = c("angoff", "bookmark"),
   out$item <- rep(items$item, nrow(base))
   out$max_score <- rep(items$ncat - 1L, nrow(base))
   out$rating <- NA_real_
+  out$pass_rate <- NA_real_
   rownames(out) <- NULL
   out
 }
@@ -425,6 +508,97 @@ standard_ratings <- function(ratings, method, items, labels) {
       stop("A panelist placed two bookmarks for the same cut.", call. = FALSE)
   }
   list(data = d, n_cuts = nc)
+}
+
+# Panelists' expected pass rates (proportions) for the Beuk compromise, from
+# `pass_rates` or a `pass_rate` column of `ratings`; NULL when there are none
+standard_pass_rates <- function(pass_rates, ratings, d, labels) {
+  src <- pass_rates
+  if (is.null(src) && is.data.frame(ratings) && "pass_rate" %in% names(ratings) &&
+      any(!is.na(ratings$pass_rate)))
+    src <- ratings
+  if (is.null(src)) return(NULL)
+  if (is.numeric(src) && !is.data.frame(src)) {
+    if (is.null(names(src))) stop("Name the `pass_rates` vector by panelist.", call. = FALSE)
+    src <- data.frame(panelist = names(src), pass_rate = unname(src), stringsAsFactors = FALSE)
+  }
+  if (!is.data.frame(src) || !all(c("panelist", "pass_rate") %in% names(src)))
+    stop("`pass_rates` needs the columns `panelist` and `pass_rate`.", call. = FALSE)
+  cut <- if ("cut" %in% names(src)) src$cut else rep(1L, nrow(src))
+  if (!is.numeric(cut)) cut <- match(as.character(cut), labels[-1])
+  x <- data.frame(panelist = as.character(src$panelist), cut = as.integer(cut),
+                  pass_rate = as.numeric(src$pass_rate), stringsAsFactors = FALSE)
+  x <- x[!is.na(x$pass_rate), , drop = FALSE]
+  if (anyNA(x$cut)) stop("Unknown cut in the pass rates.", call. = FALSE)
+  if (any(x$pass_rate > 1)) x$pass_rate <- x$pass_rate / 100
+  if (any(x$pass_rate < 0 | x$pass_rate > 1))
+    stop("Pass rates must be proportions (0 to 1) or percentages (0 to 100).", call. = FALSE)
+  x <- unique(x)
+  key <- paste(x$panelist, x$cut)
+  if (anyDuplicated(key))
+    stop("A panelist gave two different pass rates for the same cut.", call. = FALSE)
+  need <- unique(paste(d$panelist, d$cut))
+  miss <- setdiff(need, key)
+  if (length(miss))
+    stop(sprintf("Every panelist gives an expected pass rate for each cut; missing: %s.",
+                 paste(utils::head(miss, 5), collapse = "; ")), call. = FALSE)
+  x
+}
+
+# The share of test takers at or above each summed score: Observed scores of
+# the calibration sample when every response is there, otherwise the model's
+# score distribution over the population
+score_pass_curve <- function(p, items, form, theta) {
+  max_raw <- sum(items$ncat - 1L)
+  dist <- NULL
+  source <- "model"
+  resp <- p$data$responses
+  if (is.null(form) && is.null(theta) && !is.null(resp) && all(items$item %in% names(resp))) {
+    sc <- rowSums(as.matrix(as.data.frame(resp)[, items$item, drop = FALSE]))
+    sc <- sc[!is.na(sc)]
+    if (length(sc) >= 30L) {
+      dist <- as.numeric(table(factor(sc, levels = 0:max_raw))) / length(sc)
+      source <- "observed"
+    }
+  }
+  if (is.null(dist)) {
+    pop <- impact_population(p, theta)
+    dist <- colMeans(lord_wingersky(items, pop$theta))
+  }
+  data.frame(score = 0:max_raw, pass_rate = rev(cumsum(rev(dist))), source = source)
+}
+
+# Beuk (1984): The line through the panel's mean cut and mean expected pass
+# rate, with slope sd(pass rates) / sd(cuts), meets the pass-rate curve at
+# the compromise cut. The compromise gives way on both: A panel expecting
+# more passes than the data give moves down this line to a lower cut and a
+# lower pass rate, in proportion to how much the panelists varied on each.
+beuk_compromise <- function(pan, curve, items, nc) {
+  pass_at <- function(x) stats::approx(curve$score, curve$pass_rate, xout = x, rule = 2)$y
+  rows <- lapply(seq_len(nc), function(k) {
+    s <- pan[pan$cut == k, , drop = FALSE]
+    kb <- mean(s$raw); vb <- mean(s$pass_rate)
+    sk <- if (nrow(s) > 1L) stats::sd(s$raw) else 0
+    sv <- if (nrow(s) > 1L) stats::sd(s$pass_rate) else 0
+    cut <- if (sk == 0) kb else {
+      f <- function(x) pass_at(x) - (vb + sv / sk * (x - kb))
+      grid <- seq(0, max(curve$score), length.out = 2001L)
+      fx <- f(grid)
+      hit <- which(diff(sign(fx)) != 0)
+      if (any(fx == 0)) grid[which(fx == 0)[1]]
+      else if (!length(hit)) NA_real_
+      else {
+        i <- hit[which.min(abs(grid[hit] - kb))]
+        stats::uniroot(f, grid[c(i, i + 1L)], tol = 1e-8)$root
+      }
+    }
+    data.frame(cut = k, mean_cut = kb, mean_pass_rate = vb, sd_cut = sk, sd_pass_rate = sv,
+               pass_rate_at_cut = pass_at(kb), beuk_raw = cut,
+               beuk_theta = if (is.na(cut)) NA_real_ else tcc_safe(items, cut),
+               beuk_pass_rate = if (is.na(cut)) NA_real_ else pass_at(cut),
+               source = curve$source[1], stringsAsFactors = FALSE)
+  })
+  do.call(rbind, rows)
 }
 
 # Each panelist's Angoff cut: Sum of ratings, then ability through the TCC
@@ -581,14 +755,22 @@ angoff_icc <- function(d, items) {
   do.call(rbind, rows)
 }
 
-#' Plot standard-setting rounds
+#' Plot standard-setting rounds or the Beuk compromise
 #'
-#' One panel per cut: Each panelist's cut in each round (grey points), and the
-#' panel's cut with a band of plus or minus two standard errors of judgment.
-#' Rounds that move toward agreement show the points closing in.
+#' `type = "rounds"`: One panel per cut, with each panelist's cut in each
+#' round (grey points) and the panel's cut with a band of plus or minus two
+#' standard errors of judgment. Rounds that move toward agreement show the
+#' points closing in.
+#'
+#' `type = "beuk"` (latest round with expected pass rates): The pass rate at
+#' every summed score (black curve), each panelist's cut and expected pass
+#' rate (grey points), the Beuk line through the panel's means (blue), and
+#' the compromise where they meet (red).
 #'
 #' @param p a pipeline after [set_standards()].
-#' @param scale `"theta"` (ability) or `"raw"` (summed score).
+#' @param scale `"theta"` (ability) or `"raw"` (summed score), for
+#'   `type = "rounds"`.
+#' @param type `"rounds"` or `"beuk"`.
 #' @return A ggplot object.
 #' @examples
 #' \donttest{
@@ -599,10 +781,12 @@ angoff_icc <- function(d, items) {
 #' gg_standards(p)
 #' }
 #' @export
-gg_standards <- function(p, scale = c("theta", "raw")) {
+gg_standards <- function(p, scale = c("theta", "raw"), type = c("rounds", "beuk")) {
   check_pipeline(p)
   scale <- match.arg(scale)
+  type <- match.arg(type)
   if (is.null(p$standards)) stop("Run set_standards() first.", call. = FALSE)
+  if (type == "beuk") return(gg_beuk(p$standards))
   pan <- as.data.frame(p$standards$panelists)
   pnl <- as.data.frame(p$standards$panel)
   pan$y <- pan[[scale]]
@@ -624,5 +808,49 @@ gg_standards <- function(p, scale = c("theta", "raw")) {
     ggplot2::labs(x = "Round", y = if (scale == "theta") "Cut (ability)" else "Cut (summed score)",
                   title = "Standard setting by round",
                   subtitle = "Grey: Panelists. Blue: Panel cut, plus or minus 2 SEJ.") +
+    theme_mirtverse()
+}
+
+gg_beuk <- function(st) {
+  if (is.null(st$beuk)) stop("Give expected pass rates in set_standards() for the Beuk plot.",
+                             call. = FALSE)
+  last <- max(st$beuk$round)
+  bk <- as.data.frame(st$beuk)
+  bk <- bk[bk$round == last, , drop = FALSE]
+  pan <- as.data.frame(st$panelists)
+  pan <- pan[pan$round == last & !is.na(pan$pass_rate), , drop = FALSE]
+  curve <- st$score_curve
+  lv <- bk$label
+  pan$label <- factor(pan$label, levels = lv)
+  bk$label <- factor(bk$label, levels = lv)
+  curve <- do.call(rbind, lapply(lv, function(l) data.frame(curve, label = l)))
+  curve$label <- factor(curve$label, levels = lv)
+  xr <- range(curve$score)
+  line <- do.call(rbind, lapply(seq_len(nrow(bk)), function(i) {
+    b <- bk[i, ]
+    if (b$sd_cut == 0) return(NULL)
+    x <- seq(xr[1], xr[2], length.out = 200)
+    y <- b$mean_pass_rate + b$sd_pass_rate / b$sd_cut * (x - b$mean_cut)
+    keep <- y >= 0 & y <= 1
+    data.frame(x = x[keep], y = y[keep], label = b$label)
+  }))
+  g <- ggplot2::ggplot(curve, ggplot2::aes(x = score, y = pass_rate)) +
+    ggplot2::geom_line(colour = "black") +
+    ggplot2::geom_point(data = pan, ggplot2::aes(x = raw, y = pass_rate),
+                        colour = mv_colours[["grey"]], alpha = 0.8, size = 2)
+  if (!is.null(line) && nrow(line))
+    g <- g + ggplot2::geom_line(data = line, ggplot2::aes(x = x, y = y),
+                                colour = mv_colours[["primary"]], linewidth = 0.9)
+  g + ggplot2::geom_point(data = bk, ggplot2::aes(x = mean_cut, y = mean_pass_rate),
+                          colour = mv_colours[["primary"]], size = 3.5, shape = 18) +
+    ggplot2::geom_point(data = bk[!is.na(bk$beuk_raw), , drop = FALSE],
+                        ggplot2::aes(x = beuk_raw, y = beuk_pass_rate),
+                        colour = mv_colours[["accent"]], size = 3.5) +
+    ggplot2::facet_wrap(~label) +
+    ggplot2::scale_y_continuous(labels = function(v) paste0(round(100 * v), "%"),
+                                limits = c(0, 1)) +
+    ggplot2::labs(x = "Cut (summed score)", y = "Pass rate",
+                  title = sprintf("Beuk compromise, round %d", last),
+                  subtitle = "Black: Pass rate at each cut. Grey: Panelists. Red: Compromise.") +
     theme_mirtverse()
 }

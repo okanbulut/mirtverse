@@ -2,22 +2,32 @@
 % Please edit documentation in R/pipeline-standards.R
 \name{gg_standards}
 \alias{gg_standards}
-\title{Plot standard-setting rounds}
+\title{Plot standard-setting rounds or the Beuk compromise}
 \usage{
-gg_standards(p, scale = c("theta", "raw"))
+gg_standards(p, scale = c("theta", "raw"), type = c("rounds", "beuk"))
 }
 \arguments{
 \item{p}{a pipeline after \code{\link[=set_standards]{set_standards()}}.}
 
-\item{scale}{\code{"theta"} (ability) or \code{"raw"} (summed score).}
+\item{scale}{\code{"theta"} (ability) or \code{"raw"} (summed score), for
+\code{type = "rounds"}.}
+
+\item{type}{\code{"rounds"} or \code{"beuk"}.}
 }
 \value{
 A ggplot object.
 }
 \description{
-One panel per cut: Each panelist's cut in each round (grey points), and the
-panel's cut with a band of plus or minus two standard errors of judgment.
-Rounds that move toward agreement show the points closing in.
+\code{type = "rounds"}: One panel per cut, with each panelist's cut in each
+round (grey points) and the panel's cut with a band of plus or minus two
+standard errors of judgment. Rounds that move toward agreement show the
+points closing in.
+}
+\details{
+\code{type = "beuk"} (latest round with expected pass rates): The pass rate at
+every summed score (black curve), each panelist's cut and expected pass
+rate (grey points), the Beuk line through the panel's means (blue), and
+the compromise where they meet (red).
 }
 \examples{
 \donttest{

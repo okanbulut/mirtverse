@@ -41,4 +41,5 @@ utils::globalVariables(c("step", "skill", "p_known_before", "correct", "p_known"
   "esd", "group", "qwk", "qwk_human", "smd", "predicted", "b", "id", "lower", "upper", "mean_b", "family", "value", "limit", "lo", "hi", "p_real", "p_synthetic",
   "slice", "attempt", "fill", "size", "face", "xend", "yend", "text",
   "kind", "scoring", "severity", "target", "threshold",
-  "ability", "agent", "harder", "share_of_ability", "term", "side", "tasks", "correlation", "method", "round"))
+  "ability", "agent", "harder", "share_of_ability", "term", "side", "tasks", "correlation", "method", "round", "pass_rate", "raw", "mean_cut", "mean_pass_rate",
+  "beuk_raw", "beuk_pass_rate"))

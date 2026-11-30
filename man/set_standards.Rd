@@ -17,6 +17,8 @@ set_standards(
   bookmark_cut = c("before", "at", "midpoint"),
   center = NULL,
   adjust = 0,
+  pass_rates = NULL,
+  compromise = c("none", "beuk"),
   form = NULL,
   theta = NULL
 )
@@ -58,6 +60,15 @@ the Angoff methods) or \code{"median"} (the default for Bookmark).}
 \item{adjust}{number of SEJs added to the panel's cut before it is
 adopted, for example \code{-1}. Defaults to 0.}
 
+\item{pass_rates}{optional expected pass rates for the Beuk compromise
+(Angoff methods): A data frame with columns \code{panelist} and \code{pass_rate}
+(proportion or percentage), and \code{cut} when there is more than one; or a
+numeric vector named by panelist. A \code{pass_rate} column in \code{ratings} (on
+any row of the panelist and cut) works too.}
+
+\item{compromise}{\code{"none"} (adopt the panel's cut) or \code{"beuk"} (adopt the
+Beuk compromise).}
+
 \item{form}{optional fixed form number from \code{\link[=assemble_forms]{assemble_forms()}}.}
 
 \item{theta}{optional population of abilities for the impact and decision
@@ -68,8 +79,10 @@ The pipeline with \code{p$standards}: A list with \code{panel} (the panel's
 cut, spread and SEJ for each round and cut), \code{panelists} (every
 panelist's cut in every round), \code{impact} (share of test takers in each
 category, overall and by group, for each round), \code{feedback} (item
-feedback for the Angoff methods, latest round) and \code{reliability} (ICCs
-for the Angoff methods); and \code{p$cuts} from \code{\link[=set_cuts]{set_cuts()}}.
+feedback for the Angoff methods, latest round), \code{reliability} (ICCs
+for the Angoff methods) and, with expected pass rates, \code{beuk} (the Beuk
+compromise for each round and cut) and \code{score_curve} (pass rate by
+summed score); and \code{p$cuts} from \code{\link[=set_cuts]{set_cuts()}}.
 }
 \description{
 Turns a standard-setting panel's judgments into cut scores, one round at a
@@ -107,6 +120,20 @@ example \code{rp = 0.5}, or adjusted for guessing with \code{rp_rule = "guessing
 (see \code{\link[=item_map]{item_map()}}). Use the same booklet the panel saw.
 }
 
+The Beuk (1984) compromise is a reality check for the Angoff methods,
+which use no test-taker data: Panelists also estimate the pass rate they
+expect (the share of test takers at or above the cut), in \code{pass_rates} or
+a \code{pass_rate} column of \code{ratings}. A line through the panel's mean cut and
+mean expected pass rate, with slope the ratio of the standard deviations
+of the expected pass rates and the cuts, meets the curve of pass rates by
+cut (from the observed summed scores, or the model's score
+distribution when responses are missing or a form is used). The summed
+score where they meet is the Beuk compromise, in \code{p$standards$beuk} next to
+the panel's cut and the pass rate at it. It is reported every round; with
+\code{compromise = "beuk"} it is also the adopted cut. A large gap between the
+panel's expected pass rate and the pass rate at its cut is flagged
+(\code{pass_rate_gap}).
+
 For Angoff ratings of a polytomous item, the rating is the expected item
 score of the borderline candidate, between 0 and the maximum score (the
 extended Angoff method).
@@ -137,6 +164,9 @@ less than \code{rater_cor} with the model's item probabilities at the
 panelist's own cut: The panelist's ratings do not follow the items'
 difficulty (van der Linden, 1982).
 \item \code{cut_order} (review): A panelist's cuts are not in increasing order.
+\item \code{pass_rate_gap} (info): With expected pass rates, the panel's mean
+expected pass rate and the pass rate at its cut differ by more than
+\code{pass_rate_gap}.
 }
 
 Plus the decision-quality checks of \code{\link[=set_cuts]{set_cuts()}} for the adopted cuts.
@@ -154,8 +184,13 @@ p <- set_standards(p, r1, method = "modified_angoff", labels = c("Fail", "Pass")
 p$standards$feedback         # items to discuss before round 2
 r2 <- r1
 r2$rating <- (r1$rating + 0.6) / 2   # ratings move toward consensus
-p <- set_standards(p, r2, method = "modified_angoff", labels = c("Fail", "Pass"))
+# Beuk reality check: Each panelist's expected pass rate (\%)
+expected <- c("1" = 70, "2" = 60, "3" = 75, "4" = 65, "5" = 55, "6" = 70)
+p <- set_standards(p, r2, method = "modified_angoff", labels = c("Fail", "Pass"),
+                   pass_rates = expected)
 p$standards$panel
+p$standards$beuk
+gg_standards(p, type = "beuk")
 gg_standards(p)
 
 # Bookmark: Pages from the ordered item booklet
@@ -166,6 +201,10 @@ p$cuts$table
 }
 }
 \references{
+Beuk, C. H. (1984). A method for reaching a compromise between absolute
+and relative standards in examinations. \emph{Journal of Educational
+Measurement, 21}(2), 147-152.
+
 Angoff, W. H. (1971). Scales, norms, and equivalent scores. In R. L.
 Thorndike (Ed.), \emph{Educational measurement} (2nd ed., pp. 508-600).
 American Council on Education.

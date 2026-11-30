@@ -179,6 +179,7 @@ test_that("rating_sheet() makes forms, and recalibration clears the study", {
                     tables = c(1, 2))
   expect_equal(nrow(s), 2 * 2 * nrow(std_items))
   expect_true(all(is.na(s$rating)))
+  expect_true("pass_rate" %in% names(s))
   b <- rating_sheet(std_p, panelists = 3, method = "bookmark")
   expect_equal(names(b), c("panelist", "cut", "page"))
   p <- suppressWarnings(set_standards(std_p, model_ratings(c(0, 0.2)), labels = c("Fail", "Pass")))
@@ -188,4 +189,64 @@ test_that("rating_sheet() makes forms, and recalibration clears the study", {
   expect_match(html, "Standard setting")
   p <- suppressWarnings(calibrate(p, model = "2PL"))
   expect_null(p$standards)
+})
+
+test_that("beuk_compromise() finds where the Beuk line meets the pass-rate curve", {
+  curve <- data.frame(score = 0:20, pass_rate = 1 - (0:20) / 20, source = "observed")
+  pan <- data.frame(panelist = 1:3, cut = 1L, raw = c(9, 10, 11), pass_rate = c(0.6, 0.7, 0.8))
+  b <- beuk_compromise(pan, curve, std_items, 1L)
+  # line: 0.7 + (0.1 / 1) * (x - 10); curve: 1 - x / 20; they meet at x = 26 / 3.
+  # The panel expected more passes (0.7) than the data give at its cut (0.5),
+  # so the compromise lowers both the cut and the expected pass rate.
+  expect_equal(b$beuk_raw, 26 / 3, tolerance = 1e-6)
+  expect_equal(b$beuk_pass_rate, 1 - 26 / 60, tolerance = 1e-6)
+  expect_equal(b$pass_rate_at_cut, 0.5)
+  expect_equal(b$beuk_theta, tcc_inverse(std_items, 26 / 3), tolerance = 1e-6)
+  # panelists who agree on the cut: The compromise is their cut
+  pan$raw <- 10
+  expect_equal(beuk_compromise(pan, curve, std_items, 1L)$beuk_raw, 10)
+})
+
+test_that("the Beuk compromise is a reality check on Angoff rounds", {
+  r <- model_ratings(c(-0.5, 0, 0.5, 1))
+  rates <- c("1" = 80, "2" = 75, "3" = 70, "4" = 60)
+  p <- suppressWarnings(set_standards(std_p, r, method = "modified_angoff",
+                                      labels = c("Fail", "Pass"), pass_rates = rates))
+  b <- p$standards$beuk
+  expect_equal(b$source, "observed")
+  expect_equal(b$mean_pass_rate, 0.7125)
+  expect_equal(b$mean_cut, p$standards$panel$raw, tolerance = 1e-8)
+  curve <- p$standards$score_curve
+  expect_equal(curve$pass_rate[1], 1)
+  scores <- rowSums(std_p$data$responses)
+  expect_equal(curve$pass_rate[curve$score == 10], mean(scores >= 10))
+  line_at <- b$mean_pass_rate + b$sd_pass_rate / b$sd_cut * (b$beuk_raw - b$mean_cut)
+  expect_equal(b$beuk_pass_rate, line_at, tolerance = 1e-6)
+  expect_equal(p$standards$panelists$pass_rate, unname(rates) / 100)
+  # the panel's cut is adopted unless the compromise is asked for
+  expect_equal(p$cuts$table$raw, ceiling(p$standards$panel$raw))
+  q <- suppressWarnings(set_standards(std_p, r, method = "modified_angoff",
+                                      labels = c("Fail", "Pass"), pass_rates = rates,
+                                      compromise = "beuk"))
+  expect_equal(q$standards$panel$adopted, b$beuk_raw)
+  expect_match(q$cuts$standards, "Beuk")
+  expect_s3_class(gg_standards(q, type = "beuk"), "ggplot")
+  # a pass_rate column on the rating sheet works too
+  r$pass_rate <- NA
+  r$pass_rate[match(names(rates), r$panelist)] <- rates
+  q <- suppressWarnings(set_standards(std_p, r, method = "modified_angoff",
+                                      labels = c("Fail", "Pass")))
+  expect_equal(q$standards$beuk$beuk_raw, b$beuk_raw)
+  # far-off expectations are flagged
+  q <- suppressWarnings(set_standards(std_p, model_ratings(c(1.5, 1.7, 1.9)),
+                                      labels = c("Fail", "Pass"),
+                                      pass_rates = c("1" = 90, "2" = 85, "3" = 95)))
+  f <- flags(q, stage = "cuts")
+  expect_equal(f$target[f$check == "pass_rate_gap"], "cut 1 (Pass)")
+  expect_error(set_standards(std_p, r[, names(r) != "pass_rate"], method = "modified_angoff",
+                             labels = c("Fail", "Pass"), compromise = "beuk"), "pass rate")
+  expect_error(set_standards(std_p, r, method = "modified_angoff", labels = c("Fail", "Pass"),
+                             pass_rates = c("1" = 80)), "missing")
+  expect_error(set_standards(std_p, data.frame(panelist = 1:2, page = c(9, 10)),
+                             method = "bookmark", pass_rates = c("1" = 50, "2" = 60)), "Angoff")
 })

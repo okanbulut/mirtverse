@@ -34,7 +34,10 @@ A data frame.
 \description{
 Makes the form panelists fill in for \code{\link[=set_standards]{set_standards()}}: One row per
 panelist, cut and item for the Angoff methods, or per panelist and cut for
-the Bookmark method, with an empty \code{rating} or \code{page} column. Write it to a
+the Bookmark method, with an empty \code{rating} or \code{page} column. The Angoff
+form also has a \code{pass_rate} column for the Beuk compromise: Each panelist
+writes the expected pass rate on one of their rows for each cut (or leaves
+it empty). Write it to a
 spreadsheet with \code{\link[utils:write.table]{utils::write.csv()}}, fill it in, and read it back.
 }
 \examples{

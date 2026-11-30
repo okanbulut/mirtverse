@@ -27,6 +27,11 @@ wb_std_ui <- function(card) {
       shiny::tags$hr(),
       shiny::fileInput("std_file", "Upload the panel's ratings for this round",
                        accept = c(".csv", ".tsv", ".txt", ".xlsx")),
+      shiny::conditionalPanel("input.std_method != 'bookmark'",
+        shiny::selectInput("std_compromise", "Adopted cut", c(
+          "The panel's cut" = "none",
+          "The Beuk compromise (needs a pass_rate column)" = "beuk")),
+        shiny::helpText("Fill the pass_rate column (each panelist's expected pass rate, on any one of their rows) to get the Beuk reality check.")),
       shiny::numericInput("std_adjust", "Move the adopted cut by this many SEJs (e.g. -1)", 0, step = 0.5),
       shiny::actionButton("std_run", "Run this round", class = "btn-primary w-100"),
       shiny::actionButton("std_reset", "Start a new study", class = "w-100 mt-2")),
@@ -39,6 +44,9 @@ wb_std_ui <- function(card) {
       card("Items to discuss before the next round",
            shiny::helpText("Largest disagreement first. model_at_cut is the probability (or expected score) the model gives a candidate at the panel's cut; observed is the proportion correct (mean score) in the data."),
            DT::DTOutput("std_feedback"))),
+    shiny::conditionalPanel("input.std_method != 'bookmark'",
+      card("Beuk reality check", DT::DTOutput("std_beuk"),
+           shiny::plotOutput("std_beuk_plot", height = "320px"))),
     card("Impact: Share of test takers in each level", DT::DTOutput("std_impact")),
     card("Panelists", DT::DTOutput("std_panelists_tab"))))
 }
@@ -82,7 +90,8 @@ wb_std_server <- function(input, output, session, rv) {
                            rp_rule = .(input$std_rp_rule), guess = .(guess),
                            bookmark_cut = .(input$std_bm_cut), adjust = .(input$std_adjust)))
     else bquote(set_standards(p, ratings, method = .(input$std_method), labels = .(labels()),
-                              adjust = .(input$std_adjust)))
+                              adjust = .(input$std_adjust),
+                              compromise = .(input$std_compromise %||% "none")))
     res <- shiny::withProgress(message = "Running the round...", value = 0.5,
                                wb_pipe_eval(expr, list(p = p, ratings = ratings)))
     if (inherits(res$value, "mv_pipeline")) {
@@ -126,6 +135,14 @@ wb_std_server <- function(input, output, session, rv) {
   output$std_feedback <- DT::renderDT({
     shiny::validate(shiny::need(std()$feedback, "Item feedback comes with the Angoff methods."))
     wb_table(std()$feedback)
+  })
+  output$std_beuk <- DT::renderDT({
+    shiny::validate(shiny::need(std()$beuk, "Fill the pass_rate column of the rating sheet to see the Beuk compromise."))
+    wb_table(std()$beuk)
+  })
+  output$std_beuk_plot <- shiny::renderPlot({
+    shiny::req(std()$beuk)
+    gg_standards(std_pipe(), type = "beuk")
   })
   output$std_impact <- DT::renderDT({
     imp <- as.data.frame(std()$impact)

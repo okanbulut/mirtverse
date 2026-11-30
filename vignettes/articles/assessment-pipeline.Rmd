@@ -431,6 +431,30 @@ q$standards$panel[, c("round", "raw", "theta", "sd_theta", "sej_theta", "sem")]
 gg_standards(q)
 ```
 
+The Angoff methods use no test-taker data, so panels can set cuts that
+almost nobody would pass. The Beuk compromise is a reality check: Each
+panelist also writes down the pass rate they expect (in a `pass_rate`
+column of the rating sheet, or in `pass_rates`). A line through the panel's
+mean cut and mean expected pass rate, with a slope equal to the ratio of the
+two standard deviations, meets the curve of observed pass rates by cut;
+where they meet is the compromise. A panel that expects more candidates to
+pass than the data allow at its cut gives way on both: A lower cut and a
+lower expected pass rate, in proportion to how much the panelists varied on
+each.
+
+```{r}
+expected <- c("1" = 55, "2" = 50, "3" = 60, "4" = 45, "5" = 55, "6" = 50)
+q <- set_standards(q, sheet, method = "modified_angoff", round = 2, pass_rates = expected)
+q$standards$beuk[, c("mean_cut", "mean_pass_rate", "pass_rate_at_cut", "beuk_raw",
+                     "beuk_pass_rate")]
+gg_standards(q, type = "beuk")
+```
+
+The panel's cut is still adopted; `compromise = "beuk"` adopts the
+compromise instead, after the panel has seen it and voted. A gap of more
+than 15 percentage points between the expected pass rate and the pass rate
+at the panel's cut raises a `pass_rate_gap` flag.
+
 The checks flag a cut whose SEJ is more than half the standard error of
 measurement at the cut (`cut_sej`), a wide panel (`panel_agreement`), and
 panelists whose ratings do not follow item difficulty
