@@ -132,7 +132,7 @@ ggplot(booklet, aes(page, rp67, colour = rp67 <= theta_cut)) +
   theme_mirtverse()
 ```
 
-In a real programme, `item_map()` and `set_cuts()` in the [assessment
+In a real programme, `item_map()`, `set_standards()` and `set_cuts()` in the [assessment
 pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8)
 produce the booklet, record the panel's judgements, and report impact and
 classification statistics for several cuts at once.

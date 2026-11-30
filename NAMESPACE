@@ -157,6 +157,7 @@ export(gg_kg_fit)
 export(gg_kt)
 export(gg_q3)
 export(gg_scores)
+export(gg_standards)
 export(gg_trace)
 export(gg_wright)
 export(glance)
@@ -226,6 +227,7 @@ export(predict_difficulty)
 export(preview_lab)
 export(profile_data)
 export(rater_facets)
+export(rating_sheet)
 export(read_reviews)
 export(read_swebench)
 export(reject_items)
@@ -243,6 +245,7 @@ export(scoring_shift)
 export(select_model)
 export(set_blueprint)
 export(set_cuts)
+export(set_standards)
 export(sim_agents)
 export(sim_rt)
 export(simulate_cat)
@@ -258,26 +261,22 @@ export(validity_argument)
 export(verify_items)
 export(workbench_app)
 import(mirt)
-importFrom(generics,
-  augment,
-  glance,
-  tidy
-)
+importFrom(generics,augment)
+importFrom(generics,glance)
+importFrom(generics,tidy)
 importFrom(ggplot2,autoplot)
 importFrom(methods,is)
-importFrom(stats,
-  AIC,
-  BIC,
-  cor,
-  dnorm,
-  median,
-  na.omit,
-  p.adjust,
-  pchisq,
-  qnorm,
-  quantile,
-  sd,
-  setNames,
-  var
-)
+importFrom(stats,AIC)
+importFrom(stats,BIC)
+importFrom(stats,cor)
+importFrom(stats,dnorm)
+importFrom(stats,median)
+importFrom(stats,na.omit)
+importFrom(stats,p.adjust)
+importFrom(stats,pchisq)
+importFrom(stats,qnorm)
+importFrom(stats,quantile)
+importFrom(stats,sd)
+importFrom(stats,setNames)
+importFrom(stats,var)
 importFrom(utils,head)

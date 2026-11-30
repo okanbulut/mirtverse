@@ -12,7 +12,10 @@
 #' model it implies to the data. The Agents tab starts an agent crew
 #' ([run_crew()]) that drafts a blueprint, writes and checks items and
 #' prepares human review, and shows each checkpoint so you can approve,
-#' reject items or stop the crew. Every step is written into an R script you can download,
+#' reject items or stop the crew. The Standard setting tab runs Angoff,
+#' modified Angoff, Yes/No or Bookmark rounds on the pipeline
+#' ([set_standards()]): Download a blank rating sheet, upload the panel's
+#' ratings, and see the panel's cuts, item feedback and impact. Every step is written into an R script you can download,
 #' so the analysis is reproducible and a good way to learn the R code.
 #'
 #' @param data optional data frame of item responses to start with.
@@ -236,6 +239,7 @@ workbench_ui <- function() {
            shiny::verbatimTextOutput("kg_fcor")),
       card("Knowledge graph code", shiny::verbatimTextOutput("kg_code")))),
     wb_crew_ui(card),
+    wb_std_ui(card),
     bslib::nav_spacer(),
     bslib::nav_item(shiny::tags$a("mirt docs", href = "https://philchalmers.github.io/mirt/",
                                   target = "_blank"))
@@ -247,8 +251,9 @@ workbench_server <- function(init_data = NULL, init_pipeline = NULL) {
     rv <- shiny::reactiveValues(model = NULL, sel = NULL, rt = NULL, rt_data = NULL,
                                 fit_code = NULL, rt_code = NULL, error = NULL,
                                 pipe = init_pipeline, pipe_msg = NULL, pipe_data_code = NULL,
-                                kg_fit = NULL, crew_msg = NULL)
+                                kg_fit = NULL, crew_msg = NULL, std_msg = NULL)
     wb_crew_server(input, output, session, rv)
+    wb_std_server(input, output, session, rv)
 
     raw <- shiny::reactive({
       if (!is.null(init_data) && input$source == "example") {

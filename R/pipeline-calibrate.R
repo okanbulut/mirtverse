@@ -79,7 +79,7 @@ calibrate <- function(p, model = "auto", dif = NULL, reference = NULL, ...) {
                          if (isTRUE(mirt::extract.mirt(mod, "converged"))) "converged" else "NOT converged",
                          if (!is.na(rxx)) sprintf(", reliability %.2f", rxx) else ""))
   p$link <- NULL
-  p$forms <- NULL; p$cuts <- NULL
+  p$forms <- NULL; p$cuts <- NULL; p$standards <- NULL
   p$scores <- NULL; p$security <- NULL
   for (s in c("linking", "forms", "cuts", "scoring", "security", "reporting"))
     if (p$stages$status[p$stages$stage == s] != "not run")

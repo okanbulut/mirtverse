@@ -33,7 +33,10 @@ and items (an example or an uploaded Q-matrix) and fits the confirmatory
 model it implies to the data. The Agents tab starts an agent crew
 (\code{\link[=run_crew]{run_crew()}}) that drafts a blueprint, writes and checks items and
 prepares human review, and shows each checkpoint so you can approve,
-reject items or stop the crew. Every step is written into an R script you can download,
+reject items or stop the crew. The Standard setting tab runs Angoff,
+modified Angoff, Yes/No or Bookmark rounds on the pipeline
+(\code{\link[=set_standards]{set_standards()}}): Download a blank rating sheet, upload the panel's
+ratings, and see the panel's cuts, item feedback and impact. Every step is written into an R script you can download,
 so the analysis is reproducible and a good way to learn the R code.
 }
 \examples{

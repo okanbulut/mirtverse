@@ -44,6 +44,8 @@
 #' | `cut_consistency` | 0.80 | smallest acceptable classification consistency |
 #' | `cut_sem` | 0.35 | largest acceptable standard error of measurement at a cut score |
 #' | `panel_sd` | 0.5 | largest standard deviation of standard-setting panelists' cuts (ability units) |
+#' | `cut_se_ratio` | 0.5 | largest standard error of a panel's cut, as a share of the standard error of measurement at the cut |
+#' | `rater_cor` | 0.3 | smallest correlation between an Angoff panelist's ratings and the model's item probabilities at the panelist's cut |
 #' | `duplicate_sim` | 0.90 | largest word overlap (Jaccard) between two items before they are near-duplicates |
 #' | `coverage_ratio` | 3 | items to write per blueprint target (items are lost in review and field testing) |
 #' | `min_reviewers` | 2 | fewest reviewers per item |
@@ -125,7 +127,7 @@ default_rules <- list(
   anchor_displacement = 0.3, link_slope_min = 0.8, link_slope_max = 1.2,
   parallel_tol = 0.10, cat_sem = 0.35, cat_bias = 0.1, max_exposure = 0.25,
   unused_share = 0.20, bank_depth = 10, mst_routing = 0.15, cut_accuracy = 0.85,
-  cut_consistency = 0.80, cut_sem = 0.35, panel_sd = 0.5, duplicate_sim = 0.90,
+  cut_consistency = 0.80, cut_sem = 0.35, panel_sd = 0.5, cut_se_ratio = 0.5, rater_cor = 0.3, duplicate_sim = 0.90,
   coverage_ratio = 3, min_reviewers = 2, review_kappa = 0.40, n_rasch = 200, n_2pl = 500,
   n_3pl = 1000, recovery_rmse = 0.2, n_validation = 200, qwk_min = 0.70, qwk_drop = 0.10,
   score_smd = 0.15, subgroup_smd = 0.10, rater_bias = 0.3, min_confidence = 0.5, min_words = 3, max_se = 1,

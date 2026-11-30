@@ -4,18 +4,38 @@
 \alias{item_map}
 \title{Item map for Bookmark standard setting}
 \usage{
-item_map(p, rp = 0.67, form = NULL)
+item_map(
+  p,
+  rp = 0.67,
+  form = NULL,
+  rp_rule = c("fixed", "guessing"),
+  guess = NULL
+)
 }
 \arguments{
 \item{p}{a calibrated pipeline.}
 
-\item{rp}{response probability, commonly 0.67 (or 0.50).}
+\item{rp}{response probability (RP), commonly 0.67 (two thirds) or 0.50.
+Lower values suit formats where success is harder to show, such as
+constructed responses scored on several categories.}
 
 \item{form}{optional fixed form number from \code{\link[=assemble_forms]{assemble_forms()}}.}
+
+\item{rp_rule}{\code{"fixed"} (every item uses \code{rp}) or \code{"guessing"}, an
+adjusted response probability for items a test taker can guess: The
+target is \code{g + (1 - g) * rp}, where \code{g} is the item's lower asymptote
+from a 3PL model, or \code{guess} when the model has none. A 3PL item with
+\code{g = 0.25} and \code{rp = 0.67} is then placed where the probability is
+0.75, so that \code{rp} is the success rate above chance. Polytomous items
+keep \code{rp}.}
+
+\item{guess}{chance level for \code{rp_rule = "guessing"} when the model has no
+lower asymptote, such as \code{1/4} for four-option items fitted with a 2PL.}
 }
 \value{
 A tibble with one row per item category: \code{page} (position in the
-booklet), \code{item}, \code{category}, and \code{theta}, the location at \code{rp}. Items
+booklet), \code{item}, \code{category}, \code{rp} (the item's target probability) and
+\code{theta}, the location at that probability. Items
 that never reach \code{rp} (a lower asymptote above it) have \code{NA} and come
 last.
 }

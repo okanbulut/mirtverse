@@ -205,7 +205,30 @@ cuts_html <- function(p) {
                 format(cu$n_theta, big.mark = ","), s$accuracy, s$consistency, s$kappa)),
     h$h3("Cuts"), html_table(tab),
     h$h3("Decision quality by cut"), html_table(as.data.frame(cu$by_cut)),
-    h$h3("Expected share in each category"), html_table(as.data.frame(cu$categories)))
+    h$h3("Expected share in each category"), html_table(as.data.frame(cu$categories)),
+    if (!is.null(p$standards)) standards_html(p))
+}
+
+standards_html <- function(p) {
+  h <- htmltools::tags
+  st <- p$standards
+  pan <- as.data.frame(st$panel)
+  last <- max(pan$round)
+  imp <- as.data.frame(st$impact)
+  imp <- imp[imp$round == last, c("group", "category", "share"), drop = FALSE]
+  htmltools::tagList(
+    h$h3("Standard setting"),
+    h$p(sprintf(paste("The cuts come from a %s study: %d round(s) with %d panelist(s). The",
+                      "panel's cut is the %s of the panelists' cuts, with its standard error",
+                      "of judgment (SEJ)%s."),
+                standard_method_label(st$method), length(unique(pan$round)),
+                max(pan$n), st$center,
+                if (st$adjust != 0) sprintf("; the adopted cut is moved by %+g SEJ", st$adjust) else "")),
+    html_table(pan[, c("round", "method", "label", "n", "raw", "theta", "sd_theta",
+                       "sej_raw", "sej_theta", "sem", "adopted")]),
+    if (!is.null(st$reliability))
+      list(h$h4("Panel reliability (ICC)"), html_table(as.data.frame(st$reliability))),
+    h$h4(sprintf("Impact of round %d", last)), html_table(imp))
 }
 
 blueprint_html <- function(p) {

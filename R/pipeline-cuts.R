@@ -78,6 +78,17 @@ set_cuts <- function(p, cuts = NULL, scale = c("theta", "raw"), labels = NULL, p
   scale <- match.arg(scale)
   if (is.null(p$model)) stop("Calibrate the pipeline with calibrate() first.", call. = FALSE)
   enforce_gate(p, "cuts")
+  p <- apply_cuts(p, cuts, scale, labels, panel, form, theta)
+  p <- log_event(p, "set cuts", sprintf("%s cuts at %s", scale,
+                                        paste(round(p$cuts$table[[scale]], 2), collapse = ", ")))
+  p <- add_code(p, cl)
+  report_stage_flags(p, "cuts")
+  p
+}
+
+# The work of set_cuts(): Decision quality and flags for the given cuts.
+# `extra` holds more flags for the stage (from set_standards()).
+apply_cuts <- function(p, cuts, scale, labels, panel, form, theta, extra = empty_flags()) {
   items <- cut_items(p, form)
   if (!is.null(panel)) {
     panel <- as.matrix(panel)
@@ -154,15 +165,11 @@ set_cuts <- function(p, cuts = NULL, scale = c("theta", "raw"), labels = NULL, p
                  labels = labels, table = tab, summary = as_tbl(as.data.frame(s)),
                  by_cut = by_cut, categories = cats, panel_sd = panel_sd, form = form,
                  n_theta = length(theta), max_raw = max_raw)
-  p <- set_stage_flags(p, "cuts", bind_flags(out))
+  p <- set_stage_flags(p, "cuts", rbind(bind_flags(out), extra))
   p <- set_stage(p, "cuts", "done",
                  sprintf("%d cut%s, accuracy %.2f, consistency %.2f", nc,
                          if (nc > 1) "s" else "", s$accuracy, s$consistency))
-  p <- stage_rerun(p, "reporting")
-  p <- log_event(p, "set cuts", sprintf("%s cuts at %s", scale, paste(round(cuts, 2), collapse = ", ")))
-  p <- add_code(p, cl)
-  report_stage_flags(p, "cuts")
-  p
+  stage_rerun(p, "reporting")
 }
 
 #' Item map for Bookmark standard setting
@@ -175,10 +182,22 @@ set_cuts <- function(p, cuts = NULL, scale = c("theta", "raw"), labels = NULL, p
 #' location of the bookmarked item.
 #'
 #' @param p a calibrated pipeline.
-#' @param rp response probability, commonly 0.67 (or 0.50).
+#' @param rp response probability (RP), commonly 0.67 (two thirds) or 0.50.
+#'   Lower values suit formats where success is harder to show, such as
+#'   constructed responses scored on several categories.
 #' @param form optional fixed form number from [assemble_forms()].
+#' @param rp_rule `"fixed"` (every item uses `rp`) or `"guessing"`, an
+#'   adjusted response probability for items a test taker can guess: The
+#'   target is `g + (1 - g) * rp`, where `g` is the item's lower asymptote
+#'   from a 3PL model, or `guess` when the model has none. A 3PL item with
+#'   `g = 0.25` and `rp = 0.67` is then placed where the probability is
+#'   0.75, so that `rp` is the success rate above chance. Polytomous items
+#'   keep `rp`.
+#' @param guess chance level for `rp_rule = "guessing"` when the model has no
+#'   lower asymptote, such as `1/4` for four-option items fitted with a 2PL.
 #' @return A tibble with one row per item category: `page` (position in the
-#'   booklet), `item`, `category`, and `theta`, the location at `rp`. Items
+#'   booklet), `item`, `category`, `rp` (the item's target probability) and
+#'   `theta`, the location at that probability. Items
 #'   that never reach `rp` (a lower asymptote above it) have `NA` and come
 #'   last.
 #' @examples
@@ -187,20 +206,32 @@ set_cuts <- function(p, cuts = NULL, scale = c("theta", "raw"), labels = NULL, p
 #' item_map(p)
 #' }
 #' @export
-item_map <- function(p, rp = 0.67, form = NULL) {
+item_map <- function(p, rp = 0.67, form = NULL, rp_rule = c("fixed", "guessing"), guess = NULL) {
   check_pipeline(p)
+  rp_rule <- match.arg(rp_rule)
   if (is.null(p$model)) stop("Calibrate the pipeline with calibrate() first.", call. = FALSE)
   if (!is.numeric(rp) || length(rp) != 1L || rp <= 0 || rp >= 1)
     stop("`rp` must be a probability between 0 and 1.", call. = FALSE)
+  if (!is.null(guess) && (!is.numeric(guess) || length(guess) != 1L || guess < 0 || guess >= 1))
+    stop("`guess` must be a chance level between 0 and 1, such as 1/4 for four options.",
+         call. = FALSE)
   items <- cut_items(p, form)
   rows <- lapply(seq_len(nrow(items)), function(j) {
     k <- seq_len(items$ncat[j] - 1L)
+    target <- rp
+    if (rp_rule == "guessing" && items$ncat[j] == 2L) {
+      par <- items$pars[[j]]
+      g <- if ("g" %in% names(par) && par[["g"]] > 1e-6) par[["g"]] else guess %||% 0
+      u <- if ("u" %in% names(par)) par[["u"]] else 1
+      target <- g + (u - g) * rp
+    }
     loc <- vapply(k, function(cat) {
-      f <- function(t) sum(item_probs(items$pars[[j]], items$itemtype[j], t)[1, -seq_len(cat)]) - rp
+      f <- function(t) sum(item_probs(items$pars[[j]], items$itemtype[j], t)[1, -seq_len(cat)]) - target
       if (f(-10) > 0 || f(10) < 0) return(NA_real_)
       stats::uniroot(f, c(-10, 10), tol = 1e-8)$root
     }, numeric(1))
-    data.frame(item = items$item[j], category = k, theta = loc, stringsAsFactors = FALSE)
+    data.frame(item = items$item[j], category = k, rp = target, theta = loc,
+               stringsAsFactors = FALSE)
   })
   out <- do.call(rbind, rows)
   out <- out[order(out$theta, na.last = TRUE), , drop = FALSE]
