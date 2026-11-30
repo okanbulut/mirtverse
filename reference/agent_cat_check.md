@@ -82,11 +82,11 @@ if (requireNamespace("eirm", quietly = TRUE)) {
 #> # A tibble: 6 × 6
 #>   method   tasks correlation rank_correlation  rmse rate_error
 #>   <chr>    <dbl>       <dbl>            <dbl> <dbl>      <dbl>
-#> 1 adaptive     5       0.747            0.671 0.533     0.0841
-#> 2 adaptive    10       0.824            0.804 0.433     0.0705
-#> 3 adaptive    20       0.935            0.888 0.275     0.0381
-#> 4 random       5       0.903            0.916 0.368     0.0535
-#> 5 random      10       0.848            0.888 0.411     0.0643
-#> 6 random      20       0.833            0.846 0.433     0.0608
+#> 1 adaptive     5       0.765            0.694 0.493     0.0724
+#> 2 adaptive    10       0.889            0.825 0.344     0.0489
+#> 3 adaptive    20       0.974            0.937 0.189     0.0286
+#> 4 random       5       0.533            0.559 0.650     0.0912
+#> 5 random      10       0.712            0.643 0.558     0.0830
+#> 6 random      20       0.764            0.727 0.504     0.0724
 # }
 ```
