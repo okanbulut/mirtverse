@@ -120,9 +120,9 @@ its functions, what its gate checks and what the gate found in this example.
    {n:"7",t:"Forms, CAT and MST",ph:2,a:"stage-7",fn:["assemble_forms()","simulate_cat()","assemble_mst()"],
     d:"Builds parallel fixed forms by automated test assembly, or simulates adaptive and multistage tests.",
     g:["blueprint and enemy violations","parallel forms","precision","item exposure","bank depth","MST routing"],s:"review",o:"Two parallel 12-item forms meet the blueprint and keep Q21 and Q22 apart, but cannot reach a standard error of 0.35."},
-   {n:"8",t:"Cut scores",ph:2,a:"stage-8",fn:["set_cuts()","item_map()"],
-    d:"Sets cut scores and estimates classification accuracy and consistency.",
-    g:["classification accuracy","classification consistency","precision at the cut","panel agreement"],s:"review",o:"Accuracy 0.86 and consistency 0.81 pass, but the standard error at the cut is above 0.35."},
+   {n:"8",t:"Cut scores",ph:2,a:"stage-8",fn:["set_cuts()","set_standards()","item_map()"],
+    d:"Sets cut scores, directly or from an Angoff or Bookmark panel, and estimates classification accuracy and consistency.",
+    g:["classification accuracy","classification consistency","precision at the cut","panel agreement","standard error of judgment","rater consistency"],s:"review",o:"Accuracy 0.86 and consistency 0.81 pass, but the standard error at the cut is above 0.35."},
    {n:"9",t:"Scoring",ph:2,a:"stage-9",fn:["score_open()","score_persons()"],
     d:"Scores open-ended responses against rubrics, checks machine scores against human scores, and estimates each candidate's ability.",
     g:["human-machine agreement","score shifts","subgroup differences","imprecise scores","extreme scores"],s:"ok",o:"Abilities estimated for every candidate."},
@@ -377,6 +377,110 @@ flags(p, stage = "cuts")[, c("check", "target", "value", "rule")]
 Accuracy (0.86) and consistency (0.81) meet the defaults of 0.85 and 0.80,
 but the standard error at the cut is above 0.35. More items near the cut
 would help, which is the same message the reliability flag gave.
+
+### Standard setting: Angoff and Bookmark
+
+Where does a cut of 18 come from? Usually from a standard-setting panel.
+`set_standards()` turns a panel's judgments into cuts, one round at a time,
+and adopts each round's cuts with `set_cuts()`. It supports four methods:
+
+- **Angoff**: Each panelist estimates, item by item, the probability (or the
+  percentage of 100) that a borderline candidate answers correctly. A
+  panelist's cut is the sum of the ratings; the panel's cut is the mean.
+- **Modified Angoff**: The same ratings over two or more rounds. Between
+  rounds the panel sees the items they disagree on most, what the model and
+  the data say about those items, and the impact (the share of candidates
+  who would pass).
+- **Yes/No**: Each rating is 1 (a borderline candidate would answer
+  correctly) or 0.
+- **Bookmark**: Panelists page through the ordered item booklet and place a
+  bookmark on the first page a borderline candidate would not master.
+
+`rating_sheet()` makes the blank form. Here six simulated panelists fill it
+in, each with their own idea of the borderline candidate plus some noise:
+
+```{r}
+q <- p
+expected_at <- function(t) vapply(seq_len(mirt::extract.mirt(q$model, "nitems")), function(j)
+  mirt::expected.item(mirt::extract.item(q$model, j), t), numeric(1))
+sheet <- rating_sheet(q, panelists = 6, labels = c("Fail", "Pass"))
+set.seed(507)
+judge <- rnorm(6, 0.2, 0.4)
+fill <- function(judge, noise) {
+  r <- unlist(lapply(judge, expected_at))
+  pmin(pmax(round(r + rnorm(length(r), 0, noise), 2), 0.05), 0.95)
+}
+sheet$rating <- fill(judge, 0.15)
+q <- set_standards(q, sheet, method = "modified_angoff", labels = c("Fail", "Pass"))
+```
+
+The SEJ (standard error of judgment) is the standard deviation of the
+panelists' cuts over the square root of their number. Before round 2 the
+panel discusses the items it disagrees on most:
+
+```{r}
+head(q$standards$feedback[, c("item", "mean_rating", "sd_rating", "model_at_cut", "observed")])
+```
+
+After the discussion the panelists move toward each other and rate again:
+
+```{r}
+sheet$rating <- fill(0.2 + (judge - 0.2) / 3, 0.08)
+q <- set_standards(q, sheet, method = "modified_angoff")
+q$standards$panel[, c("round", "raw", "theta", "sd_theta", "sej_theta", "sem")]
+gg_standards(q)
+```
+
+The Angoff methods use no test-taker data, so panels can set cuts that
+almost nobody would pass. The Beuk compromise is a reality check: Each
+panelist also writes down the pass rate they expect (in a `pass_rate`
+column of the rating sheet, or in `pass_rates`). A line through the panel's
+mean cut and mean expected pass rate, with a slope equal to the ratio of the
+two standard deviations, meets the curve of observed pass rates by cut;
+where they meet is the compromise. A panel that expects more candidates to
+pass than the data allow at its cut gives way on both: A lower cut and a
+lower expected pass rate, in proportion to how much the panelists varied on
+each.
+
+```{r}
+expected <- c("1" = 55, "2" = 50, "3" = 60, "4" = 45, "5" = 55, "6" = 50)
+q <- set_standards(q, sheet, method = "modified_angoff", round = 2, pass_rates = expected)
+q$standards$beuk[, c("mean_cut", "mean_pass_rate", "pass_rate_at_cut", "beuk_raw",
+                     "beuk_pass_rate")]
+gg_standards(q, type = "beuk")
+```
+
+The panel's cut is still adopted; `compromise = "beuk"` adopts the
+compromise instead, after the panel has seen it and voted. A gap of more
+than 15 percentage points between the expected pass rate and the pass rate
+at the panel's cut raises a `pass_rate_gap` flag.
+
+The checks flag a cut whose SEJ is more than half the standard error of
+measurement at the cut (`cut_sej`), a wide panel (`panel_agreement`), and
+panelists whose ratings do not follow item difficulty
+(`rater_consistency`). `adjust = -1` would set the cut one SEJ below the
+panel's recommendation, as some programmes do.
+
+For the Bookmark method, `item_map()` gives the ordered item booklet at a
+response probability of two thirds. The response probability can be
+changed to suit the test, for example `rp = 0.5`, or adjusted for guessing
+with `rp_rule = "guessing"`: The target becomes `g + (1 - g) * rp`, so a
+four-option item (`guess = 0.25`) is placed where a candidate succeeds
+above chance with probability `rp`.
+
+```{r}
+head(item_map(q, rp = 0.67, rp_rule = "guessing", guess = 0.25))
+bm <- data.frame(panelist = 1:6, page = c(13, 14, 13, 15, 12, 14))
+q <- set_standards(q, bm, method = "bookmark", rp = 0.67, rp_rule = "guessing",
+                   guess = 0.25, labels = c("Fail", "Pass"))
+q$standards$panel[, c("round", "method", "raw", "theta", "sej_theta")]
+q$standards$impact
+```
+
+The impact table gives the share of candidates in each level, overall and
+for each language group. The workbench's *Standard setting* tab runs the
+same rounds without code: Download the rating sheet, upload the panel's
+ratings, and read the feedback.
 
 ## 9. Scoring {#stage-9}
 

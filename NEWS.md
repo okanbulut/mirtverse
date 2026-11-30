@@ -1,5 +1,28 @@
 # mirtverse (development version)
 
+* Standard setting for the assessment pipeline (stage 8). `set_standards()`
+  turns a panel's judgments into cut scores by the Angoff, modified Angoff
+  (rounds with feedback), Yes/No or Bookmark method, one round at a time,
+  and adopts each round's cuts with `set_cuts()`. Each round reports the
+  panel's cut on both scales, the spread of panelists' cuts, the standard
+  error of judgment (SEJ, by panelist or by table), panel reliability
+  (ICC), impact overall and by group, and item feedback for the next
+  Angoff round. `adjust` moves the adopted cut by a number of SEJs. New
+  checks: `cut_sej` (SEJ above half the SEM at the cut), `rater_consistency`
+  (ratings that do not follow item difficulty) and `cut_order`.
+  The Beuk (1984) compromise is a reality check for the Angoff methods:
+  With each panelist's expected pass rate (`pass_rates` or a `pass_rate`
+  column), every round reports where the Beuk line meets the observed pass
+  rate by cut, `compromise = "beuk"` adopts it, and a `pass_rate_gap` flag
+  marks a panel whose expected pass rate is far from the pass rate at its
+  cut. `rating_sheet()` makes the blank form and `gg_standards()` plots
+  panelists and the panel's cut by round, or the Beuk compromise
+  (`type = "beuk"`). `item_map()` gains adjusted response
+  probabilities: `rp_rule = "guessing"` targets `g + (1 - g) * rp`, with
+  `guess` for models without a guessing parameter. `mv_rules()` gains
+  `cut_se_ratio`, `rater_cor` and `pass_rate_gap`. The workbench gains a Standard setting
+  tab.
+
 * Agent psychometrics: `measure_agents()` treats benchmark tasks as items
   and AI agents as test takers. One explanatory item response model (eirm)
   splits each agent's ability into what its language model, its scaffold

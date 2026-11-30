@@ -60,7 +60,8 @@ the bank (anchor drift, linking constants).
 \item \code{\link[=assemble_forms]{assemble_forms()}}, \code{\link[=simulate_cat]{simulate_cat()}} or \code{\link[=assemble_mst]{assemble_mst()}}: Fixed forms,
 adaptive or multistage tests (blueprint, parallelism, precision,
 exposure, routing).
-\item \code{\link[=set_cuts]{set_cuts()}}: Cut scores and classification accuracy and consistency.
+\item \code{\link[=set_cuts]{set_cuts()}} and \code{\link[=set_standards]{set_standards()}}: Cut scores (directly or from an Angoff or
+Bookmark panel) and classification accuracy and consistency.
 \item \code{\link[=score_open]{score_open()}} and \code{\link[=score_persons]{score_persons()}}: Open-ended scoring by a language
 model or a trained model, checked against human scores, and ability
 estimates.

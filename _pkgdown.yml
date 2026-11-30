@@ -180,6 +180,9 @@ reference:
   - simulate_cat
   - assemble_mst
   - set_cuts
+  - set_standards
+  - rating_sheet
+  - gg_standards
   - item_map
   - score_open
   - score_persons

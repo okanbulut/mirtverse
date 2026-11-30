@@ -25,7 +25,8 @@
 #' 7. [assemble_forms()], [simulate_cat()] or [assemble_mst()]: Fixed forms,
 #'    adaptive or multistage tests (blueprint, parallelism, precision,
 #'    exposure, routing).
-#' 8. [set_cuts()]: Cut scores and classification accuracy and consistency.
+#' 8. [set_cuts()] and [set_standards()]: Cut scores (directly or from an Angoff or
+#'    Bookmark panel) and classification accuracy and consistency.
 #' 9. [score_open()] and [score_persons()]: Open-ended scoring by a language
 #'    model or a trained model, checked against human scores, and ability
 #'    estimates.
@@ -371,7 +372,7 @@ drop_items <- function(p, items, note = "") {
                                          if (nzchar(note)) paste0(": ", note) else ""))
   if (!is.null(p$model)) {
     p$model <- NULL; p$selection <- NULL; p$dif <- NULL; p$link <- NULL
-    p$forms <- NULL; p$cuts <- NULL
+    p$forms <- NULL; p$cuts <- NULL; p$standards <- NULL
     p$scores <- NULL; p$security <- NULL
     for (s in c("calibration", "linking", "forms", "cuts", "scoring", "security", "reporting"))
       if (p$stages$status[p$stages$stage == s] != "not run")

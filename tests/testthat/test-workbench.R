@@ -87,3 +87,32 @@ test_that("the knowledge graph tab draws, checks and fits a graph", {
     expect_equal(glance(kg_cur())$concepts, 6)
   })
 })
+
+test_that("the standard setting tab runs rounds on the pipeline", {
+  skip_if_not_installed("shiny")
+  shiny::testServer(workbench_server(), {
+    session$setInputs(source = "example", example = names(example_datasets())[1],
+                      items = paste0("Item.", 1:5), key = "", missing = "",
+                      pipe_title = "LSAT", pipe_model = "2PL", pipe_strict = FALSE,
+                      pipe_all = FALSE, pipe_note = "")
+    session$setInputs(pipe_run = 1)
+    expect_s3_class(rv$pipe, "mv_pipeline")
+    sheet <- rating_sheet(rv$pipe, panelists = 3, labels = c("Fail", "Pass"))
+    sheet$rating <- rep(c(0.5, 0.6, 0.7), each = 5)
+    sheet$pass_rate[c(1, 6, 11)] <- c(60, 70, 80)
+    f <- tempfile(fileext = ".csv")
+    utils::write.csv(sheet, f, row.names = FALSE)
+    session$setInputs(std_method = "modified_angoff", std_labels = "Fail, Pass", std_adjust = 0,
+                      std_rp = 0.67, std_rp_rule = "fixed", std_guess = NA,
+                      std_bm_cut = "before", std_file = list(datapath = f, name = "round1.csv"))
+    session$setInputs(std_run = 1)
+    expect_null(rv$std_msg$error)
+    expect_equal(rv$pipe$standards$panel$raw, 3 * 0.6 + 2 * 0.6, tolerance = 1e-8)
+    expect_true(any(grepl("read.csv(\"round1.csv\")", rv$pipe$code, fixed = TRUE)))
+    expect_equal(rv$pipe$standards$beuk$mean_pass_rate, 0.7)
+    session$setInputs(std_run = 2)
+    expect_equal(rv$pipe$standards$panel$round, 1:2)
+    session$setInputs(std_reset = 1)
+    expect_null(rv$pipe$standards)
+  })
+})
