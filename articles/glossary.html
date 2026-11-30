@@ -984,11 +984,17 @@ scores should be. In the <em>Bookmark</em> method panelists page through
 the items ordered from easiest to hardest and place a bookmark where a
 just-qualified person would stop succeeding. In the <em>Angoff</em>
 method panelists estimate, item by item, the probability that a
-just-qualified person would answer correctly.</p>
-<p><strong>In R:</strong> <code><a href="../reference/item_map.html">item_map()</a></code> builds the ordered
-item booklet for a Bookmark panel;
-<code>set_cuts(p, panel = ratings)</code> turns the panel’s ratings into
-cuts.</p>
+just-qualified person would answer correctly. The <em>modified
+Angoff</em> method repeats the ratings over rounds, with discussion and
+impact data in between; the <em>Yes/No</em> variant asks only whether
+the just-qualified person would answer correctly. The standard error of
+judgment (SEJ) shows how much the cut depends on who sat on the panel.
+The <em>Beuk compromise</em> checks an Angoff cut against the data: It
+balances the panel’s cut with the pass rate the panel expects.</p>
+<p><strong>In R:</strong> <code><a href="../reference/rating_sheet.html">rating_sheet()</a></code> makes the panel’s
+form, <code><a href="../reference/item_map.html">item_map()</a></code> builds the ordered item booklet for a
+Bookmark panel, and <code><a href="../reference/set_standards.html">set_standards()</a></code> turns each round’s
+ratings into cuts.</p>
 </div>
 <div class="section level3">
 <h3 id="response-probability">Response probability (RP)<a class="anchor" aria-label="anchor" href="#response-probability"></a>

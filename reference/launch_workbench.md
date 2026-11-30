@@ -14,8 +14,13 @@ starts an agent crew
 ([`run_crew()`](https://www.okanbulut.com/mirtverse/reference/run_crew.md))
 that drafts a blueprint, writes and checks items and prepares human
 review, and shows each checkpoint so you can approve, reject items or
-stop the crew. Every step is written into an R script you can download,
-so the analysis is reproducible and a good way to learn the R code.
+stop the crew. The Standard setting tab runs Angoff, modified Angoff,
+Yes/No or Bookmark rounds on the pipeline
+([`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)):
+Download a blank rating sheet, upload the panel's ratings, and see the
+panel's cuts, item feedback and impact. Every step is written into an R
+script you can download, so the analysis is reproducible and a good way
+to learn the R code.
 
 ## Usage
 

@@ -99,8 +99,11 @@ them as a tibble.
     Fixed forms, adaptive or multistage tests (blueprint, parallelism,
     precision, exposure, routing).
 
-9.  [`set_cuts()`](https://www.okanbulut.com/mirtverse/reference/set_cuts.md):
-    Cut scores and classification accuracy and consistency.
+9.  [`set_cuts()`](https://www.okanbulut.com/mirtverse/reference/set_cuts.md)
+    and
+    [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md):
+    Cut scores (directly or from an Angoff or Bookmark panel) and
+    classification accuracy and consistency.
 
 10. [`score_open()`](https://www.okanbulut.com/mirtverse/reference/score_open.md)
     and

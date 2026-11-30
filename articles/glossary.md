@@ -953,12 +953,21 @@ scores should be. In the *Bookmark* method panelists page through the
 items ordered from easiest to hardest and place a bookmark where a
 just-qualified person would stop succeeding. In the *Angoff* method
 panelists estimate, item by item, the probability that a just-qualified
-person would answer correctly.
+person would answer correctly. The *modified Angoff* method repeats the
+ratings over rounds, with discussion and impact data in between; the
+*Yes/No* variant asks only whether the just-qualified person would
+answer correctly. The standard error of judgment (SEJ) shows how much
+the cut depends on who sat on the panel. The *Beuk compromise* checks an
+Angoff cut against the data: It balances the panel’s cut with the pass
+rate the panel expects.
 
 **In R:**
+[`rating_sheet()`](https://www.okanbulut.com/mirtverse/reference/rating_sheet.md)
+makes the panel’s form,
 [`item_map()`](https://www.okanbulut.com/mirtverse/reference/item_map.md)
-builds the ordered item booklet for a Bookmark panel;
-`set_cuts(p, panel = ratings)` turns the panel’s ratings into cuts.
+builds the ordered item booklet for a Bookmark panel, and
+[`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)
+turns each round’s ratings into cuts.
 
 ### Response probability (RP)
 

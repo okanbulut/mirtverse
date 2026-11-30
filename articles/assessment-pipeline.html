@@ -245,9 +245,9 @@ this example.</p>
    {n:"7",t:"Forms, CAT and MST",ph:2,a:"stage-7",fn:["assemble_forms()","simulate_cat()","assemble_mst()"],
     d:"Builds parallel fixed forms by automated test assembly, or simulates adaptive and multistage tests.",
     g:["blueprint and enemy violations","parallel forms","precision","item exposure","bank depth","MST routing"],s:"review",o:"Two parallel 12-item forms meet the blueprint and keep Q21 and Q22 apart, but cannot reach a standard error of 0.35."},
-   {n:"8",t:"Cut scores",ph:2,a:"stage-8",fn:["set_cuts()","item_map()"],
-    d:"Sets cut scores and estimates classification accuracy and consistency.",
-    g:["classification accuracy","classification consistency","precision at the cut","panel agreement"],s:"review",o:"Accuracy 0.86 and consistency 0.81 pass, but the standard error at the cut is above 0.35."},
+   {n:"8",t:"Cut scores",ph:2,a:"stage-8",fn:["set_cuts()","set_standards()","item_map()"],
+    d:"Sets cut scores, directly or from an Angoff or Bookmark panel, and estimates classification accuracy and consistency.",
+    g:["classification accuracy","classification consistency","precision at the cut","panel agreement","standard error of judgment","rater consistency"],s:"review",o:"Accuracy 0.86 and consistency 0.81 pass, but the standard error at the cut is above 0.35."},
    {n:"9",t:"Scoring",ph:2,a:"stage-9",fn:["score_open()","score_persons()"],
     d:"Scores open-ended responses against rubrics, checks machine scores against human scores, and estimates each candidate's ability.",
     g:["human-machine agreement","score shifts","subgroup differences","imprecise scores","extreme scores"],s:"ok",o:"Abilities estimated for every candidate."},
@@ -563,6 +563,150 @@ classification accuracy and consistency.</p>
 0.80, but the standard error at the cut is above 0.35. More items near
 the cut would help, which is the same message the reliability flag
 gave.</p>
+<div class="section level3">
+<h3 id="standard-setting-angoff-and-bookmark">Standard setting: Angoff and Bookmark<a class="anchor" aria-label="anchor" href="#standard-setting-angoff-and-bookmark"></a>
+</h3>
+<p>Where does a cut of 18 come from? Usually from a standard-setting
+panel. <code><a href="../reference/set_standards.html">set_standards()</a></code> turns a panel’s judgments into cuts,
+one round at a time, and adopts each round’s cuts with
+<code><a href="../reference/set_cuts.html">set_cuts()</a></code>. It supports four methods:</p>
+<ul>
+<li>
+<strong>Angoff</strong>: Each panelist estimates, item by item, the
+probability (or the percentage of 100) that a borderline candidate
+answers correctly. A panelist’s cut is the sum of the ratings; the
+panel’s cut is the mean.</li>
+<li>
+<strong>Modified Angoff</strong>: The same ratings over two or more
+rounds. Between rounds the panel sees the items they disagree on most,
+what the model and the data say about those items, and the impact (the
+share of candidates who would pass).</li>
+<li>
+<strong>Yes/No</strong>: Each rating is 1 (a borderline candidate
+would answer correctly) or 0.</li>
+<li>
+<strong>Bookmark</strong>: Panelists page through the ordered item
+booklet and place a bookmark on the first page a borderline candidate
+would not master.</li>
+</ul>
+<p><code><a href="../reference/rating_sheet.html">rating_sheet()</a></code> makes the blank form. Here six simulated
+panelists fill it in, each with their own idea of the borderline
+candidate plus some noise:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">p</span></span>
+<span><span class="va">expected_at</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/extract.mirt.html" class="external-link">extract.mirt</a></span><span class="op">(</span><span class="va">q</span><span class="op">$</span><span class="va">model</span>, <span class="st">"nitems"</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">j</span><span class="op">)</span></span>
+<span>  <span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/expected.item.html" class="external-link">expected.item</a></span><span class="op">(</span><span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/extract.item.html" class="external-link">extract.item</a></span><span class="op">(</span><span class="va">q</span><span class="op">$</span><span class="va">model</span>, <span class="va">j</span><span class="op">)</span>, <span class="va">t</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sheet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rating_sheet.html">rating_sheet</a></span><span class="op">(</span><span class="va">q</span>, panelists <span class="op">=</span> <span class="fl">6</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Fail"</span>, <span class="st">"Pass"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">507</span><span class="op">)</span></span>
+<span><span class="va">judge</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">0.2</span>, <span class="fl">0.4</span><span class="op">)</span></span>
+<span><span class="va">fill</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">judge</span>, <span class="va">noise</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">judge</span>, <span class="va">expected_at</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">r</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span>, <span class="fl">0</span>, <span class="va">noise</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fl">0.05</span><span class="op">)</span>, <span class="fl">0.95</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">sheet</span><span class="op">$</span><span class="va">rating</span> <span class="op">&lt;-</span> <span class="fu">fill</span><span class="op">(</span><span class="va">judge</span>, <span class="fl">0.15</span><span class="op">)</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_standards.html">set_standards</a></span><span class="op">(</span><span class="va">q</span>, <span class="va">sheet</span>, method <span class="op">=</span> <span class="st">"modified_angoff"</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Fail"</span>, <span class="st">"Pass"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The SEJ (standard error of judgment) is the standard deviation of the
+panelists’ cuts over the square root of their number. Before round 2 the
+panel discusses the items it disagrees on most:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">q</span><span class="op">$</span><span class="va">standards</span><span class="op">$</span><span class="va">feedback</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"item"</span>, <span class="st">"mean_rating"</span>, <span class="st">"sd_rating"</span>, <span class="st">"model_at_cut"</span>, <span class="st">"observed"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
+<span><span class="co">#&gt;   item  mean_rating sd_rating model_at_cut observed</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Q19         0.518     0.324        0.586    0.484</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Q10         0.632     0.234        0.587    0.499</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Q26         0.625     0.207        0.584    0.428</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Q16         0.42      0.191        0.452    0.369</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Q03         0.36      0.188        0.386    0.312</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Q24         0.752     0.181        0.782    0.632</span></span></code></pre></div>
+<p>After the discussion the panelists move toward each other and rate
+again:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sheet</span><span class="op">$</span><span class="va">rating</span> <span class="op">&lt;-</span> <span class="fu">fill</span><span class="op">(</span><span class="fl">0.2</span> <span class="op">+</span> <span class="op">(</span><span class="va">judge</span> <span class="op">-</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span>, <span class="fl">0.08</span><span class="op">)</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_standards.html">set_standards</a></span><span class="op">(</span><span class="va">q</span>, <span class="va">sheet</span>, method <span class="op">=</span> <span class="st">"modified_angoff"</span><span class="op">)</span></span>
+<span><span class="va">q</span><span class="op">$</span><span class="va">standards</span><span class="op">$</span><span class="va">panel</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"round"</span>, <span class="st">"raw"</span>, <span class="st">"theta"</span>, <span class="st">"sd_theta"</span>, <span class="st">"sej_theta"</span>, <span class="st">"sem"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
+<span><span class="co">#&gt;   round   raw theta sd_theta sej_theta   sem</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1  19.6 0.462    0.261    0.107  0.437</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>     2  18.5 0.246    0.128    0.052<span style="text-decoration: underline;">9</span> 0.425</span></span>
+<span><span class="fu"><a href="../reference/gg_standards.html">gg_standards</a></span><span class="op">(</span><span class="va">q</span><span class="op">)</span></span></code></pre></div>
+<p><img src="assessment-pipeline_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="700"></p>
+<p>The Angoff methods use no test-taker data, so panels can set cuts
+that almost nobody would pass. The Beuk compromise is a reality check:
+Each panelist also writes down the pass rate they expect (in a
+<code>pass_rate</code> column of the rating sheet, or in
+<code>pass_rates</code>). A line through the panel’s mean cut and mean
+expected pass rate, with a slope equal to the ratio of the two standard
+deviations, meets the curve of observed pass rates by cut; where they
+meet is the compromise. A panel that expects more candidates to pass
+than the data allow at its cut gives way on both: A lower cut and a
+lower expected pass rate, in proportion to how much the panelists varied
+on each.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">expected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1"</span> <span class="op">=</span> <span class="fl">55</span>, <span class="st">"2"</span> <span class="op">=</span> <span class="fl">50</span>, <span class="st">"3"</span> <span class="op">=</span> <span class="fl">60</span>, <span class="st">"4"</span> <span class="op">=</span> <span class="fl">45</span>, <span class="st">"5"</span> <span class="op">=</span> <span class="fl">55</span>, <span class="st">"6"</span> <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_standards.html">set_standards</a></span><span class="op">(</span><span class="va">q</span>, <span class="va">sheet</span>, method <span class="op">=</span> <span class="st">"modified_angoff"</span>, round <span class="op">=</span> <span class="fl">2</span>, pass_rates <span class="op">=</span> <span class="va">expected</span><span class="op">)</span></span>
+<span><span class="va">q</span><span class="op">$</span><span class="va">standards</span><span class="op">$</span><span class="va">beuk</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_cut"</span>, <span class="st">"mean_pass_rate"</span>, <span class="st">"pass_rate_at_cut"</span>, <span class="st">"beuk_raw"</span>,</span>
+<span>                     <span class="st">"beuk_pass_rate"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
+<span><span class="co">#&gt;   mean_cut mean_pass_rate pass_rate_at_cut beuk_raw beuk_pass_rate</span></span>
+<span><span class="co">#&gt;      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     18.5          0.525            0.396     17.6          0.456</span></span>
+<span><span class="fu"><a href="../reference/gg_standards.html">gg_standards</a></span><span class="op">(</span><span class="va">q</span>, type <span class="op">=</span> <span class="st">"beuk"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="assessment-pipeline_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="700"></p>
+<p>The panel’s cut is still adopted; <code>compromise = "beuk"</code>
+adopts the compromise instead, after the panel has seen it and voted. A
+gap of more than 15 percentage points between the expected pass rate and
+the pass rate at the panel’s cut raises a <code>pass_rate_gap</code>
+flag.</p>
+<p>The checks flag a cut whose SEJ is more than half the standard error
+of measurement at the cut (<code>cut_sej</code>), a wide panel
+(<code>panel_agreement</code>), and panelists whose ratings do not
+follow item difficulty (<code>rater_consistency</code>).
+<code>adjust = -1</code> would set the cut one SEJ below the panel’s
+recommendation, as some programmes do.</p>
+<p>For the Bookmark method, <code><a href="../reference/item_map.html">item_map()</a></code> gives the ordered
+item booklet at a response probability of two thirds. The response
+probability can be changed to suit the test, for example
+<code>rp = 0.5</code>, or adjusted for guessing with
+<code>rp_rule = "guessing"</code>: The target becomes
+<code>g + (1 - g) * rp</code>, so a four-option item
+(<code>guess = 0.25</code>) is placed where a candidate succeeds above
+chance with probability <code>rp</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/item_map.html">item_map</a></span><span class="op">(</span><span class="va">q</span>, rp <span class="op">=</span> <span class="fl">0.67</span>, rp_rule <span class="op">=</span> <span class="st">"guessing"</span>, guess <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
+<span><span class="co">#&gt;    page item  category    rp  theta</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1 Q17          1 0.753 -<span style="color: #BB0000;">1.50</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>     2 Q11          1 0.753 -<span style="color: #BB0000;">1.34</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>     3 Q22          1 0.753 -<span style="color: #BB0000;">0.696</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>     4 Q09          1 0.753 -<span style="color: #BB0000;">0.554</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>     5 Q31          1 0.753 -<span style="color: #BB0000;">0.386</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>     6 Q21          1 0.753 -<span style="color: #BB0000;">0.309</span></span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>panelist <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, page <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">13</span>, <span class="fl">14</span>, <span class="fl">13</span>, <span class="fl">15</span>, <span class="fl">12</span>, <span class="fl">14</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_standards.html">set_standards</a></span><span class="op">(</span><span class="va">q</span>, <span class="va">bm</span>, method <span class="op">=</span> <span class="st">"bookmark"</span>, rp <span class="op">=</span> <span class="fl">0.67</span>, rp_rule <span class="op">=</span> <span class="st">"guessing"</span>,</span>
+<span>                   guess <span class="op">=</span> <span class="fl">0.25</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Fail"</span>, <span class="st">"Pass"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">q</span><span class="op">$</span><span class="va">standards</span><span class="op">$</span><span class="va">panel</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"round"</span>, <span class="st">"method"</span>, <span class="st">"raw"</span>, <span class="st">"theta"</span>, <span class="st">"sej_theta"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
+<span><span class="co">#&gt;   round method     raw theta sej_theta</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1 bookmark  19.2 0.372    0.089<span style="text-decoration: underline;">6</span></span></span>
+<span><span class="va">q</span><span class="op">$</span><span class="va">standards</span><span class="op">$</span><span class="va">impact</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
+<span><span class="co">#&gt;   round group   category share</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1 All     Fail     0.685</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>     1 All     Pass     0.315</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>     1 English Fail     0.635</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>     1 English Pass     0.365</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>     1 French  Fail     0.769</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>     1 French  Pass     0.231</span></span></code></pre></div>
+<p>The impact table gives the share of candidates in each level, overall
+and for each language group. The workbench’s <em>Standard setting</em>
+tab runs the same rounds without code: Download the rating sheet, upload
+the panel’s ratings, and read the feedback.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="stage-9">9. Scoring<a class="anchor" aria-label="anchor" href="#stage-9"></a>
@@ -573,7 +717,7 @@ first with <code><a href="../reference/score_open.html">score_open()</a></code>,
 the item rubrics or by a trained model you supply. The scores are
 checked against human scores (quadratic weighted kappa, standardized
 mean differences overall and by group).</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/score_persons.html">score_persons</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">scores</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
@@ -600,7 +744,7 @@ reflect the candidate’s own ability:</p>
 <li>sites with too many flagged candidates;</li>
 <li>unusual score gains.</li>
 </ul>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/check_security.html">check_security</a></span><span class="op">(</span><span class="va">p</span>, leaked <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Q01"</span>, <span class="st">"Q02"</span>, <span class="st">"Q03"</span>, <span class="st">"Q04"</span>, <span class="st">"Q05"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/flags.html">flags</a></span><span class="op">(</span><span class="va">p</span>, stage <span class="op">=</span> <span class="st">"security"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 10</span></span></span>
@@ -624,10 +768,10 @@ covers:</p>
 <li>every flag and every decision recorded about it;</li>
 <li>the R code that reproduces the pipeline.</li>
 </ul>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pipeline_report.html">pipeline_report</a></span><span class="op">(</span><span class="va">p</span>, file <span class="op">=</span> <span class="st">"certification-report.html"</span><span class="op">)</span></span></code></pre></div>
 <p>The code is also in <code>p$code</code>:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">code</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; library(mirtverse)</span></span>
 <span><span class="co">#&gt; p &lt;- mv_pipeline(title = "Certification exam")</span></span>
@@ -662,7 +806,7 @@ the bank under a window name, then checks the bank’s history:</p>
 <li>reliability falling from its first value;</li>
 <li>items unused for a year.</li>
 </ul>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/monitor_bank.html">monitor_bank</a></span><span class="op">(</span><span class="va">p</span>, window <span class="op">=</span> <span class="st">"2026 spring"</span>, date <span class="op">=</span> <span class="st">"2026-04-15"</span>,</span>
 <span>                  content <span class="op">=</span> <span class="va">content</span><span class="op">)</span></span>
 <span><span class="va">p</span><span class="op">$</span><span class="va">monitoring</span><span class="op">$</span><span class="va">windows</span></span>
@@ -682,7 +826,7 @@ hold at least <code>cell_depth</code> (2) times each cell’s count on a
 form. Items that a check flags can be retired or sent back to review
 with <code><a href="../reference/retire_items.html">retire_items()</a></code>; they stay in the bank with their
 history but are no longer used for forms or linking.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/retire_items.html">retire_items</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Q01"</span>, <span class="st">"Q02"</span>, <span class="st">"Q03"</span>, <span class="st">"Q04"</span>, <span class="st">"Q05"</span><span class="op">)</span>,</span>
 <span>                  note <span class="op">=</span> <span class="st">"Posted on a study forum; retired as a precaution"</span><span class="op">)</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/monitor_bank.html">monitor_bank</a></span><span class="op">(</span><span class="va">p</span>, record <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -702,7 +846,7 @@ for the next administration.</p>
 </h2>
 <p>Printing the pipeline shows each stage, its summary and its open
 flags:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span></span>
 <span><span class="co">#&gt; &lt;mv_pipeline&gt; Certification exam</span></span>
 <span><span class="co">#&gt; flags warn (strict = FALSE); rules: standards</span></span>

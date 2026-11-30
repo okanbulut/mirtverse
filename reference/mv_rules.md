@@ -68,6 +68,9 @@ A list of class `mv_rules`.
 | `cut_consistency` | 0.80 | smallest acceptable classification consistency |
 | `cut_sem` | 0.35 | largest acceptable standard error of measurement at a cut score |
 | `panel_sd` | 0.5 | largest standard deviation of standard-setting panelists' cuts (ability units) |
+| `cut_se_ratio` | 0.5 | largest standard error of a panel's cut, as a share of the standard error of measurement at the cut |
+| `pass_rate_gap` | 0.15 | largest gap between an Angoff panel's expected pass rate and the pass rate at its cut (Beuk check) |
+| `rater_cor` | 0.3 | smallest correlation between an Angoff panelist's ratings and the model's item probabilities at the panelist's cut |
 | `duplicate_sim` | 0.90 | largest word overlap (Jaccard) between two items before they are near-duplicates |
 | `coverage_ratio` | 3 | items to write per blueprint target (items are lost in review and field testing) |
 | `min_reviewers` | 2 | fewest reviewers per item |
@@ -145,6 +148,9 @@ mv_rules()
 #>   cut_consistency     0.8
 #>   cut_sem             0.35
 #>   panel_sd            0.5
+#>   cut_se_ratio        0.5
+#>   rater_cor           0.3
+#>   pass_rate_gap       0.15
 #>   duplicate_sim       0.9
 #>   coverage_ratio      3
 #>   min_reviewers       2
@@ -219,6 +225,9 @@ mv_rules(q3 = 0.25, reliability = 0.85)
 #>   cut_consistency     0.8
 #>   cut_sem             0.35
 #>   panel_sd            0.5
+#>   cut_se_ratio        0.5
+#>   rater_cor           0.3
+#>   pass_rate_gap       0.15
 #>   duplicate_sim       0.9
 #>   coverage_ratio      3
 #>   min_reviewers       2
@@ -293,6 +302,9 @@ mv_rules(preset = "lenient")
 #>   cut_consistency     0.8
 #>   cut_sem             0.35
 #>   panel_sd            0.5
+#>   cut_se_ratio        0.5
+#>   rater_cor           0.3
+#>   pass_rate_gap       0.15
 #>   duplicate_sim       0.9
 #>   coverage_ratio      3
 #>   min_reviewers       2

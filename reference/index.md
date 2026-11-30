@@ -75,6 +75,12 @@ checks and flags to consider before each next stage.
   : Pipeline stage: Assemble and simulate a multistage test
 - [`set_cuts()`](https://www.okanbulut.com/mirtverse/reference/set_cuts.md)
   : Pipeline stage: Cut scores and decision quality
+- [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)
+  : Standard setting: Angoff, modified Angoff, Yes/No and Bookmark
+- [`rating_sheet()`](https://www.okanbulut.com/mirtverse/reference/rating_sheet.md)
+  : Empty rating form for a standard-setting panel
+- [`gg_standards()`](https://www.okanbulut.com/mirtverse/reference/gg_standards.md)
+  : Plot standard-setting rounds or the Beuk compromise
 - [`item_map()`](https://www.okanbulut.com/mirtverse/reference/item_map.md)
   : Item map for Bookmark standard setting
 - [`score_open()`](https://www.okanbulut.com/mirtverse/reference/score_open.md)
@@ -329,6 +335,8 @@ a knowledge graph.
   Local dependence heatmap (Yen's Q3)
 - [`gg_scores()`](https://www.okanbulut.com/mirtverse/reference/gg_scores.md)
   : Distribution of person scores
+- [`gg_standards()`](https://www.okanbulut.com/mirtverse/reference/gg_standards.md)
+  : Plot standard-setting rounds or the Beuk compromise
 - [`gg_trace()`](https://www.okanbulut.com/mirtverse/reference/gg_trace.md)
   : Item characteristic (trace) curves
 - [`gg_wright()`](https://www.okanbulut.com/mirtverse/reference/gg_wright.md)
