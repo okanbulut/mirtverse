@@ -3,8 +3,8 @@
 <div class="goals">
 **Learning goals.** After this chapter you can
 
-* describe the Bookmark standard-setting method and build an item map at a
-  response probability of 0.67;
+* describe the Angoff and Bookmark standard-setting methods and build an
+  item map at a response probability of 0.67;
 * turn a cut on the $\theta$ scale into a raw-score cut;
 * estimate classification accuracy and consistency at a cut score;
 * report IRT results to people who do not use R, with a written summary, a
@@ -37,6 +37,22 @@ and the panel's cut is usually the median over panelists after several
 rounds of discussion. For a 2PL item, the RP67 location is
 
 $$\theta_{0.67} = b + \frac{\ln(0.67/0.33)}{a}.$$
+
+The **Angoff method** [@angoff1971] asks a different question. Each panelist
+goes through the items and estimates, for each one, the probability that a
+just-qualified candidate answers it correctly. The sum of a panelist's
+ratings is that panelist's cut on the raw-score scale, and the test
+characteristic curve turns it into a $\theta$ cut. In the *modified Angoff*
+method the panel rates in rounds and sees feedback between them: How
+far apart the panelists are, how their ratings compare with the items'
+observed difficulty, and how many candidates each cut would fail. The
+*standard error of judgment* (SEJ), the standard deviation of the
+panelists' cuts divided by the square root of their number, says how much
+the panel's cut would move with another panel of the same size. The *Beuk
+compromise* [@beuk1984] checks the cut against reality: Each panelist also
+states the pass rate they expect, and the compromise cut is where a line
+through the panel's average cut and average expected pass rate meets the
+pass rate that the data give at each cut.
 
 Once a cut is fixed on the $\theta$ scale, two numbers describe how well the
 test sorts people. **Classification accuracy** is the proportion of people
@@ -134,8 +150,10 @@ ggplot(booklet, aes(page, rp67, colour = rp67 <= theta_cut)) +
 
 In a real programme, `item_map()`, `set_standards()` and `set_cuts()` in the [assessment
 pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8)
-produce the booklet, record the panel's judgements, and report impact and
-classification statistics for several cuts at once.
+produce the booklet or the Angoff rating sheet, turn each round of the
+panel's judgements into cuts with the SEJ and the Beuk check, and report
+impact and classification statistics for several cuts at once. The
+workbench's *Standard setting* tab runs the same rounds without code.
 
 ## Example 2: Telling the story
 
@@ -253,7 +271,8 @@ is a useful checklist for it.
 
 ## Further reading {-}
 
-Cizek and Bunch [-@cizek2007] describe the Bookmark method and other
-standard-setting procedures. Rudner [-@rudner2001] shows how to estimate
+Cizek and Bunch [-@cizek2007] describe the Bookmark and Angoff methods and
+other standard-setting procedures, and Beuk [-@beuk1984] the compromise
+between a panel's cut and its expected pass rate. Rudner [-@rudner2001] shows how to estimate
 classification accuracy from IRT results. The *Standards* [@aera2014] set out
 what to report about cut scores.

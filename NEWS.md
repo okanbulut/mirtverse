@@ -83,6 +83,15 @@
   names no folder. When a file is outside the project folder, the error now
   says what to do: Open the folder that holds the data, or pin a folder with
   `mv_agent_init()`.
+* Documentation brought up to date for this release: The workbench guide
+  describes all eleven tabs (Knowledge graph, Agents and Standard setting
+  were missing). Chapter 12 of the book covers the Angoff and modified
+  Angoff methods, the SEJ and the Beuk compromise next to the Bookmark
+  method. The AI Hub, the README and the Turkish introduction cover agent
+  crews, agent psychometrics and standard setting. The cheat sheet adds
+  `set_standards()` and the Standard setting tab, and no longer prints an
+  old version number. Week 12 of the course map adds `rating_sheet()` and
+  `set_standards()`.
 * Book: Long R code and output now wrap inside the page in the PDF edition,
   and display equations scroll sideways on narrow screens instead of running
   off the page. The knowledge tracing update rule (Chapter 20) is split over

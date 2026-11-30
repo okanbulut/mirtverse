@@ -22,7 +22,11 @@ launch_workbench(my_data)
 To see it in action first, watch the
 [90-second workbench tour](https://youtu.be/huSxZzaFNs0) (with captions).
 
-## The eight steps
+## The tabs
+
+The first seven tabs take one dataset from a file to a report. The last four
+are for testing programs and AI work, and you can skip them for an ordinary
+analysis.
 
 | Tab | What you do |
 |---|---|
@@ -34,6 +38,9 @@ To see it in action first, watch the
 | 6. Response times | Upload response times to fit the joint model and flag rapid guessing with the residual rule or the NT10, NT15 or NT20 normative thresholds. |
 | 7. Report & code | Download the HTML report and the R script that reproduces the analysis. |
 | 8. Pipeline | Run the data through the [assessment pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html)'s intake and calibration checks, or load a pipeline saved from R. See the stage tracker, select flags to acknowledge, override or drop items, recalibrate, and download the pipeline and its report. |
+| 9. Knowledge graph | Describe what the test measures as a graph of concepts, prerequisites and items (the fraction subtraction data, the simulated fractions test or your own Q-matrix), check it, and fit the confirmatory model it implies to the data from the Data tab. |
+| 10. Agents | Start a crew of language-model agents from a short brief. They draft the blueprint, write and check items and prepare human review, and stop at checkpoints where you approve, reject items or stop. See [Agent crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.html). |
+| 11. Standard setting | Turn a panel's ratings into cut scores by the Angoff, modified Angoff, Yes/No or Bookmark method, one round at a time, on the calibrated pipeline from the Pipeline tab. Download a blank rating sheet, upload each round's ratings, see the panel's cut, its SEJ and the items to discuss, and check an Angoff cut against the Beuk compromise. |
 
 ## Sharing the app
 

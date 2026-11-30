@@ -43,9 +43,10 @@ library(mirtverse)
 launch_workbench()
 ```
 
-A window opens with eight steps: Load your data (CSV, Excel, SPSS), choose a
-model, check items, score people and download a report. The
-[workbench guide](../articles/workbench.html) walks through each step.
+A window opens with numbered tabs. The first seven take you through an
+analysis: Load your data (CSV, Excel, SPSS), choose a model, check items,
+score people and download a report. The
+[workbench guide](../articles/workbench.html) walks through each tab.
 
 **3. Or describe what you want in words.** `mv_ask()` writes the analysis for
 you, and you can read it before it runs:
