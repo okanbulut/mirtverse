@@ -40,11 +40,11 @@ library(mirtverse)
 launch_workbench()
 ```
 
-A window opens with eight steps: Load your data (CSV, Excel, SPSS),
-choose a model, check items, score people and download a report. The
-[workbench
+A window opens with numbered tabs. The first seven take you through an
+analysis: Load your data (CSV, Excel, SPSS), choose a model, check
+items, score people and download a report. The [workbench
 guide](https://www.okanbulut.com/mirtverse/articles/workbench.md) walks
-through each step.
+through each tab.
 
 **3. Or describe what you want in words.**
 [`mv_ask()`](https://www.okanbulut.com/mirtverse/reference/mv_ask.md)

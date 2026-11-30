@@ -108,7 +108,10 @@ değilseniz `select_model(data)` aday modelleri sizin için karşılaştırır.
 - **Bütün bir sınav programını yürütün.**
   [`mv_pipeline()`](https://www.okanbulut.com/mirtverse/reference/mv_pipeline.md),
   bir testi belirtke tablosundan madde bankası izlemeye kadar 13 aşamada
-  taşır. [Ölçme
+  taşır;
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)
+  bir Angoff ya da Bookmark panelinin puanlamalarını kesme puanına
+  çevirir. [Ölçme
   süreci](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.md)
 
 ## Kısa videolar

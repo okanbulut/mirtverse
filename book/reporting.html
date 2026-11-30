@@ -422,8 +422,8 @@ div.csl-indent {
 <div class="goals">
 <p><strong>Learning goals.</strong> After this chapter you can</p>
 <ul>
-<li>describe the Bookmark standard-setting method and build an item map at a
-response probability of 0.67;</li>
+<li>describe the Angoff and Bookmark standard-setting methods and build an
+item map at a response probability of 0.67;</li>
 <li>turn a cut on the <span class="math inline">\(\theta\)</span> scale into a raw-score cut;</li>
 <li>estimate classification accuracy and consistency at a cut score;</li>
 <li>report IRT results to people who do not use R, with a written summary, a
@@ -453,6 +453,21 @@ should master. The location of the bookmarked item is that panelist’s cut,
 and the panel’s cut is usually the median over panelists after several
 rounds of discussion. For a 2PL item, the RP67 location is</p>
 <p><span class="math display">\[\theta_{0.67} = b + \frac{\ln(0.67/0.33)}{a}.\]</span></p>
+<p>The <strong>Angoff method</strong> <span class="citation">(<a href="#ref-angoff1971">Angoff 1971</a>)</span> asks a different question. Each panelist
+goes through the items and estimates, for each one, the probability that a
+just-qualified candidate answers it correctly. The sum of a panelist’s
+ratings is that panelist’s cut on the raw-score scale, and the test
+characteristic curve turns it into a <span class="math inline">\(\theta\)</span> cut. In the <em>modified Angoff</em>
+method the panel rates in rounds and sees feedback between them: How
+far apart the panelists are, how their ratings compare with the items’
+observed difficulty, and how many candidates each cut would fail. The
+<em>standard error of judgment</em> (SEJ), the standard deviation of the
+panelists’ cuts divided by the square root of their number, says how much
+the panel’s cut would move with another panel of the same size. The <em>Beuk
+compromise</em> <span class="citation">(<a href="#ref-beuk1984">Beuk 1984</a>)</span> checks the cut against reality: Each panelist also
+states the pass rate they expect, and the compromise cut is where a line
+through the panel’s average cut and average expected pass rate meets the
+pass rate that the data give at each cut.</p>
 <p>Once a cut is fixed on the <span class="math inline">\(\theta\)</span> scale, two numbers describe how well the
 test sorts people. <strong>Classification accuracy</strong> is the proportion of people
 whose estimated category matches their true category. <strong>Classification
@@ -544,8 +559,10 @@ Figure 12.1: Item map of the ordered item booklet with the proficient cut score.
 </div>
 <p>In a real programme, <code>item_map()</code>, <code>set_standards()</code> and <code>set_cuts()</code> in the <a href="https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8">assessment
 pipeline</a>
-produce the booklet, record the panel’s judgements, and report impact and
-classification statistics for several cuts at once.</p>
+produce the booklet or the Angoff rating sheet, turn each round of the
+panel’s judgements into cuts with the SEJ and the Beuk check, and report
+impact and classification statistics for several cuts at once. The
+workbench’s <em>Standard setting</em> tab runs the same rounds without code.</p>
 </div>
 <div id="example-2-telling-the-story" class="section level2 hasAnchor" number="12.3">
 <h2><span class="header-section-number">12.3</span> Example 2: Telling the story<a href="reporting.html#example-2-telling-the-story" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -691,8 +708,9 @@ is a useful checklist for it.</p>
 </div>
 <div id="further-reading-11" class="section level2 unnumbered hasAnchor">
 <h2>Further reading<a href="reporting.html#further-reading-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Cizek and Bunch <span class="citation">(<a href="#ref-cizek2007">2007</a>)</span> describe the Bookmark method and other
-standard-setting procedures. Rudner <span class="citation">(<a href="#ref-rudner2001">2001</a>)</span> shows how to estimate
+<p>Cizek and Bunch <span class="citation">(<a href="#ref-cizek2007">2007</a>)</span> describe the Bookmark and Angoff methods and
+other standard-setting procedures, and Beuk <span class="citation">(<a href="#ref-beuk1984">1984</a>)</span> the compromise
+between a panel’s cut and its expected pass rate. Rudner <span class="citation">(<a href="#ref-rudner2001">2001</a>)</span> shows how to estimate
 classification accuracy from IRT results. The <em>Standards</em> <span class="citation">(<a href="#ref-aera2014">American Educational Research Association et al. 2014</a>)</span> set out
 what to report about cut scores.</p>
 
@@ -705,6 +723,12 @@ what to report about cut scores.</p>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-aera2014" class="csl-entry">
 American Educational Research Association, American Psychological Association, and National Council on Measurement in Education. 2014. <em>Standards for Educational and Psychological Testing</em>. American Educational Research Association.
+</div>
+<div id="ref-angoff1971" class="csl-entry">
+Angoff, William H. 1971. <span>“Scales, Norms, and Equivalent Scores.”</span> In <em>Educational Measurement</em>, 2nd ed., edited by Robert L. Thorndike. American Council on Education.
+</div>
+<div id="ref-beuk1984" class="csl-entry">
+Beuk, Cees H. 1984. <span>“A Method for Reaching a Compromise Between Absolute and Relative Standards in Examinations.”</span> <em>Journal of Educational Measurement</em> 21 (2): 147–52. <a href="https://doi.org/10.1111/j.1745-3984.1984.tb00226.x">https://doi.org/10.1111/j.1745-3984.1984.tb00226.x</a>.
 </div>
 <div id="ref-cizek2007" class="csl-entry">
 Cizek, Gregory J., and Michael B. Bunch. 2007. <em>Standard Setting: A Guide to Establishing and Evaluating Performance Standards on Tests</em>. Sage.

@@ -469,6 +469,42 @@ model or from a model you trained yourself: Quadratic weighted kappa
 against human scores, standardized mean differences overall and within
 groups, and low-confidence responses routed back to human raters.</p>
 </div>
+<div class="section level3">
+<h3 id="let-a-crew-of-agents-draft-a-test-with-checkpoints">Let a crew of agents draft a test, with checkpoints<a class="anchor" aria-label="anchor" href="#let-a-crew-of-agents-draft-a-test-with-checkpoints"></a>
+</h3>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">crew</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mv_agent.html">mv_crew</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/mv_agent.html">mv_agent</a></span><span class="op">(</span><span class="st">"designer"</span>, provider <span class="op">=</span> <span class="st">"claude"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/mv_agent.html">mv_agent</a></span><span class="op">(</span><span class="st">"writer"</span>,   provider <span class="op">=</span> <span class="st">"ollama"</span>, model <span class="op">=</span> <span class="st">"qwen3.5"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/mv_agent.html">mv_agent</a></span><span class="op">(</span><span class="st">"reviewer"</span>, provider <span class="op">=</span> <span class="st">"openai"</span><span class="op">)</span>,</span>
+<span>  budget_usd <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_crew.html">run_crew</a></span><span class="op">(</span><span class="fu"><a href="../reference/mv_pipeline.html">mv_pipeline</a></span><span class="op">(</span><span class="st">"Grade 6 fractions"</span><span class="op">)</span>, <span class="va">crew</span>,</span>
+<span>              brief <span class="op">=</span> <span class="st">"A 20-item quiz on adding and subtracting fractions for grade 6."</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/decide.html">decide</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"approve"</span>, note <span class="op">=</span> <span class="st">"Matches the grade 6 curriculum"</span><span class="op">)</span></span></code></pre></div>
+<p>A crew is a small team of language-model agents with roles: A
+designer drafts the blueprint, a writer writes and revises items, and a
+reviewer answers each item without the key and screens it for bias. The
+crew stops at checkpoints, after the blueprint, at open flags and at
+human review, and <code><a href="../reference/decide.html">decide()</a></code> records what a person decided
+next to what the crew recommended. The <a href="agent-crew.html">Agent
+crews</a> article walks through a run, and the workbench has an
+<em>Agents</em> tab for it.</p>
+</div>
+<div class="section level3">
+<h3 id="measure-ai-agents-like-test-takers">Measure AI agents like test takers<a class="anchor" aria-label="anchor" href="#measure-ai-agents-like-test-takers"></a>
+</h3>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_agents.html">sim_agents</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/measure_agents.html">measure_agents</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">results</span>, features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"repo"</span>, <span class="st">"size"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gg_agents.html">gg_agents</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"variance"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/measure_agents.html">measure_agents()</a></code> treats benchmark tasks as items and AI
+agents as test takers. One explanatory IRT model (with eirm) splits each
+agent’s ability into what its language model, its scaffold and the pair
+contribute, and explains task difficulty with task features.
+<code><a href="../reference/agent_cat.html">agent_cat()</a></code> tests a new agent adaptively on a few tasks.
+The <a href="agent-psychometrics.html">Agent psychometrics</a> article
+runs it on simulated and SWE-bench results.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="principles">How the AI Hub teaches<a class="anchor" aria-label="anchor" href="#principles"></a>

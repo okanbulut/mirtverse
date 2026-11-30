@@ -75,6 +75,13 @@ to see what your stakeholders would get.
 
 ## Related
 
+- [Standard
+  setting](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8)
+  with
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md):
+  Angoff, modified Angoff, Yes/No and Bookmark panels, round by round,
+  with the SEJ, panel agreement, impact and a Beuk reality check. The
+  workbench has a *Standard setting* tab for the panel meeting.
 - [Response times and rapid
   guessing](https://www.okanbulut.com/mirtverse/articles/response-times.md)
   with

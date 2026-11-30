@@ -401,9 +401,9 @@ adaptive test picks items and when it stops.
 
 ### Week 12. Cut scores, reporting and communicating results
 
-**By the end of the week, students can** describe a Bookmark standard
-setting, estimate classification accuracy at a cut score, and explain
-IRT results to someone who does not use R.
+**By the end of the week, students can** describe the Angoff and
+Bookmark standard-setting methods, estimate classification accuracy at a
+cut score, and explain IRT results to someone who does not use R.
 
 - **Key terms:** [Cut
   score](https://www.okanbulut.com/mirtverse/articles/glossary.html#cut-score),
@@ -421,6 +421,8 @@ IRT results to someone who does not use R.
   dashboard](https://www.okanbulut.com/mirtverse/articles/dashboards.md).
 - **Run:**
   [`item_map()`](https://www.okanbulut.com/mirtverse/reference/item_map.md),
+  [`rating_sheet()`](https://www.okanbulut.com/mirtverse/reference/rating_sheet.md),
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md),
   [`set_cuts()`](https://www.okanbulut.com/mirtverse/reference/set_cuts.md),
   [`mv_report()`](https://www.okanbulut.com/mirtverse/reference/mv_report.md),
   [`mv_dashboard()`](https://www.okanbulut.com/mirtverse/reference/mv_dashboard.md).

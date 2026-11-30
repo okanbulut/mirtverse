@@ -290,6 +290,51 @@ model or from a model you trained yourself: Quadratic weighted kappa
 against human scores, standardized mean differences overall and within
 groups, and low-confidence responses routed back to human raters.
 
+### Let a crew of agents draft a test, with checkpoints
+
+``` r
+
+crew <- mv_crew(
+  mv_agent("designer", provider = "claude"),
+  mv_agent("writer",   provider = "ollama", model = "qwen3.5"),
+  mv_agent("reviewer", provider = "openai"),
+  budget_usd = 5)
+p <- run_crew(mv_pipeline("Grade 6 fractions"), crew,
+              brief = "A 20-item quiz on adding and subtracting fractions for grade 6.")
+p <- decide(p, "approve", note = "Matches the grade 6 curriculum")
+```
+
+A crew is a small team of language-model agents with roles: A designer
+drafts the blueprint, a writer writes and revises items, and a reviewer
+answers each item without the key and screens it for bias. The crew
+stops at checkpoints, after the blueprint, at open flags and at human
+review, and
+[`decide()`](https://www.okanbulut.com/mirtverse/reference/decide.md)
+records what a person decided next to what the crew recommended. The
+[Agent
+crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.md)
+article walks through a run, and the workbench has an *Agents* tab for
+it.
+
+### Measure AI agents like test takers
+
+``` r
+
+sim <- sim_agents(seed = 1)
+fit <- measure_agents(sim$results, features = c("repo", "size"))
+gg_agents(fit, "variance")
+```
+
+[`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md)
+treats benchmark tasks as items and AI agents as test takers. One
+explanatory IRT model (with eirm) splits each agent’s ability into what
+its language model, its scaffold and the pair contribute, and explains
+task difficulty with task features.
+[`agent_cat()`](https://www.okanbulut.com/mirtverse/reference/agent_cat.md)
+tests a new agent adaptively on a few tasks. The [Agent
+psychometrics](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md)
+article runs it on simulated and SWE-bench results.
+
 ## How the AI Hub teaches
 
 - **Familiar job first.** Each topic opens with a task you already do

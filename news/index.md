@@ -125,6 +125,20 @@
   holds the data, or pin a folder with
   [`mv_agent_init()`](https://www.okanbulut.com/mirtverse/reference/mv_agent_init.md).
 
+- Documentation brought up to date for this release: The workbench guide
+  describes all eleven tabs (Knowledge graph, Agents and Standard
+  setting were missing). Chapter 12 of the book covers the Angoff and
+  modified Angoff methods, the SEJ and the Beuk compromise next to the
+  Bookmark method. The AI Hub, the README and the Turkish introduction
+  cover agent crews, agent psychometrics and standard setting. The cheat
+  sheet adds
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)
+  and the Standard setting tab, and no longer prints an old version
+  number. Week 12 of the course map adds
+  [`rating_sheet()`](https://www.okanbulut.com/mirtverse/reference/rating_sheet.md)
+  and
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md).
+
 - Book: Long R code and output now wrap inside the page in the PDF
   edition, and display equations scroll sideways on narrow screens
   instead of running off the page. The knowledge tracing update rule
