@@ -1,4 +1,4 @@
-# mirtverse (development version)
+# mirtverse 0.7.0
 
 * Standard setting for the assessment pipeline (stage 8). `set_standards()`
   turns a panel's judgments into cut scores by the Angoff, modified Angoff
