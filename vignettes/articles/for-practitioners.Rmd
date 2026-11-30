@@ -69,6 +69,10 @@ your stakeholders would get.
 
 ## Related
 
+- [Standard setting](assessment-pipeline.html#stage-8) with `set_standards()`:
+  Angoff, modified Angoff, Yes/No and Bookmark panels, round by round, with
+  the SEJ, panel agreement, impact and a Beuk reality check. The workbench
+  has a *Standard setting* tab for the panel meeting.
 - [Response times and rapid guessing](response-times.html) with `fit_rt()`.
 - [Linking and equating](../book/linking.html) and
   [item banks and adaptive testing](../book/banks-cat.html) in the book.

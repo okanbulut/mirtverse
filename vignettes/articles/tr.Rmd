@@ -98,8 +98,9 @@ modelleri sizin için karşılaştırır.
   şeffaf bir puanlama motoru eğitir; `score_open()` her puan kullanılmadan önce
   insan puanlayıcılarla uyumu kontrol eder.
 - **Bütün bir sınav programını yürütün.** `mv_pipeline()`, bir testi
-  belirtke tablosundan madde bankası izlemeye kadar 13 aşamada taşır.
-  [Ölçme süreci](assessment-pipeline.html)
+  belirtke tablosundan madde bankası izlemeye kadar 13 aşamada taşır;
+  `set_standards()` bir Angoff ya da Bookmark panelinin puanlamalarını
+  kesme puanına çevirir. [Ölçme süreci](assessment-pipeline.html)
 
 ## Kısa videolar
 

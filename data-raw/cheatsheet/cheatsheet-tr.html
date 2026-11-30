@@ -297,7 +297,7 @@ save_script(scr, "analysis.R")</pre>
   </div>
 
   <footer>
-    <span><b>mirtverse</b> 0.2.0 · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
+    <span><b>mirtverse</b> · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
     <span>mirt (Chalmers, 2012) üzerine kuruludur · Güncelleme: Kasım 2026</span>
   </footer>
 </div>
@@ -442,7 +442,8 @@ p &lt;- score_persons(p)</pre>
         <div class="body">
           <h3><span class="stage">8</span>set_cuts(p, cuts, <span style="font-weight:400;color:var(--muted)">&nbsp;scale = "theta", labels, panel</span>)</h3>
           <div>Theta ya da ham puan ölçeğinde kesme puanları belirler; sınıflama doğruluğu ve tutarlılığıyla birlikte.
-            <code>item_map(p, rp = 0.67)</code> standart belirleme için maddeleri ölçeğe yerleştirir.</div>
+            <code>set_standards(p, ratings, method)</code> Angoff, Evet/Hayır veya Bookmark panelinin
+            puanlamalarını tur tur kesme puanına çevirir; <code>item_map(p, rp = 0.67)</code> Bookmark paneli için maddeleri sıralar.</div>
           <h3><span class="stage">9</span>score_persons(p, <span style="font-weight:400;color:var(--muted)">&nbsp;method = "EAP"</span>)</h3>
           <div>Standart hatalarıyla birey puanları; güvenirlik ve uç puanlar açısından kontrol edilir. <code>score_open(p, responses)</code>
             açık uçlu cevapları bir rubrik ve bir büyük dil modeli (LLM) ya da kendi eğittiğiniz modelle puanlar.<span class="tag">LLM</span></div>
@@ -474,15 +475,14 @@ p &lt;- score_persons(p)</pre>
       <section>
         <h2>Tıklamayı mı tercih edersiniz?</h2>
         <div class="body">
-          <div>Workbench uygulamasındaki <b>Pipeline</b> sekmesi aynı aşamaları çalıştırır, uyarıları gösterir ve
-            kodu yazar: <code>launch_workbench()</code>.</div>
+          <div>Workbench'teki <b>Pipeline</b> ve <b>Standard setting</b> sekmeleri bu aşamaları çalıştırır ve kodu yazar: <code>launch_workbench()</code>.</div>
         </div>
       </section>
     </div>
   </div>
 
   <footer>
-    <span><b>mirtverse</b> 0.2.0 · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
+    <span><b>mirtverse</b> · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
     <span>Daha fazlası: <i>Assessment pipeline</i> makalesi · <code>?mv_pipeline</code> · Güncelleme: Kasım 2026</span>
   </footer>
 </div>

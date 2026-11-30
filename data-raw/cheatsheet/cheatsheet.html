@@ -294,8 +294,8 @@ save_script(scr, "analysis.R")</pre>
   </div>
 
   <footer>
-    <span><b>mirtverse</b> 0.1.0 · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
-    <span>Built on mirt (Chalmers, 2012) · Updated October 2026</span>
+    <span><b>mirtverse</b> · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
+    <span>Built on mirt (Chalmers, 2012) · Updated November 2026</span>
   </footer>
 </div>
 
@@ -439,7 +439,8 @@ p &lt;- score_persons(p)</pre>
         <div class="body">
           <h3><span class="stage">8</span>set_cuts(p, cuts, <span style="font-weight:400;color:var(--muted)">&nbsp;scale = "theta", labels, panel</span>)</h3>
           <div>Set cut scores on the theta or raw scale, with classification accuracy and consistency.
-            <code>item_map(p, rp = 0.67)</code> maps items to the scale for standard setting.</div>
+            <code>set_standards(p, ratings, method)</code> turns an Angoff, Yes/No or Bookmark panel's
+            ratings into cuts, round by round; <code>item_map(p, rp = 0.67)</code> orders the items for a Bookmark panel.</div>
           <h3><span class="stage">9</span>score_persons(p, <span style="font-weight:400;color:var(--muted)">&nbsp;method = "EAP"</span>)</h3>
           <div>Person scores with standard errors, checked for reliability and extreme scores. <code>score_open(p, responses)</code>
             scores open-ended answers with a rubric and an LLM or your own trained model.<span class="tag">LLM</span></div>
@@ -471,16 +472,15 @@ p &lt;- score_persons(p)</pre>
       <section>
         <h2>Prefer clicking?</h2>
         <div class="body">
-          <div>The workbench has a <b>Pipeline</b> tab that runs the same stages, shows the flags and
-            writes the code: <code>launch_workbench()</code>.</div>
+          <div>The workbench's <b>Pipeline</b> and <b>Standard setting</b> tabs run these stages and write the code: <code>launch_workbench()</code>.</div>
         </div>
       </section>
     </div>
   </div>
 
   <footer>
-    <span><b>mirtverse</b> 0.1.0 · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
-    <span>Learn more: <i>Assessment pipeline</i> article · <code>?mv_pipeline</code> · Updated October 2026</span>
+    <span><b>mirtverse</b> · www.okanbulut.com/mirtverse · github.com/okanbulut/mirtverse</span>
+    <span>Learn more: <i>Assessment pipeline</i> article · <code>?mv_pipeline</code> · Updated November 2026</span>
   </footer>
 </div>
 

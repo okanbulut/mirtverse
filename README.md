@@ -92,9 +92,18 @@ Every function is listed in the [Reference](https://www.okanbulut.com/mirtverse/
   engine that runs offline, and `score_open()` scores with it or with a
   language model, checking agreement with human raters before any score is used.
   [Book chapter](https://www.okanbulut.com/mirtverse/book/auto-scoring.html)
+- **Let a crew of agents draft the test, with you at the checkpoints.**
+  `run_crew()` has language-model agents draft a blueprint, write, check and
+  revise items and prepare human review, and stops for your decision at each
+  checkpoint. [Agent crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.html)
+- **Measure AI agents like test takers.** `measure_agents()` separates what
+  the language model and the scaffold each add to an agent's ability on a
+  benchmark, and `agent_cat()` tests a new agent adaptively on a few tasks.
+  [Agent psychometrics](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.html)
 - **Run a whole testing program.** `mv_pipeline()` takes a test from blueprint
   to bank monitoring in 13 stages, with flags that catch problems before the
-  next step. [The pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html) ·
+  next step, and `set_standards()` turns an Angoff or Bookmark panel's ratings
+  into cut scores. [The pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html) ·
   [Case study](https://www.okanbulut.com/mirtverse/articles/case-study.html)
 
 ## About mirt

@@ -288,8 +288,8 @@ test picks items and when it stops.
 
 ### Week 12. Cut scores, reporting and communicating results
 
-**By the end of the week, students can** describe a Bookmark standard
-setting, estimate classification accuracy at a cut score, and explain IRT
+**By the end of the week, students can** describe the Angoff and Bookmark
+standard-setting methods, estimate classification accuracy at a cut score, and explain IRT
 results to someone who does not use R.
 
 * **Key terms:** [Cut score](glossary.html#cut-score), [standard
@@ -300,7 +300,8 @@ results to someone who does not use R.
 * **Read:** [Assessment pipeline](assessment-pipeline.html), sections "8. Cut
   scores" and "11. The report"; [Sharing results with a
   dashboard](dashboards.html).
-* **Run:** `item_map()`, `set_cuts()`, `mv_report()`, `mv_dashboard()`.
+* **Run:** `item_map()`, `rating_sheet()`, `set_standards()`, `set_cuts()`,
+  `mv_report()`, `mv_dashboard()`.
 * **Final project:** See below.
 
 ## An optional module: AI in measurement {#ai-module}
