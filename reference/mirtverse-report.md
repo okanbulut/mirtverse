@@ -2,7 +2,7 @@
 
 # IRT analysis report
 
-November 29, 2026 \| mirt 1.48 \| mirtverse 0.6.0
+November 30, 2026 \| mirt 1.48 \| mirtverse 0.6.0
 
 **Contents**
 
