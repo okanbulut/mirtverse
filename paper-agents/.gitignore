@@ -1,0 +1,16 @@
+cache/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+results/
+paper.pdf
+*.bcf
+*.run.xml
+jds/out/
+jds/paper-jds.pdf
+jds/build.log
