@@ -130,6 +130,10 @@ Bulut, O. (2026). *mirtverse: A friendly workflow and reporting layer for 'mirt'
 Chalmers, R. P. (2012). mirt: A multidimensional item response theory package for the
 R environment. *Journal of Statistical Software, 48*(6), 1-29. <https://doi.org/10.18637/jss.v048.i06>
 
+If you use the agent psychometrics functions (`measure_agents()`, `agent_cat()`), please also cite:
+
+Bulut, O. (2026). *Model or Scaffold? Decomposing the ability of AI coding agents with explanatory item response theory* [Preprint]. arXiv. https://arxiv.org/abs/2611.41619
+
 The preprint describes the design of mirtverse and its AI layer; the
 software citation records the version you used. To cite all versions of
 the software, use <https://doi.org/10.5281/zenodo.23719384>,
