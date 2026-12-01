@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/okanbulut/mirtverse/blob/v0.7.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/okanbulut/mirtverse/blob/main/inst/CITATION)
 
 Bulut, O. (2026). mirtverse: Accessible, AI-ready item response theory
 in R with mirt \[Preprint\]. PsyArXiv.
@@ -19,6 +19,19 @@ https://doi.org/10.31234/osf.io/j9ya7_v1
       year = {2026},
       howpublished = {PsyArXiv preprint},
       doi = {10.31234/osf.io/j9ya7_v1},
+    }
+
+Bulut, O. (2026). Model or Scaffold? Decomposing the ability of AI
+coding agents with explanatory item response theory \[Preprint\]. arXiv.
+https://arxiv.org/abs/2611.41619
+
+    @Misc{,
+      title = {Model or Scaffold? Decomposing the Ability of {AI} Coding Agents with Explanatory Item Response Theory},
+      author = {Okan Bulut},
+      year = {2026},
+      howpublished = {arXiv preprint arXiv:2611.41619},
+      url = {https://arxiv.org/abs/2611.41619},
+      note = {Cite this when you use measure_agents() or agent_cat()},
     }
 
 Bulut, O. (2026). mirtverse: A friendly workflow and reporting layer for
