@@ -79,6 +79,10 @@ response models}. Springer.
 Bulut, O., Gorgun, G., & Yildirim-Erbasli, S. N. (2021). Estimating
 explanatory extensions of dichotomous and polytomous Rasch models: The
 eirm package in R. \emph{Psych, 3}(3), 308-321.
+
+Bulut, O. (2026). Model or Scaffold? Decomposing the ability of AI coding
+agents with explanatory item response theory. \emph{arXiv:2611.41619}.
+\url{https://arxiv.org/abs/2611.41619}
 }
 \seealso{
 Other agent psychometrics:

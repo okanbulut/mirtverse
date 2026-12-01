@@ -1,3 +1,9 @@
+# mirtverse (development version)
+
+* The agent psychometrics study is now on arXiv (arXiv:2611.41619). The
+  README, `citation("mirtverse")`, `?measure_agents` and the agent
+  psychometrics article cite it.
+
 # mirtverse 0.7.0
 
 * Standard setting for the assessment pipeline (stage 8). `set_standards()`
