@@ -56,7 +56,7 @@
 #'   (1994). Need for Cognition: Eine Skala zur Erfassung von Engagement und
 #'   Freude bei Denkaufgaben. *Zeitschrift für Sozialpsychologie, 25*,
 #'   147-154.
-#' @seealso [ctt_data()]
+#' @seealso [ctt_data()], [launch_ctt()]
 #' @examples
 #' x <- ctt_data(nfc, items = sprintf("nfc%02d", 1:16), reverse = nfc_key,
 #'               criteria = c("action_orientation", "effortful_control", "self_control"),

@@ -1,5 +1,14 @@
 # mirtverse (development version)
 
+* New app: `launch_ctt()` opens a friendly, step-by-step classical test
+  theory app for learners new to R. Nine steps (your data, explore,
+  correlations, item analysis, reliability, split-half, validity, fairness
+  and wrap up) each explain the idea, say what the result means and show
+  the R code that ran. It suggests which items to reverse, lets you leave
+  items out, downloads an HTML report (`ctt_report()`) and an R script, and
+  hands the scored items to `launch_workbench()` for IRT. The teaching text
+  lives in Markdown files that instructors can replace with
+  `options(mirtverse.ctt_teach = )`.
 * Classical test theory. A new family of `ctt_*()` functions covers the
   first step with any new test, before IRT: `ctt_data()` collects the items
   (scored with a key, reverse-keyed where needed), criteria and groups;

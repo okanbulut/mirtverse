@@ -155,6 +155,8 @@ reference:
     analysis, reliability, split-half and Spearman-Brown, criterion validity
     and DIF by Mantel-Haenszel and logistic regression.
   contents:
+  - launch_ctt
+  - ctt_report
   - ctt_data
   - ctt_describe
   - ctt_cor

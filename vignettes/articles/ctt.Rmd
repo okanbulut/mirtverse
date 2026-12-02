@@ -27,6 +27,10 @@ so one object carries you through the whole analysis.
 library(mirtverse)
 ```
 
+Prefer clicking? `launch_ctt()` opens an app that walks through every step
+below, explains each idea in plain words, and shows the same code. It is a
+good first stop for students who are new to R.
+
 ## The data
 
 The examples use the Need for Cognition (NFC) scale: 16 items answered on a
@@ -178,7 +182,8 @@ A, B and C classes.
 
 When the CTT checks look good, the same data are ready for an IRT model.
 Start with `select_model(x$items)`, or open the workbench with
-`launch_workbench()`.
+`launch_workbench(x$items)`. `ctt_report(x)` saves the whole classical
+analysis as one HTML page.
 
 ## References
 

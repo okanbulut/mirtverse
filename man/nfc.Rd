@@ -77,6 +77,6 @@ Freude bei Denkaufgaben. \emph{Zeitschrift für Sozialpsychologie, 25},
 147-154.
 }
 \seealso{
-\code{\link[=ctt_data]{ctt_data()}}
+\code{\link[=ctt_data]{ctt_data()}}, \code{\link[=launch_ctt]{launch_ctt()}}
 }
 \keyword{datasets}
