@@ -129,6 +129,8 @@ picked above.
 | Item features explain difficulty? | Explanatory IRT (LLTM) with `predict_difficulty()`, the [eirm](https://CRAN.R-project.org/package=eirm) package or `mixedmirt()` | [Book: Item text](../book/item-text.html) |
 | Response times too? | Model speed together with ability with `fit_rt(mod, rt)` | [Response times](../articles/response-times.html) |
 | Classes rather than a continuum? | Mastery groups or latent classes with `mdirt(data, 2)` | `?mdirt` |
+| Concepts that build on each other? | Describe them as a knowledge graph with `mv_kg_build()`, turn it into a confirmatory model with `mv_kg_model()`, and check it against the data with `mv_kg_fit()` | [Book: Knowledge graphs](../book/knowledge-graphs.html) |
+| Several raters, human or AI? | A many-facet Rasch model with rater severity, fitted with `rater_facets()` | [Book: Automated scoring](../book/auto-scoring.html) |
 
 ## Before you trust the model
 

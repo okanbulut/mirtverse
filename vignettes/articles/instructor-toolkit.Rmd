@@ -10,7 +10,7 @@ description: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
-mirtverse comes with six [teaching labs](teaching-labs.html), a
+mirtverse comes with twelve [teaching labs](teaching-labs.html), a
 [course map](course-map.html) and a [glossary](glossary.html). They are
 written around the package's own datasets. The instructor toolkit is for the
 next step: Teaching with **your** data, **your** examples and **your**
@@ -182,7 +182,8 @@ families are not isomorphic in *your* items and whether *your* engine can
 score on its own.
 
 For longer, story-driven AI labs with planted problems, copy Labs 7 to 10
-(`copy_lab("ai-audit")` and so on), and see the [AI module of the course
+(`copy_lab("ai-audit")` and so on) or the knowledge graph Labs 11 and 12
+(`copy_lab("kg-repair")`, `copy_lab("kg-draft")`), and see the [AI module of the course
 map](course-map.html#ai-module) for how to fit them into a term.
 
 ## 3. Add your own content

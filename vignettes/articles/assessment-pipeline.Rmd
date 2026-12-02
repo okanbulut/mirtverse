@@ -99,7 +99,7 @@ its functions, what its gate checks and what the gate found in this example.
    {n:"0",t:"Blueprint",ph:0,a:"stage-0",fn:["set_blueprint()"],
     d:"Records what the test measures, how scores will be used, the content cells with their item counts and the target reliability.",
     g:["empty content cells","missing score use"],s:"ok",o:"Three content cells and a reliability target of 0.85 for a pass/fail decision."},
-   {n:"1",t:"Item generation",ph:0,a:"stage-1-2",fn:["generate_items()","verify_items()","add_items()"],
+   {n:"1",t:"Item generation",ph:0,a:"stage-1-2",fn:["generate_items()","verify_items()","revise_items()","reject_items()","add_items()"],
     d:"Drafts multiple-choice and open-ended items for each cell with a language model, has a second model check each key, and takes items written by people.",
     g:["disputed keys","weak distractors","near-duplicates","reading level","blueprint coverage"],s:"skip",o:"Skipped: The certexam items already exist."},
    {n:"2",t:"Item review",ph:0,a:"stage-1-2",fn:["review_packet()","read_reviews()"],
@@ -233,6 +233,10 @@ blueprint cell with a language model through the ellmer package. It checks
 the drafts (a second model call verifies each key) and flags disputed keys,
 weak distractors, near-duplicate items and readability above the grade level.
 Items written by people come in with `add_items()` and pass the same checks.
+`revise_items()` sends items with fixable flags (a disputed or invalid key,
+weak distractors, an incomplete rubric) back to the item writer with what
+the checks found and checks them again, and `reject_items()` takes items out
+of the pool.
 
 `review_packet()` writes a CSV review form (it opens in Excel) for content
 and sensitivity reviewers, optionally with an AI screen. `read_reviews()` reads their
@@ -246,7 +250,10 @@ p <- review_packet(p, "review.csv", reviewers = c("Ana", "Ben", "Chen"))
 p <- read_reviews(p, "review-returned.csv")
 ```
 
-The certexam items already exist, so we skip these steps here.
+The certexam items already exist, so we skip these steps here. To hand
+the blueprint, item writing and the first review to a team of
+language-model agents that stops at checkpoints for a person, see [Agent
+crews](agent-crew.html) (`mv_crew()` and `run_crew()`).
 
 ## 3. Field-test design {#stage-3}
 
@@ -591,4 +598,6 @@ The **Pipeline** tab of `launch_workbench()` runs uploaded data through the
 intake and calibration gates, or loads a pipeline saved with `saveRDS()`. It
 shows the stage tracker and the flags. Select flags there to acknowledge,
 override or drop items, then recalibrate. The tab shows the R code for every
-step as you go.
+step as you go. The **Agents** tab runs an agent crew through the first
+stages, and the **Standard setting** tab runs a panel's Angoff or Bookmark
+rounds on the calibrated pipeline.

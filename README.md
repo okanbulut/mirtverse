@@ -36,7 +36,7 @@ or browse the [Gallery](https://www.okanbulut.com/mirtverse/articles/gallery.htm
 | I am... | Start here |
 |---|---|
 | A student learning IRT or analysing thesis data | [Students](https://www.okanbulut.com/mirtverse/articles/for-students.html) · [Thesis kit](https://www.okanbulut.com/mirtverse/articles/thesis-kit.html) |
-| An instructor teaching measurement (book, ten labs, sample syllabus) | [Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.html) · [Adopt for your course](https://www.okanbulut.com/mirtverse/articles/adopt.html) |
+| An instructor teaching measurement (book, twelve labs, sample syllabus) | [Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.html) · [Adopt for your course](https://www.okanbulut.com/mirtverse/articles/adopt.html) |
 | A psychometrician at a testing or credentialing program | [Testing programs](https://www.okanbulut.com/mirtverse/articles/for-practitioners.html) · [Case study](https://www.okanbulut.com/mirtverse/articles/case-study.html) |
 | A researcher who already uses mirt, ltm, eRm, TAM or irtQ | [Researchers](https://www.okanbulut.com/mirtverse/articles/for-researchers.html) · [Moving to mirt](https://www.okanbulut.com/mirtverse/articles/mirtify.html) |
 | New to R, or coming from Winsteps, SPSS or Excel | [New to R](https://www.okanbulut.com/mirtverse/articles/for-new-to-r.html) |

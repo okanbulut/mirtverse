@@ -2,7 +2,7 @@
 title: "Adopt mirtverse for your course"
 description: >
   Everything an instructor needs to teach item response theory with
-  mirtverse: A sample syllabus to edit, a free book, ten labs, and a way to
+  mirtverse: A sample syllabus to edit, a free book, twelve labs, and a way to
   hear about updates.
 ---
 
@@ -20,11 +20,12 @@ Everything is open and editable, and it runs on student laptops.
 |---|---|---|
 | Sample syllabus | A 12-week graduate syllabus with outcomes, schedule and grading, ready to edit | [Word](../adopt/mirtverse-sample-syllabus.docx) · [PDF](../adopt/mirtverse-sample-syllabus.pdf) |
 | Book | One chapter per week, with worked examples and exercises with solutions; also as PDF and EPUB | [Read online](../book/index.html) |
-| Ten labs | Interactive cases with live mirt models, learning goals, timing, discussion prompts and an answer key | [Teaching labs](teaching-labs.html) |
+| Twelve labs | Interactive cases with live mirt models, learning goals, timing, discussion prompts and an answer key | [Teaching labs](teaching-labs.html) |
 | Course map | Week-by-week readings, code, labs and datasets, plus versions for 8-week, undergraduate and second courses | [Course map](course-map.html) |
 | Instructor toolkit | Labs on your own data, editable copies of the labs and chapters, checks before class | [Toolkit](instructor-toolkit.html) |
 | AI in measurement module | Four weeks (book chapters 13 to 18, Labs 7 to 10) or a one-day workshop | [AI Hub](ai-hub.html) |
-| Handouts | Two-page cheat sheet, a model-choice poster and a glossary of nearly 90 terms | [Cheat sheet](../cheatsheet/mirtverse-cheatsheet.pdf) · [Which IRT model? poster](../which-model/which-irt-model.pdf) · [Glossary](glossary.html) |
+| Knowledge graph module | Two weeks (book chapters 19 and 20, Labs 11 and 12) | [Course map](course-map.html#kg-module) |
+| Handouts | Two-page cheat sheet, a model-choice poster and a glossary of more than 100 terms | [Cheat sheet](../cheatsheet/mirtverse-cheatsheet.pdf) · [Which IRT model? poster](../which-model/which-irt-model.pdf) · [Glossary](glossary.html) |
 
 ## Adopt it in four steps
 

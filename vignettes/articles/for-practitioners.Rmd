@@ -77,4 +77,9 @@ your stakeholders would get.
 - [Linking and equating](../book/linking.html) and
   [item banks and adaptive testing](../book/banks-cat.html) in the book.
 - [Auditing AI components](../reference/ai_audit.html) if your program uses
-  automated scoring.
+  automated scoring, and [rater facets and scoring
+  shifts](../reference/rater_facets.html) (`rater_facets()`,
+  `scoring_shift()`) to compare human and AI raters on one scale.
+- [Agent crews](agent-crew.html) with `mv_crew()`: Language-model agents
+  draft a blueprint and write and review items, and stop at checkpoints for
+  a person to decide.

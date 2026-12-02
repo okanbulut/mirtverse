@@ -75,7 +75,7 @@ modelleri sizin için karşılaştırır.
 | Ben... | Buradan başlayın (İngilizce) |
 |---|---|
 | MTK öğrenen ya da tez verisini çözümleyen bir öğrenciyim | [Öğrenciler](for-students.html) · [Tez kiti](thesis-kit.html) |
-| Ölçme ve değerlendirme dersi veriyorum (kitap, on laboratuvar, örnek ders izlencesi) | [Öğretim elemanları](for-instructors.html) · [Dersinizde kullanın](adopt.html) |
+| Ölçme ve değerlendirme dersi veriyorum (kitap, on iki laboratuvar, örnek ders izlencesi) | [Öğretim elemanları](for-instructors.html) · [Dersinizde kullanın](adopt.html) |
 | Bir sınav ya da sertifika programında çalışan bir psikometristim | [Sınav programları](for-practitioners.html) · [Örnek olay](case-study.html) |
 | mirt, ltm, eRm, TAM veya irtQ kullanan bir araştırmacıyım | [Araştırmacılar](for-researchers.html) · [mirt'e geçiş](mirtify.html) |
 | R'ye yeniyim ya da Winsteps, SPSS veya Excel'den geliyorum | [R'ye yeni olanlar](for-new-to-r.html) |
@@ -101,13 +101,33 @@ modelleri sizin için karşılaştırır.
   belirtke tablosundan madde bankası izlemeye kadar 13 aşamada taşır;
   `set_standards()` bir Angoff ya da Bookmark panelinin puanlamalarını
   kesme puanına çevirir. [Ölçme süreci](assessment-pipeline.html)
+- **Yapay zekâ ajanlarından bir ekip kurun.** `mv_crew()` ile tanımlanan
+  ajanlar (tasarımcı, madde yazarı, gözden geçiren) kısa bir tanımdan
+  belirtke tablosu taslağı hazırlar, maddeleri yazar ve kontrol eder; her
+  kontrol noktasında kararı bir insan verir (`decide()`).
+  [Ajan ekipleri](agent-crew.html)
+- **Yapay zekâ ajanlarını sınava girenler gibi ölçün.** `measure_agents()`
+  kıyaslama görevlerini madde, ajanları da sınava giren olarak ele alır ve
+  açıklayıcı MTK ile her ajanın yeteneğini dil modelinin ve iskelenin
+  (scaffold) katkılarına ayırır. [Ajan psikometrisi](agent-psychometrics.html)
+- **Bilgi grafikleri kurun ve öğrenmeyi izleyin.** `mv_kg_build()`
+  kavramları, önkoşulları ve maddeleri bir bilgi grafiğinde toplar;
+  `mv_kg_fit()` grafiği cevaplara karşı sınar. `mv_kt_fit()` alıştırma
+  kayıtlarından Bayesçi bilgi izleme modelini kestirir.
+  [Kitap: Bilgi grafikleri](../book/knowledge-graphs.html)
+- **Sentetik katılımcıları kontrol edin.** `synthetic_coverage()` ve
+  `gg_coverage()`, bir dil modelinin ürettiği cevapların gerçek
+  popülasyonun neresine düştüğünü gösterir.
+  [Kapsam şeridi](synthetic-coverage.html)
 
 ## Kısa videolar
 
-Üç kısa tanıtım videosu (her biri yaklaşık 90 saniye, İngilizce altyazılı):
+Dört kısa tanıtım videosu (her biri 90 saniye ile iki buçuk dakika arası,
+İngilizce altyazılı):
 [Workbench turu](https://youtu.be/huSxZzaFNs0) ·
 [Yapay zekâ merkezi](https://youtu.be/4cFjnpSkcMQ) ·
-[Tez kiti](https://youtu.be/J3us00sk34g).
+[Tez kiti](https://youtu.be/J3us00sk34g) ·
+[Yapay zekâ ajan ekipleri](https://youtu.be/4e4hS84n-cA).
 
 ## mirt hakkında
 
