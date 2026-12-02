@@ -177,7 +177,7 @@ ctt_ui <- function() {
   ex <- ctt_examples()
   ex_choices <- stats::setNames(names(ex), vapply(ex, `[[`, "", "label"))
   welcome <- bslib::nav_panel(
-    title = shiny::span(shiny::span(class = "ctt-num ctt-home", "⌂"), "Welcome"), value = "welcome",
+    title = shiny::span(shiny::span(class = "ctt-num ctt-home", "\u2302"), "Welcome"), value = "welcome",
     shiny::div(class = "ctt-hero",
       shiny::img(src = "ctt-www/logo.png", alt = "mirtverse logo", class = "ctt-hero-logo"),
       shiny::div(
