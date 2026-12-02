@@ -5,6 +5,8 @@
 
 * describe the Angoff and Bookmark standard-setting methods and build an
   item map at a response probability of 0.67;
+* run Bookmark and modified Angoff rounds with `set_standards()`, with the
+  standard error of judgment and the Beuk check;
 * turn a cut on the $\theta$ scale into a raw-score cut;
 * estimate classification accuracy and consistency at a cut score;
 * report IRT results to people who do not use R, with a written summary, a
@@ -148,12 +150,87 @@ ggplot(booklet, aes(page, rp67, colour = rp67 <= theta_cut)) +
   theme_mirtverse()
 ```
 
-In a real programme, `item_map()`, `set_standards()` and `set_cuts()` in the [assessment
+### The same study with `set_standards()`
+
+The steps above show what happens inside a Bookmark study. In practice,
+`set_standards()` from the [assessment
 pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8)
-produce the booklet or the Angoff rating sheet, turn each round of the
-panel's judgements into cuts with the SEJ and the Beuk check, and report
-impact and classification statistics for several cuts at once. The
-workbench's *Standard setting* tab runs the same rounds without code.
+does them in one call per round. It builds the booklet, turns the bookmarks
+into cuts on both scales, and reports the spread of the panel, the standard
+error of judgment and the impact. We put the same responses through the
+pipeline's intake and calibration first. The intake checks flag S36, the
+hardest item (3% correct), as a possible miskey. The key is right (these
+are simulated responses), so we record that decision before calibrating.
+
+```{r}
+p <- mv_pipeline("Grade 6 science", verbose = FALSE)
+p <- add_responses(p, resp)
+p <- override(p, check = "possible_miskey", note = "Hardest item; key checked")
+p <- calibrate(p, model = "2PL")
+```
+
+The panelists above bookmarked the last page a just-qualified student
+should master, and the cut was the location of that page, so we ask for
+`bookmark_cut = "at"`:
+
+```{r}
+bm <- set_standards(p, data.frame(panelist = 1:8, page = bookmarks),
+                    method = "bookmark", bookmark_cut = "at",
+                    labels = c("Not yet", "Proficient"))
+bm$standards$panel[, c("n", "raw", "theta", "sd_theta", "sej_theta", "sem")]
+```
+
+The cut matches `theta_cut` from the hand calculation. The SEJ is well
+below half the standard error of measurement at the cut, so another panel
+of eight would probably have set a similar cut. `rp = 0.5`, or
+`rp_rule = "guessing"` for multiple-choice items, changes the response
+probability of the booklet.
+
+The same panel could have used the modified Angoff method instead.
+`rating_sheet()` makes the form: One row per panelist and item, with a
+`rating` column and a `pass_rate` column for the Beuk check. Here each
+panelist rates every item by the probability that their own idea of a
+just-qualified student answers it correctly, with some noise, and states
+the share of students they expect to pass.
+
+```{r}
+sheet <- rating_sheet(p, panelists = 8, labels = c("Not yet", "Proficient"))
+set.seed(612)
+just_qualified <- rnorm(8, theta_cut, 0.3)
+item_p <- function(theta) sapply(1:36, function(j)
+  expected.item(extract.item(mod, j), theta))
+ratings <- unlist(lapply(just_qualified, item_p))
+sheet$rating <- pmin(pmax(round(ratings + rnorm(length(ratings), 0, 0.1), 2), 0.05), 0.95)
+expected_pass <- c("1" = 55, "2" = 60, "3" = 50, "4" = 65, "5" = 55, "6" = 60,
+                   "7" = 50, "8" = 55)
+ang <- set_standards(p, sheet, method = "modified_angoff",
+                     labels = c("Not yet", "Proficient"), pass_rates = expected_pass)
+ang$standards$panel[, c("round", "raw", "theta", "sej_raw", "sej_theta")]
+ang$standards$beuk[, c("mean_pass_rate", "pass_rate_at_cut", "beuk_raw", "beuk_pass_rate")]
+```
+
+The panel expects about 56% of students to pass, but only 24% reach its
+cut, so the round raises a `pass_rate_gap` flag. The Beuk compromise moves
+the cut down to 20, where about 46% pass. It is reported, not adopted: The
+panel sees it before the final vote, and `compromise = "beuk"` adopts it if
+the panel agrees.
+
+`ang$standards$feedback` lists the items the panel disagrees on most, for
+the discussion before round 2; calling `set_standards()` again with the new
+ratings adds round 2. Figure \@ref(fig:beuk-check) shows the Beuk check:
+The panel's average cut and expected pass rate (blue diamond), the pass rate
+the data give at every cut (black curve) and the compromise where the Beuk
+line meets the curve (red).
+
+```{r beuk-check, fig.height = 3.6, fig.cap = "Beuk check of the modified Angoff cut: Pass rate at each cut, panelists' cuts and expected pass rates, and the compromise."}
+gg_standards(ang, type = "beuk")
+```
+
+The [standard setting
+article](https://www.okanbulut.com/mirtverse/articles/standard-setting.html)
+walks through all four methods (Angoff, modified Angoff, Yes/No and
+Bookmark), several cuts at once, and the workbench's *Standard setting* tab,
+which runs the same rounds without code.
 
 ## Example 2: Telling the story
 
