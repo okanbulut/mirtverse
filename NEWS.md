@@ -1,5 +1,12 @@
 # mirtverse (development version)
 
+* New article: "Standard setting: Angoff, Bookmark and the Beuk check". It
+  walks through Angoff, modified Angoff, Yes/No and Bookmark rounds with
+  `set_standards()`, the Beuk check, adjusted response probabilities,
+  several cuts at once and the workbench's Standard setting tab. Chapter 12
+  of the book gains a hands-on section that runs its Bookmark example and a
+  modified Angoff round with `set_standards()`.
+
 * A narrated demo of agent crews (<https://youtu.be/4e4hS84n-cA>) is on the
   Video demos page and in the Agent crews article.
 

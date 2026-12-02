@@ -933,7 +933,8 @@ balances the panel's cut with the pass rate the panel expects.
 
 **In R:** `rating_sheet()` makes the panel's form, `item_map()` builds the
 ordered item booklet for a Bookmark panel, and `set_standards()` turns each
-round's ratings into cuts.
+round's ratings into cuts. See the [standard setting](standard-setting.html)
+article.
 
 ### Response probability (RP) {#response-probability}
 
