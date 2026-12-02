@@ -1,5 +1,8 @@
 # mirtverse (development version)
 
+* A narrated demo of agent crews (<https://youtu.be/4e4hS84n-cA>) is on the
+  Video demos page and in the Agent crews article.
+
 * The agent psychometrics study is now on arXiv (arXiv:2611.41619). The
   README, `citation("mirtverse")`, `?measure_agents` and the agent
   psychometrics article cite it.
