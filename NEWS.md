@@ -1,5 +1,31 @@
 # mirtverse (development version)
 
+* Classical test theory. A new family of `ctt_*()` functions covers the
+  first step with any new test, before IRT: `ctt_data()` collects the items
+  (scored with a key, reverse-keyed where needed), criteria and groups;
+  `ctt_describe()` gives descriptives and response frequencies;
+  `ctt_cor()` gives Pearson, polychoric or tetrachoric correlations and
+  finds negatively correlated (reverse-worded) items; `ctt_items()` gives
+  difficulty, item-total and item-rest correlations, the upper-lower index,
+  alpha if dropped and the distractor analysis; `ctt_reliability()` gives
+  coefficient alpha with its confidence interval, KR-20, KR-21, Guttman's
+  lambda 2 and 6, omega and the SEM, and `score_band()` the true-score band;
+  `split_half()` splits odd-even, first-last, at random or every way;
+  `spearman_brown()` predicts reliability for a new length or the length
+  for a target; `ctt_validity()` gives criterion correlations, corrections
+  for attenuation and the item validity index; and `ctt_dif()` tests DIF
+  with Mantel-Haenszel (with ETS classes) or logistic regression (with
+  R-squared effect sizes, for 0/1 and ordered items). New plots:
+  `gg_responses()`, `gg_cormat()`, `gg_dd()`, `gg_distractors()`,
+  `gg_splits()`, `gg_prophecy()` and `gg_validity()`; `gg_dif()` and
+  `interpret()` work on the new results too. The results match psych, CTT
+  and difR. New article: "Classical test theory with mirtverse".
+* New data: `nfc`, the 16-item Need for Cognition scale with three
+  criterion measures (1,209 adults; Grass et al., 2019,
+  <https://doi.org/10.1371/journal.pone.0220282>, data at
+  <https://osf.io/wn8xm/>), and `nfc_key`, the scoring direction of its
+  items.
+
 * New article: "Standard setting: Angoff, Bookmark and the Beuk check". It
   walks through Angoff, modified Angoff, Yes/No and Bookmark rounds with
   `set_standards()`, the Beuk check, adjusted response probabilities,

@@ -12,7 +12,10 @@ gg_dif(
 )
 }
 \arguments{
-\item{x}{an \code{mv_dif} object from \code{\link[=dif]{dif()}}.}
+\item{x}{an \code{mv_dif} object from \code{\link[=dif]{dif()}}, or a \code{ctt_dif} object from
+\code{\link[=ctt_dif]{ctt_dif()}}. For \code{ctt_dif}, \code{type = "effect"} shows the ETS delta (MH)
+or the change in R-squared (logistic), and \code{type = "curves"} the mean
+item score of each group across total-score groups.}
 
 \item{type}{\code{"effect"} or \code{"curves"}.}
 
