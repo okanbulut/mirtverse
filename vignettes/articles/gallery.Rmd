@@ -121,9 +121,25 @@ fit <- fit_rt(rt_mod, sim$rt)
 autoplot(fit)
 ```
 
+## Figures from the newer tools
+
+These figures need longer examples, so they are shown where each tool is
+explained.
+
+| Figure | Made with | See it in |
+|---|---|---|
+| Panelists' cuts by round, and the Beuk compromise | `gg_standards()` | [Standard setting](standard-setting.html) |
+| Coverage strip: Where synthetic respondents land among real ones | `gg_coverage()` of `synthetic_coverage()` | [Checking synthetic respondents](synthetic-coverage.html) |
+| A knowledge graph of concepts, prerequisites and items, and its fit | `gg_kg()`, `gg_kg_fit()` | [Book: Knowledge graphs and IRT](../book/knowledge-graphs.html) |
+| Mastery over practice, by skill, by student and on the graph | `gg_kt()` | [Book: Knowledge tracing](../book/knowledge-tracing.html) |
+| AI agents and benchmark tasks on one scale | `gg_agents()` | [Agent psychometrics](agent-psychometrics.html) |
+| Human and AI raters on one Wright map, and how machine scores shift item thresholds | `gg_wright()` of `rater_facets()` and `scoring_shift()` | [Book: Automated scoring](../book/auto-scoring.html) |
+| Machine-human agreement, and an AI audit | `autoplot()` of `agreement_report()` and `ai_audit()` | [Book: Validity, fairness and governance of AI](../book/ai-validity.html) |
+| Item families after a field test | `autoplot()` of `calibrate_families()` | [Book: Generating items](../book/aig.html) |
+
 ## Teaching labs
 
 The labs run in RStudio's viewer or a browser. See
-[Teaching labs](teaching-labs.html) for all ten.
+[Teaching labs](teaching-labs.html) for all twelve.
 
 ![A decision screen from Lab 2.](figures/lab-decisions.png)
