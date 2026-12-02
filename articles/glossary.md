@@ -967,7 +967,9 @@ makes the panel’s form,
 [`item_map()`](https://www.okanbulut.com/mirtverse/reference/item_map.md)
 builds the ordered item booklet for a Bookmark panel, and
 [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md)
-turns each round’s ratings into cuts.
+turns each round’s ratings into cuts. See the [standard
+setting](https://www.okanbulut.com/mirtverse/articles/standard-setting.md)
+article.
 
 ### Response probability (RP)
 

@@ -283,7 +283,10 @@ div.csl-indent {
 <li class="chapter" data-level="12" data-path="reporting.html"><a href="reporting.html"><i class="fa fa-check"></i><b>12</b> Cut scores, reporting and communicating results</a>
 <ul>
 <li class="chapter" data-level="12.1" data-path="reporting.html"><a href="reporting.html#the-ideas-11"><i class="fa fa-check"></i><b>12.1</b> The ideas</a></li>
-<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a></li>
+<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a>
+<ul>
+<li class="chapter" data-level="12.2.1" data-path="reporting.html"><a href="reporting.html#the-same-study-with-set_standards"><i class="fa fa-check"></i><b>12.2.1</b> The same study with <code>set_standards()</code></a></li>
+</ul></li>
 <li class="chapter" data-level="12.3" data-path="reporting.html"><a href="reporting.html#example-2-telling-the-story"><i class="fa fa-check"></i><b>12.3</b> Example 2: Telling the story</a>
 <ul>
 <li class="chapter" data-level="12.3.1" data-path="reporting.html"><a href="reporting.html#a-one-page-memo"><i class="fa fa-check"></i><b>12.3.1</b> A one-page memo</a></li>
@@ -510,10 +513,10 @@ to look.</p>
 keep the label and the object names listed in Appendix <a href="datasets.html#datasets">A</a>. For
 example, to run Example 1 of Chapter <a href="irt-models.html#irt-models">2</a> on your own
 dichotomous test:</p>
-<div class="sourceCode" id="cb245"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb245-1"><a href="adapting.html#cb245-1" tabindex="-1"></a><span class="in">```{r data-irt-models-1}</span></span>
-<span id="cb245-2"><a href="adapting.html#cb245-2" tabindex="-1"></a><span class="in"># Our midterm: 40 multiple-choice items, scored 0/1.</span></span>
-<span id="cb245-3"><a href="adapting.html#cb245-3" tabindex="-1"></a><span class="in">resp &lt;- read.csv(&quot;midterm-scored.csv&quot;)[, -1]   # drop the ID column</span></span>
-<span id="cb245-4"><a href="adapting.html#cb245-4" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb249"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb249-1"><a href="adapting.html#cb249-1" tabindex="-1"></a><span class="in">```{r data-irt-models-1}</span></span>
+<span id="cb249-2"><a href="adapting.html#cb249-2" tabindex="-1"></a><span class="in"># Our midterm: 40 multiple-choice items, scored 0/1.</span></span>
+<span id="cb249-3"><a href="adapting.html#cb249-3" tabindex="-1"></a><span class="in">resp &lt;- read.csv(&quot;midterm-scored.csv&quot;)[, -1]   # drop the ID column</span></span>
+<span id="cb249-4"><a href="adapting.html#cb249-4" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>The rest of the example then runs on your data. Two caveats:</p>
 <ul>
 <li>Examples built on <strong>simulated</strong> data compare estimates with the true
@@ -531,9 +534,9 @@ guide</a>.</p>
 <div id="building-the-book" class="section level2 unnumbered hasAnchor">
 <h2>Building the book<a href="adapting.html#building-the-book" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Install bookdown once, then build from the <code>book/</code> folder:</p>
-<div class="sourceCode" id="cb246"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb246-1"><a href="adapting.html#cb246-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;bookdown&quot;</span>)</span>
-<span id="cb246-2"><a href="adapting.html#cb246-2" tabindex="-1"></a>bookdown<span class="sc">::</span><span class="fu">render_book</span>(<span class="st">&quot;index.Rmd&quot;</span>)           <span class="co"># the whole book, into _book/</span></span>
-<span id="cb246-3"><a href="adapting.html#cb246-3" tabindex="-1"></a>bookdown<span class="sc">::</span><span class="fu">preview_chapter</span>(<span class="st">&quot;05-fit.Rmd&quot;</span>)      <span class="co"># one chapter, faster</span></span></code></pre></div>
+<div class="sourceCode" id="cb250"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb250-1"><a href="adapting.html#cb250-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;bookdown&quot;</span>)</span>
+<span id="cb250-2"><a href="adapting.html#cb250-2" tabindex="-1"></a>bookdown<span class="sc">::</span><span class="fu">render_book</span>(<span class="st">&quot;index.Rmd&quot;</span>)           <span class="co"># the whole book, into _book/</span></span>
+<span id="cb250-3"><a href="adapting.html#cb250-3" tabindex="-1"></a>bookdown<span class="sc">::</span><span class="fu">preview_chapter</span>(<span class="st">&quot;05-fit.Rmd&quot;</span>)      <span class="co"># one chapter, faster</span></span></code></pre></div>
 <p>Open <code>_book/index.html</code> in a browser to read the result. The whole book
 builds in a few minutes on a laptop. To publish your own version, put the
 <code>_book/</code> folder on any web server, or use GitHub Pages as the mirtverse

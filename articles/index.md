@@ -107,6 +107,13 @@ A short path for each kind of user.
   Take a certification exam through every stage of the mirtverse
   assessment pipeline, with the checks and decisions at each step.
 
+- [Standard setting: Angoff, Bookmark and the Beuk
+  check](https://www.okanbulut.com/mirtverse/articles/standard-setting.md):
+
+  Turn a standard-setting panel’s judgments into cut scores, round by
+  round, with the Angoff, modified Angoff, Yes/No and Bookmark methods,
+  and check the result against the data.
+
 - [Case study: A certification exam, from field test to
   pass/fail](https://www.okanbulut.com/mirtverse/articles/case-study.md):
 

@@ -26,6 +26,7 @@ fig:tcc-forms
 fig:bank-info
 fig:cat-length
 fig:item-map
+fig:beuk-check
 fig:ml-attenuation
 fig:item-text-cv
 fig:aig-families
@@ -103,6 +104,7 @@ your-turn-10
 reporting
 the-ideas-11
 example-1-setting-a-proficiency-standard
+the-same-study-with-set_standards
 example-2-telling-the-story
 a-one-page-memo
 your-turn-11

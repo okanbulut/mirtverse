@@ -283,7 +283,10 @@ div.csl-indent {
 <li class="chapter" data-level="12" data-path="reporting.html"><a href="reporting.html"><i class="fa fa-check"></i><b>12</b> Cut scores, reporting and communicating results</a>
 <ul>
 <li class="chapter" data-level="12.1" data-path="reporting.html"><a href="reporting.html#the-ideas-11"><i class="fa fa-check"></i><b>12.1</b> The ideas</a></li>
-<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a></li>
+<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a>
+<ul>
+<li class="chapter" data-level="12.2.1" data-path="reporting.html"><a href="reporting.html#the-same-study-with-set_standards"><i class="fa fa-check"></i><b>12.2.1</b> The same study with <code>set_standards()</code></a></li>
+</ul></li>
 <li class="chapter" data-level="12.3" data-path="reporting.html"><a href="reporting.html#example-2-telling-the-story"><i class="fa fa-check"></i><b>12.3</b> Example 2: Telling the story</a>
 <ul>
 <li class="chapter" data-level="12.3.1" data-path="reporting.html"><a href="reporting.html#a-one-page-memo"><i class="fa fa-check"></i><b>12.3.1</b> A one-page memo</a></li>
@@ -484,61 +487,61 @@ their items can be reviewed with the same checks.</p>
 <p>An average speed item has two variables, the speed <code>v</code> and the time <code>t</code>.
 Writing the distance as <code>v * t</code> keeps the answer a whole number. Each
 distractor is the answer of a misconception:</p>
-<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="aig.html#cb163-1" tabindex="-1"></a><span class="co"># Item models for a simulated Grade 7 field test.</span></span>
-<span id="cb163-2"><a href="aig.html#cb163-2" tabindex="-1"></a>speed <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
-<span id="cb163-3"><a href="aig.html#cb163-3" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;A train travels {v * t} km in {t} hours. What is its average speed?&quot;</span>,</span>
-<span id="cb163-4"><a href="aig.html#cb163-4" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{v} km/h&quot;</span>,</span>
-<span id="cb163-5"><a href="aig.html#cb163-5" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">multiplied =</span> <span class="st">&quot;{v * t * t} km/h&quot;</span>, <span class="at">subtracted =</span> <span class="st">&quot;{v * t - t} km/h&quot;</span>,</span>
-<span id="cb163-6"><a href="aig.html#cb163-6" tabindex="-1"></a>                  <span class="at">added =</span> <span class="st">&quot;{v * t + t} km/h&quot;</span>),</span>
-<span id="cb163-7"><a href="aig.html#cb163-7" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">v =</span> <span class="fu">seq</span>(<span class="dv">40</span>, <span class="dv">120</span>, <span class="dv">10</span>), <span class="at">t =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>), <span class="at">name =</span> <span class="st">&quot;SPD&quot;</span>)</span>
-<span id="cb163-8"><a href="aig.html#cb163-8" tabindex="-1"></a>frac <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
-<span id="cb163-9"><a href="aig.html#cb163-9" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;A class of {n} students voted. {num}/{den} of them chose soccer. How many students chose soccer?&quot;</span>,</span>
-<span id="cb163-10"><a href="aig.html#cb163-10" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{n * num / den}&quot;</span>,</span>
-<span id="cb163-11"><a href="aig.html#cb163-11" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">multiplied_only =</span> <span class="st">&quot;{n * num}&quot;</span>, <span class="at">rest =</span> <span class="st">&quot;{n - n * num / den}&quot;</span>,</span>
-<span id="cb163-12"><a href="aig.html#cb163-12" tabindex="-1"></a>                  <span class="at">one_part_too_many =</span> <span class="st">&quot;{n / den * (num + 1)}&quot;</span>),</span>
-<span id="cb163-13"><a href="aig.html#cb163-13" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">30</span>, <span class="dv">36</span>, <span class="dv">40</span>), <span class="at">num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">den =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>),</span>
-<span id="cb163-14"><a href="aig.html#cb163-14" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="fu">c</span>(<span class="st">&quot;num &lt; den&quot;</span>, <span class="st">&quot;n %% den == 0&quot;</span>), <span class="at">name =</span> <span class="st">&quot;FRA&quot;</span>)</span>
-<span id="cb163-15"><a href="aig.html#cb163-15" tabindex="-1"></a>avg <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
-<span id="cb163-16"><a href="aig.html#cb163-16" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;The heights of {k} plants are {paste(seq(a, by = s, length.out = k), collapse = &#39;, &#39;)} cm. What is their mean height?&quot;</span>,</span>
-<span id="cb163-17"><a href="aig.html#cb163-17" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{a + s * (k - 1) / 2} cm&quot;</span>,</span>
-<span id="cb163-18"><a href="aig.html#cb163-18" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">sum =</span> <span class="st">&quot;{k * a + s * k * (k - 1) / 2} cm&quot;</span>, <span class="at">largest =</span> <span class="st">&quot;{a + s * (k - 1)} cm&quot;</span>,</span>
-<span id="cb163-19"><a href="aig.html#cb163-19" tabindex="-1"></a>                  <span class="at">divided_by_wrong_n =</span> <span class="st">&quot;{(k * a + s * k * (k - 1) / 2) / (k - 1)} cm&quot;</span>),</span>
-<span id="cb163-20"><a href="aig.html#cb163-20" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">k =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">a =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">20</span>), <span class="at">s =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)),</span>
-<span id="cb163-21"><a href="aig.html#cb163-21" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="st">&quot;(s * (k - 1)) %% 2 == 0&quot;</span>, <span class="at">name =</span> <span class="st">&quot;AVG&quot;</span>)</span>
-<span id="cb163-22"><a href="aig.html#cb163-22" tabindex="-1"></a>speed</span>
-<span id="cb163-23"><a href="aig.html#cb163-23" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; SPD</span></span>
-<span id="cb163-24"><a href="aig.html#cb163-24" tabindex="-1"></a><span class="co">#&gt;   Stem: A train travels {v * t} km in {t} hours. What is its average speed?</span></span>
-<span id="cb163-25"><a href="aig.html#cb163-25" tabindex="-1"></a><span class="co">#&gt;   Key:  {v} km/h</span></span>
-<span id="cb163-26"><a href="aig.html#cb163-26" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {v * t * t} km/h  (multiplied)</span></span>
-<span id="cb163-27"><a href="aig.html#cb163-27" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {v * t - t} km/h  (subtracted)</span></span>
-<span id="cb163-28"><a href="aig.html#cb163-28" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {v * t + t} km/h  (added)</span></span>
-<span id="cb163-29"><a href="aig.html#cb163-29" tabindex="-1"></a><span class="co">#&gt;   v: 40, 50, 60, ..., 110, 120</span></span>
-<span id="cb163-30"><a href="aig.html#cb163-30" tabindex="-1"></a><span class="co">#&gt;   t: 2, 3, 4, 5, 6</span></span>
-<span id="cb163-31"><a href="aig.html#cb163-31" tabindex="-1"></a><span class="co">#&gt;   45 combinations of values meet the constraints; 45 give items whose options all differ.</span></span></code></pre></div>
+<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="aig.html#cb167-1" tabindex="-1"></a><span class="co"># Item models for a simulated Grade 7 field test.</span></span>
+<span id="cb167-2"><a href="aig.html#cb167-2" tabindex="-1"></a>speed <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
+<span id="cb167-3"><a href="aig.html#cb167-3" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;A train travels {v * t} km in {t} hours. What is its average speed?&quot;</span>,</span>
+<span id="cb167-4"><a href="aig.html#cb167-4" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{v} km/h&quot;</span>,</span>
+<span id="cb167-5"><a href="aig.html#cb167-5" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">multiplied =</span> <span class="st">&quot;{v * t * t} km/h&quot;</span>, <span class="at">subtracted =</span> <span class="st">&quot;{v * t - t} km/h&quot;</span>,</span>
+<span id="cb167-6"><a href="aig.html#cb167-6" tabindex="-1"></a>                  <span class="at">added =</span> <span class="st">&quot;{v * t + t} km/h&quot;</span>),</span>
+<span id="cb167-7"><a href="aig.html#cb167-7" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">v =</span> <span class="fu">seq</span>(<span class="dv">40</span>, <span class="dv">120</span>, <span class="dv">10</span>), <span class="at">t =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>), <span class="at">name =</span> <span class="st">&quot;SPD&quot;</span>)</span>
+<span id="cb167-8"><a href="aig.html#cb167-8" tabindex="-1"></a>frac <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
+<span id="cb167-9"><a href="aig.html#cb167-9" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;A class of {n} students voted. {num}/{den} of them chose soccer. How many students chose soccer?&quot;</span>,</span>
+<span id="cb167-10"><a href="aig.html#cb167-10" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{n * num / den}&quot;</span>,</span>
+<span id="cb167-11"><a href="aig.html#cb167-11" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">multiplied_only =</span> <span class="st">&quot;{n * num}&quot;</span>, <span class="at">rest =</span> <span class="st">&quot;{n - n * num / den}&quot;</span>,</span>
+<span id="cb167-12"><a href="aig.html#cb167-12" tabindex="-1"></a>                  <span class="at">one_part_too_many =</span> <span class="st">&quot;{n / den * (num + 1)}&quot;</span>),</span>
+<span id="cb167-13"><a href="aig.html#cb167-13" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">30</span>, <span class="dv">36</span>, <span class="dv">40</span>), <span class="at">num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">den =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>),</span>
+<span id="cb167-14"><a href="aig.html#cb167-14" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="fu">c</span>(<span class="st">&quot;num &lt; den&quot;</span>, <span class="st">&quot;n %% den == 0&quot;</span>), <span class="at">name =</span> <span class="st">&quot;FRA&quot;</span>)</span>
+<span id="cb167-15"><a href="aig.html#cb167-15" tabindex="-1"></a>avg <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
+<span id="cb167-16"><a href="aig.html#cb167-16" tabindex="-1"></a>  <span class="at">stem =</span> <span class="st">&quot;The heights of {k} plants are {paste(seq(a, by = s, length.out = k), collapse = &#39;, &#39;)} cm. What is their mean height?&quot;</span>,</span>
+<span id="cb167-17"><a href="aig.html#cb167-17" tabindex="-1"></a>  <span class="at">key =</span> <span class="st">&quot;{a + s * (k - 1) / 2} cm&quot;</span>,</span>
+<span id="cb167-18"><a href="aig.html#cb167-18" tabindex="-1"></a>  <span class="at">distractors =</span> <span class="fu">c</span>(<span class="at">sum =</span> <span class="st">&quot;{k * a + s * k * (k - 1) / 2} cm&quot;</span>, <span class="at">largest =</span> <span class="st">&quot;{a + s * (k - 1)} cm&quot;</span>,</span>
+<span id="cb167-19"><a href="aig.html#cb167-19" tabindex="-1"></a>                  <span class="at">divided_by_wrong_n =</span> <span class="st">&quot;{(k * a + s * k * (k - 1) / 2) / (k - 1)} cm&quot;</span>),</span>
+<span id="cb167-20"><a href="aig.html#cb167-20" tabindex="-1"></a>  <span class="at">values =</span> <span class="fu">list</span>(<span class="at">k =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">a =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">20</span>), <span class="at">s =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)),</span>
+<span id="cb167-21"><a href="aig.html#cb167-21" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="st">&quot;(s * (k - 1)) %% 2 == 0&quot;</span>, <span class="at">name =</span> <span class="st">&quot;AVG&quot;</span>)</span>
+<span id="cb167-22"><a href="aig.html#cb167-22" tabindex="-1"></a>speed</span>
+<span id="cb167-23"><a href="aig.html#cb167-23" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; SPD</span></span>
+<span id="cb167-24"><a href="aig.html#cb167-24" tabindex="-1"></a><span class="co">#&gt;   Stem: A train travels {v * t} km in {t} hours. What is its average speed?</span></span>
+<span id="cb167-25"><a href="aig.html#cb167-25" tabindex="-1"></a><span class="co">#&gt;   Key:  {v} km/h</span></span>
+<span id="cb167-26"><a href="aig.html#cb167-26" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {v * t * t} km/h  (multiplied)</span></span>
+<span id="cb167-27"><a href="aig.html#cb167-27" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {v * t - t} km/h  (subtracted)</span></span>
+<span id="cb167-28"><a href="aig.html#cb167-28" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {v * t + t} km/h  (added)</span></span>
+<span id="cb167-29"><a href="aig.html#cb167-29" tabindex="-1"></a><span class="co">#&gt;   v: 40, 50, 60, ..., 110, 120</span></span>
+<span id="cb167-30"><a href="aig.html#cb167-30" tabindex="-1"></a><span class="co">#&gt;   t: 2, 3, 4, 5, 6</span></span>
+<span id="cb167-31"><a href="aig.html#cb167-31" tabindex="-1"></a><span class="co">#&gt;   45 combinations of values meet the constraints; 45 give items whose options all differ.</span></span></code></pre></div>
 <p>Printing a model checks it: All 45 combinations of speed and time give
 four different options. <code>generate_isomorphs()</code> draws items from the
 combinations and puts the options in random order:</p>
-<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="aig.html#cb164-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_isomorphs</span>(speed, <span class="at">n =</span> <span class="dv">3</span>, <span class="at">seed =</span> <span class="dv">15</span>)</span>
-<span id="cb164-2"><a href="aig.html#cb164-2" tabindex="-1"></a>x<span class="sc">$</span>stem</span>
-<span id="cb164-3"><a href="aig.html#cb164-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;A train travels 500 km in 5 hours. What is its average speed?&quot;</span></span>
-<span id="cb164-4"><a href="aig.html#cb164-4" tabindex="-1"></a><span class="co">#&gt; [2] &quot;A train travels 240 km in 6 hours. What is its average speed?&quot;</span></span>
-<span id="cb164-5"><a href="aig.html#cb164-5" tabindex="-1"></a><span class="co">#&gt; [3] &quot;A train travels 540 km in 6 hours. What is its average speed?&quot;</span></span>
-<span id="cb164-6"><a href="aig.html#cb164-6" tabindex="-1"></a><span class="fu">as.data.frame</span>(x[, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>, <span class="st">&quot;key&quot;</span>)])</span>
-<span id="cb164-7"><a href="aig.html#cb164-7" tabindex="-1"></a><span class="co">#&gt;       id        A          B          C        D key</span></span>
-<span id="cb164-8"><a href="aig.html#cb164-8" tabindex="-1"></a><span class="co">#&gt; 1 SPD-01 100 km/h 2,500 km/h   505 km/h 495 km/h   A</span></span>
-<span id="cb164-9"><a href="aig.html#cb164-9" tabindex="-1"></a><span class="co">#&gt; 2 SPD-02 234 km/h    40 km/h 1,440 km/h 246 km/h   B</span></span>
-<span id="cb164-10"><a href="aig.html#cb164-10" tabindex="-1"></a><span class="co">#&gt; 3 SPD-03 546 km/h 3,240 km/h    90 km/h 534 km/h   C</span></span></code></pre></div>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="aig.html#cb168-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_isomorphs</span>(speed, <span class="at">n =</span> <span class="dv">3</span>, <span class="at">seed =</span> <span class="dv">15</span>)</span>
+<span id="cb168-2"><a href="aig.html#cb168-2" tabindex="-1"></a>x<span class="sc">$</span>stem</span>
+<span id="cb168-3"><a href="aig.html#cb168-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;A train travels 500 km in 5 hours. What is its average speed?&quot;</span></span>
+<span id="cb168-4"><a href="aig.html#cb168-4" tabindex="-1"></a><span class="co">#&gt; [2] &quot;A train travels 240 km in 6 hours. What is its average speed?&quot;</span></span>
+<span id="cb168-5"><a href="aig.html#cb168-5" tabindex="-1"></a><span class="co">#&gt; [3] &quot;A train travels 540 km in 6 hours. What is its average speed?&quot;</span></span>
+<span id="cb168-6"><a href="aig.html#cb168-6" tabindex="-1"></a><span class="fu">as.data.frame</span>(x[, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>, <span class="st">&quot;key&quot;</span>)])</span>
+<span id="cb168-7"><a href="aig.html#cb168-7" tabindex="-1"></a><span class="co">#&gt;       id        A          B          C        D key</span></span>
+<span id="cb168-8"><a href="aig.html#cb168-8" tabindex="-1"></a><span class="co">#&gt; 1 SPD-01 100 km/h 2,500 km/h   505 km/h 495 km/h   A</span></span>
+<span id="cb168-9"><a href="aig.html#cb168-9" tabindex="-1"></a><span class="co">#&gt; 2 SPD-02 234 km/h    40 km/h 1,440 km/h 246 km/h   B</span></span>
+<span id="cb168-10"><a href="aig.html#cb168-10" tabindex="-1"></a><span class="co">#&gt; 3 SPD-03 546 km/h 3,240 km/h    90 km/h 534 km/h   C</span></span></code></pre></div>
 <p>The fraction model is less safe. With <span class="math inline">\(\frac{1}{2}\)</span>, the students who chose
 soccer and those who did not are the same number, so the key and the <code>rest</code>
 distractor are identical. <code>generate_isomorphs()</code> leaves such combinations
 out, and says so:</p>
-<div class="sourceCode" id="cb165"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb165-1"><a href="aig.html#cb165-1" tabindex="-1"></a>fams <span class="ot">&lt;-</span> <span class="fu">generate_isomorphs</span>(<span class="fu">list</span>(speed, frac, avg), <span class="at">n =</span> <span class="dv">12</span>, <span class="at">seed =</span> <span class="dv">151</span>)</span>
-<span id="cb165-2"><a href="aig.html#cb165-2" tabindex="-1"></a><span class="co">#&gt; FRA: 25 of 56 combinations of values give two identical options or cannot be computed, and were left out. Add a constraint to rule them out.</span></span>
-<span id="cb165-3"><a href="aig.html#cb165-3" tabindex="-1"></a><span class="co">#&gt; AVG: 2 of 24 combinations of values give two identical options or cannot be computed, and were left out. Add a constraint to rule them out.</span></span>
-<span id="cb165-4"><a href="aig.html#cb165-4" tabindex="-1"></a><span class="fu">table</span>(fams<span class="sc">$</span>model)</span>
-<span id="cb165-5"><a href="aig.html#cb165-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb165-6"><a href="aig.html#cb165-6" tabindex="-1"></a><span class="co">#&gt; AVG FRA SPD </span></span>
-<span id="cb165-7"><a href="aig.html#cb165-7" tabindex="-1"></a><span class="co">#&gt;  12  12  12</span></span></code></pre></div>
+<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="aig.html#cb169-1" tabindex="-1"></a>fams <span class="ot">&lt;-</span> <span class="fu">generate_isomorphs</span>(<span class="fu">list</span>(speed, frac, avg), <span class="at">n =</span> <span class="dv">12</span>, <span class="at">seed =</span> <span class="dv">151</span>)</span>
+<span id="cb169-2"><a href="aig.html#cb169-2" tabindex="-1"></a><span class="co">#&gt; FRA: 25 of 56 combinations of values give two identical options or cannot be computed, and were left out. Add a constraint to rule them out.</span></span>
+<span id="cb169-3"><a href="aig.html#cb169-3" tabindex="-1"></a><span class="co">#&gt; AVG: 2 of 24 combinations of values give two identical options or cannot be computed, and were left out. Add a constraint to rule them out.</span></span>
+<span id="cb169-4"><a href="aig.html#cb169-4" tabindex="-1"></a><span class="fu">table</span>(fams<span class="sc">$</span>model)</span>
+<span id="cb169-5"><a href="aig.html#cb169-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb169-6"><a href="aig.html#cb169-6" tabindex="-1"></a><span class="co">#&gt; AVG FRA SPD </span></span>
+<span id="cb169-7"><a href="aig.html#cb169-7" tabindex="-1"></a><span class="co">#&gt;  12  12  12</span></span></code></pre></div>
 <p>Almost half of the fraction model’s combinations were dropped, and two of
 the mean model’s. The message is a request to fix the model with a constraint, so that the next
 person who uses it, or the software, does not depend on the check
@@ -551,70 +554,70 @@ Each family has its own difficulty, each item adds item-specific noise with
 an SD of 0.2 logits, and fractions with a numerator above 1, which take
 two steps, are 0.8 logits harder than unit fractions. Then we calibrate the
 Rasch model.</p>
-<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="aig.html#cb166-1" tabindex="-1"></a><span class="co"># Simulated field test of the generated items: 800 students.</span></span>
-<span id="cb166-2"><a href="aig.html#cb166-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1515</span>)</span>
-<span id="cb166-3"><a href="aig.html#cb166-3" tabindex="-1"></a>two_step <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(fams<span class="sc">$</span>num) <span class="sc">&amp;</span> fams<span class="sc">$</span>num <span class="sc">&gt;</span> <span class="dv">1</span></span>
-<span id="cb166-4"><a href="aig.html#cb166-4" tabindex="-1"></a>b_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">SPD =</span> <span class="sc">-</span><span class="fl">0.2</span>, <span class="at">FRA =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">AVG =</span> <span class="fl">0.4</span>)[fams<span class="sc">$</span>model] <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> two_step <span class="sc">+</span></span>
-<span id="cb166-5"><a href="aig.html#cb166-5" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="fu">nrow</span>(fams), <span class="dv">0</span>, <span class="fl">0.2</span>)</span>
-<span id="cb166-6"><a href="aig.html#cb166-6" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">800</span>)</span>
-<span id="cb166-7"><a href="aig.html#cb166-7" tabindex="-1"></a>resp <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b_true, <span class="cf">function</span>(b) <span class="fu">rbinom</span>(<span class="dv">800</span>, <span class="dv">1</span>, <span class="fu">plogis</span>(theta <span class="sc">-</span> b)))</span>
-<span id="cb166-8"><a href="aig.html#cb166-8" tabindex="-1"></a><span class="fu">colnames</span>(resp) <span class="ot">&lt;-</span> fams<span class="sc">$</span>id</span>
-<span id="cb166-9"><a href="aig.html#cb166-9" tabindex="-1"></a>rasch <span class="ot">&lt;-</span> <span class="fu">mirt</span>(<span class="fu">as.data.frame</span>(resp), <span class="dv">1</span>, <span class="st">&quot;Rasch&quot;</span>, <span class="at">SE =</span> <span class="cn">TRUE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb166-10"><a href="aig.html#cb166-10" tabindex="-1"></a>pars <span class="ot">&lt;-</span> <span class="fu">tidy</span>(rasch)</span>
-<span id="cb166-11"><a href="aig.html#cb166-11" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(fams)</span>
-<span id="cb166-12"><a href="aig.html#cb166-12" tabindex="-1"></a>b <span class="ot">&lt;-</span> pars[pars<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;b&quot;</span>, ]</span>
-<span id="cb166-13"><a href="aig.html#cb166-13" tabindex="-1"></a>items<span class="sc">$</span>b <span class="ot">&lt;-</span> b<span class="sc">$</span>estimate[<span class="fu">match</span>(items<span class="sc">$</span>id, b<span class="sc">$</span>item)]</span>
-<span id="cb166-14"><a href="aig.html#cb166-14" tabindex="-1"></a>items<span class="sc">$</span>b_se <span class="ot">&lt;-</span> b<span class="sc">$</span>std.error[<span class="fu">match</span>(items<span class="sc">$</span>id, b<span class="sc">$</span>item)]</span></code></pre></div>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="aig.html#cb170-1" tabindex="-1"></a><span class="co"># Simulated field test of the generated items: 800 students.</span></span>
+<span id="cb170-2"><a href="aig.html#cb170-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1515</span>)</span>
+<span id="cb170-3"><a href="aig.html#cb170-3" tabindex="-1"></a>two_step <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(fams<span class="sc">$</span>num) <span class="sc">&amp;</span> fams<span class="sc">$</span>num <span class="sc">&gt;</span> <span class="dv">1</span></span>
+<span id="cb170-4"><a href="aig.html#cb170-4" tabindex="-1"></a>b_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">SPD =</span> <span class="sc">-</span><span class="fl">0.2</span>, <span class="at">FRA =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">AVG =</span> <span class="fl">0.4</span>)[fams<span class="sc">$</span>model] <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> two_step <span class="sc">+</span></span>
+<span id="cb170-5"><a href="aig.html#cb170-5" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="fu">nrow</span>(fams), <span class="dv">0</span>, <span class="fl">0.2</span>)</span>
+<span id="cb170-6"><a href="aig.html#cb170-6" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">800</span>)</span>
+<span id="cb170-7"><a href="aig.html#cb170-7" tabindex="-1"></a>resp <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b_true, <span class="cf">function</span>(b) <span class="fu">rbinom</span>(<span class="dv">800</span>, <span class="dv">1</span>, <span class="fu">plogis</span>(theta <span class="sc">-</span> b)))</span>
+<span id="cb170-8"><a href="aig.html#cb170-8" tabindex="-1"></a><span class="fu">colnames</span>(resp) <span class="ot">&lt;-</span> fams<span class="sc">$</span>id</span>
+<span id="cb170-9"><a href="aig.html#cb170-9" tabindex="-1"></a>rasch <span class="ot">&lt;-</span> <span class="fu">mirt</span>(<span class="fu">as.data.frame</span>(resp), <span class="dv">1</span>, <span class="st">&quot;Rasch&quot;</span>, <span class="at">SE =</span> <span class="cn">TRUE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb170-10"><a href="aig.html#cb170-10" tabindex="-1"></a>pars <span class="ot">&lt;-</span> <span class="fu">tidy</span>(rasch)</span>
+<span id="cb170-11"><a href="aig.html#cb170-11" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(fams)</span>
+<span id="cb170-12"><a href="aig.html#cb170-12" tabindex="-1"></a>b <span class="ot">&lt;-</span> pars[pars<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;b&quot;</span>, ]</span>
+<span id="cb170-13"><a href="aig.html#cb170-13" tabindex="-1"></a>items<span class="sc">$</span>b <span class="ot">&lt;-</span> b<span class="sc">$</span>estimate[<span class="fu">match</span>(items<span class="sc">$</span>id, b<span class="sc">$</span>item)]</span>
+<span id="cb170-14"><a href="aig.html#cb170-14" tabindex="-1"></a>items<span class="sc">$</span>b_se <span class="ot">&lt;-</span> b<span class="sc">$</span>std.error[<span class="fu">match</span>(items<span class="sc">$</span>id, b<span class="sc">$</span>item)]</span></code></pre></div>
 <p><code>calibrate_families()</code> summarizes each family. Its observed SD includes
 the estimation error of each <span class="math inline">\(b\)</span>; with <code>se</code>, the error variance is
 subtracted, which leaves the within-family SD. The 95% interval is where a
 new isomorph’s difficulty is expected to fall, and <code>field_n</code> translates the
 prediction error into the size of a field test that would estimate the
 item as precisely.</p>
-<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="aig.html#cb167-1" tabindex="-1"></a>cal <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;model&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
-<span id="cb167-2"><a href="aig.html#cb167-2" tabindex="-1"></a>cal</span>
-<span id="cb167-3"><a href="aig.html#cb167-3" tabindex="-1"></a><span class="co">#&gt; Item families: 3 families, 36 items; SD within corrected for estimation error</span></span>
-<span id="cb167-4"><a href="aig.html#cb167-4" tabindex="-1"></a><span class="co">#&gt;  family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
-<span id="cb167-5"><a href="aig.html#cb167-5" tabindex="-1"></a><span class="co">#&gt;     SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
-<span id="cb167-6"><a href="aig.html#cb167-6" tabindex="-1"></a><span class="co">#&gt;     FRA    12   0.04      0.46    -0.89 to 0.97      23         NO</span></span>
-<span id="cb167-7"><a href="aig.html#cb167-7" tabindex="-1"></a><span class="co">#&gt;     AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
-<span id="cb167-8"><a href="aig.html#cb167-8" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
-<span id="cb167-9"><a href="aig.html#cb167-9" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.30.</span></span></code></pre></div>
+<div class="sourceCode" id="cb171"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb171-1"><a href="aig.html#cb171-1" tabindex="-1"></a>cal <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;model&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
+<span id="cb171-2"><a href="aig.html#cb171-2" tabindex="-1"></a>cal</span>
+<span id="cb171-3"><a href="aig.html#cb171-3" tabindex="-1"></a><span class="co">#&gt; Item families: 3 families, 36 items; SD within corrected for estimation error</span></span>
+<span id="cb171-4"><a href="aig.html#cb171-4" tabindex="-1"></a><span class="co">#&gt;  family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
+<span id="cb171-5"><a href="aig.html#cb171-5" tabindex="-1"></a><span class="co">#&gt;     SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
+<span id="cb171-6"><a href="aig.html#cb171-6" tabindex="-1"></a><span class="co">#&gt;     FRA    12   0.04      0.46    -0.89 to 0.97      23         NO</span></span>
+<span id="cb171-7"><a href="aig.html#cb171-7" tabindex="-1"></a><span class="co">#&gt;     AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
+<span id="cb171-8"><a href="aig.html#cb171-8" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
+<span id="cb171-9"><a href="aig.html#cb171-9" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.30.</span></span></code></pre></div>
 <p>The speed and mean families are isomorphic, with within-family SDs of
 about 0.2 and 0.3 logits: Their family means are worth a field test of
 70 to 140 students. The fraction family spreads over almost two logits.
 Sorting its items by difficulty shows why:</p>
-<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="aig.html#cb168-1" tabindex="-1"></a>fr <span class="ot">&lt;-</span> items[items<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;FRA&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;num&quot;</span>, <span class="st">&quot;den&quot;</span>, <span class="st">&quot;b&quot;</span>)]</span>
-<span id="cb168-2"><a href="aig.html#cb168-2" tabindex="-1"></a>fr[<span class="fu">order</span>(fr<span class="sc">$</span>b), ]</span>
-<span id="cb168-3"><a href="aig.html#cb168-3" tabindex="-1"></a><span class="co">#&gt;        id num den       b</span></span>
-<span id="cb168-4"><a href="aig.html#cb168-4" tabindex="-1"></a><span class="co">#&gt; 22 FRA-10   1   6 -0.6857</span></span>
-<span id="cb168-5"><a href="aig.html#cb168-5" tabindex="-1"></a><span class="co">#&gt; 18 FRA-06   1   5 -0.6532</span></span>
-<span id="cb168-6"><a href="aig.html#cb168-6" tabindex="-1"></a><span class="co">#&gt; 19 FRA-07   1   5 -0.4371</span></span>
-<span id="cb168-7"><a href="aig.html#cb168-7" tabindex="-1"></a><span class="co">#&gt; 15 FRA-03   1   4 -0.1901</span></span>
-<span id="cb168-8"><a href="aig.html#cb168-8" tabindex="-1"></a><span class="co">#&gt; 21 FRA-09   1   6 -0.0803</span></span>
-<span id="cb168-9"><a href="aig.html#cb168-9" tabindex="-1"></a><span class="co">#&gt; 17 FRA-05   3   4  0.0779</span></span>
-<span id="cb168-10"><a href="aig.html#cb168-10" tabindex="-1"></a><span class="co">#&gt; 24 FRA-12   2   6  0.1389</span></span>
-<span id="cb168-11"><a href="aig.html#cb168-11" tabindex="-1"></a><span class="co">#&gt; 13 FRA-01   2   3  0.1877</span></span>
-<span id="cb168-12"><a href="aig.html#cb168-12" tabindex="-1"></a><span class="co">#&gt; 23 FRA-11   2   6  0.4410</span></span>
-<span id="cb168-13"><a href="aig.html#cb168-13" tabindex="-1"></a><span class="co">#&gt; 20 FRA-08   3   5  0.4661</span></span>
-<span id="cb168-14"><a href="aig.html#cb168-14" tabindex="-1"></a><span class="co">#&gt; 16 FRA-04   3   4  0.5483</span></span>
-<span id="cb168-15"><a href="aig.html#cb168-15" tabindex="-1"></a><span class="co">#&gt; 14 FRA-02   2   3  0.6966</span></span></code></pre></div>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="aig.html#cb172-1" tabindex="-1"></a>fr <span class="ot">&lt;-</span> items[items<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;FRA&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;num&quot;</span>, <span class="st">&quot;den&quot;</span>, <span class="st">&quot;b&quot;</span>)]</span>
+<span id="cb172-2"><a href="aig.html#cb172-2" tabindex="-1"></a>fr[<span class="fu">order</span>(fr<span class="sc">$</span>b), ]</span>
+<span id="cb172-3"><a href="aig.html#cb172-3" tabindex="-1"></a><span class="co">#&gt;        id num den       b</span></span>
+<span id="cb172-4"><a href="aig.html#cb172-4" tabindex="-1"></a><span class="co">#&gt; 22 FRA-10   1   6 -0.6857</span></span>
+<span id="cb172-5"><a href="aig.html#cb172-5" tabindex="-1"></a><span class="co">#&gt; 18 FRA-06   1   5 -0.6532</span></span>
+<span id="cb172-6"><a href="aig.html#cb172-6" tabindex="-1"></a><span class="co">#&gt; 19 FRA-07   1   5 -0.4371</span></span>
+<span id="cb172-7"><a href="aig.html#cb172-7" tabindex="-1"></a><span class="co">#&gt; 15 FRA-03   1   4 -0.1901</span></span>
+<span id="cb172-8"><a href="aig.html#cb172-8" tabindex="-1"></a><span class="co">#&gt; 21 FRA-09   1   6 -0.0803</span></span>
+<span id="cb172-9"><a href="aig.html#cb172-9" tabindex="-1"></a><span class="co">#&gt; 17 FRA-05   3   4  0.0779</span></span>
+<span id="cb172-10"><a href="aig.html#cb172-10" tabindex="-1"></a><span class="co">#&gt; 24 FRA-12   2   6  0.1389</span></span>
+<span id="cb172-11"><a href="aig.html#cb172-11" tabindex="-1"></a><span class="co">#&gt; 13 FRA-01   2   3  0.1877</span></span>
+<span id="cb172-12"><a href="aig.html#cb172-12" tabindex="-1"></a><span class="co">#&gt; 23 FRA-11   2   6  0.4410</span></span>
+<span id="cb172-13"><a href="aig.html#cb172-13" tabindex="-1"></a><span class="co">#&gt; 20 FRA-08   3   5  0.4661</span></span>
+<span id="cb172-14"><a href="aig.html#cb172-14" tabindex="-1"></a><span class="co">#&gt; 16 FRA-04   3   4  0.5483</span></span>
+<span id="cb172-15"><a href="aig.html#cb172-15" tabindex="-1"></a><span class="co">#&gt; 14 FRA-02   2   3  0.6966</span></span></code></pre></div>
 <p>All five unit fractions are easier than all seven others. Splitting the
 family by that variable gives four isomorphic families (Figure
 <a href="aig.html#fig:aig-families">15.1</a>):</p>
-<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="aig.html#cb169-1" tabindex="-1"></a>items<span class="sc">$</span>family <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(items<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;FRA&quot;</span>,</span>
-<span id="cb169-2"><a href="aig.html#cb169-2" tabindex="-1"></a>                       <span class="fu">ifelse</span>(items<span class="sc">$</span>num <span class="sc">==</span> <span class="dv">1</span>, <span class="st">&quot;FRA-unit&quot;</span>, <span class="st">&quot;FRA-nonunit&quot;</span>), items<span class="sc">$</span>model)</span>
-<span id="cb169-3"><a href="aig.html#cb169-3" tabindex="-1"></a>cal2 <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
-<span id="cb169-4"><a href="aig.html#cb169-4" tabindex="-1"></a>cal2</span>
-<span id="cb169-5"><a href="aig.html#cb169-5" tabindex="-1"></a><span class="co">#&gt; Item families: 4 families, 36 items; SD within corrected for estimation error</span></span>
-<span id="cb169-6"><a href="aig.html#cb169-6" tabindex="-1"></a><span class="co">#&gt;       family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
-<span id="cb169-7"><a href="aig.html#cb169-7" tabindex="-1"></a><span class="co">#&gt;     FRA-unit     5  -0.41      0.26    -0.96 to 0.15      76        yes</span></span>
-<span id="cb169-8"><a href="aig.html#cb169-8" tabindex="-1"></a><span class="co">#&gt;          SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
-<span id="cb169-9"><a href="aig.html#cb169-9" tabindex="-1"></a><span class="co">#&gt;  FRA-nonunit     7   0.37      0.22    -0.09 to 0.82     106        yes</span></span>
-<span id="cb169-10"><a href="aig.html#cb169-10" tabindex="-1"></a><span class="co">#&gt;          AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
-<span id="cb169-11"><a href="aig.html#cb169-11" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
-<span id="cb169-12"><a href="aig.html#cb169-12" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.30.</span></span></code></pre></div>
-<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="aig.html#cb170-1" tabindex="-1"></a><span class="fu">autoplot</span>(cal2)</span></code></pre></div>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="aig.html#cb173-1" tabindex="-1"></a>items<span class="sc">$</span>family <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(items<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;FRA&quot;</span>,</span>
+<span id="cb173-2"><a href="aig.html#cb173-2" tabindex="-1"></a>                       <span class="fu">ifelse</span>(items<span class="sc">$</span>num <span class="sc">==</span> <span class="dv">1</span>, <span class="st">&quot;FRA-unit&quot;</span>, <span class="st">&quot;FRA-nonunit&quot;</span>), items<span class="sc">$</span>model)</span>
+<span id="cb173-3"><a href="aig.html#cb173-3" tabindex="-1"></a>cal2 <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
+<span id="cb173-4"><a href="aig.html#cb173-4" tabindex="-1"></a>cal2</span>
+<span id="cb173-5"><a href="aig.html#cb173-5" tabindex="-1"></a><span class="co">#&gt; Item families: 4 families, 36 items; SD within corrected for estimation error</span></span>
+<span id="cb173-6"><a href="aig.html#cb173-6" tabindex="-1"></a><span class="co">#&gt;       family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
+<span id="cb173-7"><a href="aig.html#cb173-7" tabindex="-1"></a><span class="co">#&gt;     FRA-unit     5  -0.41      0.26    -0.96 to 0.15      76        yes</span></span>
+<span id="cb173-8"><a href="aig.html#cb173-8" tabindex="-1"></a><span class="co">#&gt;          SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
+<span id="cb173-9"><a href="aig.html#cb173-9" tabindex="-1"></a><span class="co">#&gt;  FRA-nonunit     7   0.37      0.22    -0.09 to 0.82     106        yes</span></span>
+<span id="cb173-10"><a href="aig.html#cb173-10" tabindex="-1"></a><span class="co">#&gt;          AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
+<span id="cb173-11"><a href="aig.html#cb173-11" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
+<span id="cb173-12"><a href="aig.html#cb173-12" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.30.</span></span></code></pre></div>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="aig.html#cb174-1" tabindex="-1"></a><span class="fu">autoplot</span>(cal2)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:aig-families"></span>
 <img src="mirtverse-book_files/figure-html/aig-families-1.png" alt="Item families after splitting the fraction model. Dots are items, diamonds family means, and bars the 95% interval for a new isomorph." width="90%" />
 <p class="caption">
@@ -634,38 +637,38 @@ one-step model fits the responses directly: The family is a fixed effect,
 and each item’s departure from its family mean is a random effect whose
 variance is <span class="math inline">\(\sigma^2\)</span>, pooled over families. mirt’s <code>mixedmirt()</code> fits
 it (the estimation takes about a minute):</p>
-<div class="sourceCode" id="cb171"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb171-1"><a href="aig.html#cb171-1" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">family =</span> <span class="fu">factor</span>(items<span class="sc">$</span>family))</span>
-<span id="cb171-2"><a href="aig.html#cb171-2" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">mixedmirt</span>(<span class="fu">as.data.frame</span>(resp), <span class="at">model =</span> <span class="dv">1</span>, <span class="at">itemdesign =</span> design,</span>
-<span id="cb171-3"><a href="aig.html#cb171-3" tabindex="-1"></a>                <span class="at">fixed =</span> <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> family, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> items, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb171-4"><a href="aig.html#cb171-4" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">summary</span>(mm, <span class="at">verbose =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>fixed</span>
-<span id="cb171-5"><a href="aig.html#cb171-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">family =</span> <span class="fu">sub</span>(<span class="st">&quot;family&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">rownames</span>(fixed)),</span>
-<span id="cb171-6"><a href="aig.html#cb171-6" tabindex="-1"></a>           <span class="at">difficulty =</span> <span class="sc">-</span>fixed[, <span class="st">&quot;Estimate&quot;</span>])   <span class="co"># mirt models easiness; reverse the sign</span></span>
-<span id="cb171-7"><a href="aig.html#cb171-7" tabindex="-1"></a><span class="co">#&gt;        family difficulty</span></span>
-<span id="cb171-8"><a href="aig.html#cb171-8" tabindex="-1"></a><span class="co">#&gt; 1         AVG      0.503</span></span>
-<span id="cb171-9"><a href="aig.html#cb171-9" tabindex="-1"></a><span class="co">#&gt; 2 FRA-nonunit      0.357</span></span>
-<span id="cb171-10"><a href="aig.html#cb171-10" tabindex="-1"></a><span class="co">#&gt; 3    FRA-unit     -0.370</span></span>
-<span id="cb171-11"><a href="aig.html#cb171-11" tabindex="-1"></a><span class="co">#&gt; 4         SPD     -0.253</span></span>
-<span id="cb171-12"><a href="aig.html#cb171-12" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">coef</span>(mm)<span class="sc">$</span>items)                              <span class="co"># within-family SD</span></span>
-<span id="cb171-13"><a href="aig.html#cb171-13" tabindex="-1"></a><span class="co">#&gt;         COV_items_items</span></span>
-<span id="cb171-14"><a href="aig.html#cb171-14" tabindex="-1"></a><span class="co">#&gt; par               0.240</span></span>
-<span id="cb171-15"><a href="aig.html#cb171-15" tabindex="-1"></a><span class="co">#&gt; CI_2.5            0.145</span></span>
-<span id="cb171-16"><a href="aig.html#cb171-16" tabindex="-1"></a><span class="co">#&gt; CI_97.5           0.306</span></span></code></pre></div>
+<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="aig.html#cb175-1" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">family =</span> <span class="fu">factor</span>(items<span class="sc">$</span>family))</span>
+<span id="cb175-2"><a href="aig.html#cb175-2" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">mixedmirt</span>(<span class="fu">as.data.frame</span>(resp), <span class="at">model =</span> <span class="dv">1</span>, <span class="at">itemdesign =</span> design,</span>
+<span id="cb175-3"><a href="aig.html#cb175-3" tabindex="-1"></a>                <span class="at">fixed =</span> <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> family, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> items, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb175-4"><a href="aig.html#cb175-4" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">summary</span>(mm, <span class="at">verbose =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>fixed</span>
+<span id="cb175-5"><a href="aig.html#cb175-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">family =</span> <span class="fu">sub</span>(<span class="st">&quot;family&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">rownames</span>(fixed)),</span>
+<span id="cb175-6"><a href="aig.html#cb175-6" tabindex="-1"></a>           <span class="at">difficulty =</span> <span class="sc">-</span>fixed[, <span class="st">&quot;Estimate&quot;</span>])   <span class="co"># mirt models easiness; reverse the sign</span></span>
+<span id="cb175-7"><a href="aig.html#cb175-7" tabindex="-1"></a><span class="co">#&gt;        family difficulty</span></span>
+<span id="cb175-8"><a href="aig.html#cb175-8" tabindex="-1"></a><span class="co">#&gt; 1         AVG      0.503</span></span>
+<span id="cb175-9"><a href="aig.html#cb175-9" tabindex="-1"></a><span class="co">#&gt; 2 FRA-nonunit      0.357</span></span>
+<span id="cb175-10"><a href="aig.html#cb175-10" tabindex="-1"></a><span class="co">#&gt; 3    FRA-unit     -0.370</span></span>
+<span id="cb175-11"><a href="aig.html#cb175-11" tabindex="-1"></a><span class="co">#&gt; 4         SPD     -0.253</span></span>
+<span id="cb175-12"><a href="aig.html#cb175-12" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">coef</span>(mm)<span class="sc">$</span>items)                              <span class="co"># within-family SD</span></span>
+<span id="cb175-13"><a href="aig.html#cb175-13" tabindex="-1"></a><span class="co">#&gt;         COV_items_items</span></span>
+<span id="cb175-14"><a href="aig.html#cb175-14" tabindex="-1"></a><span class="co">#&gt; par               0.240</span></span>
+<span id="cb175-15"><a href="aig.html#cb175-15" tabindex="-1"></a><span class="co">#&gt; CI_2.5            0.145</span></span>
+<span id="cb175-16"><a href="aig.html#cb175-16" tabindex="-1"></a><span class="co">#&gt; CI_97.5           0.306</span></span></code></pre></div>
 <p>The family difficulties match the two-step means, and the within-family SD
 is about 0.24 logits, close to the 0.2 that was simulated. This is the
 LLTM of Chapter <a href="item-text.html#item-text">14</a> with a random item effect, and the same
 model fits as a generalized linear mixed model with the eirm package
 <span class="citation">(<a href="#ref-bulut2021">Bulut et al. 2021</a>)</span>, from data in long format. Item features such as <code>num &gt; 1</code>
 can go into the same formula:</p>
-<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="aig.html#cb172-1" tabindex="-1"></a><span class="co"># install.packages(&quot;eirm&quot;)</span></span>
-<span id="cb172-2"><a href="aig.html#cb172-2" tabindex="-1"></a><span class="fu">library</span>(eirm)</span>
-<span id="cb172-3"><a href="aig.html#cb172-3" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">person =</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(resp)), <span class="fu">ncol</span>(resp)),</span>
-<span id="cb172-4"><a href="aig.html#cb172-4" tabindex="-1"></a>                   <span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">colnames</span>(resp), <span class="at">each =</span> <span class="fu">nrow</span>(resp)),</span>
-<span id="cb172-5"><a href="aig.html#cb172-5" tabindex="-1"></a>                   <span class="at">resp =</span> <span class="fu">as.vector</span>(resp))</span>
-<span id="cb172-6"><a href="aig.html#cb172-6" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">merge</span>(long, items[, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;model&quot;</span>, <span class="st">&quot;family&quot;</span>)])</span>
-<span id="cb172-7"><a href="aig.html#cb172-7" tabindex="-1"></a>long<span class="sc">$</span>two_step <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(long<span class="sc">$</span>family <span class="sc">==</span> <span class="st">&quot;FRA-nonunit&quot;</span>)</span>
-<span id="cb172-8"><a href="aig.html#cb172-8" tabindex="-1"></a>m_eirm <span class="ot">&lt;-</span> <span class="fu">eirm</span>(<span class="st">&quot;resp ~ -1 + model + two_step + (1|person) + (1|id)&quot;</span>, <span class="at">data =</span> long)</span>
-<span id="cb172-9"><a href="aig.html#cb172-9" tabindex="-1"></a><span class="fu">print</span>(m_eirm, <span class="at">difficulty =</span> <span class="cn">TRUE</span>)   <span class="co"># family difficulties and the two-step effect</span></span>
-<span id="cb172-10"><a href="aig.html#cb172-10" tabindex="-1"></a>lme4<span class="sc">::</span><span class="fu">VarCorr</span>(m_eirm<span class="sc">$</span>model)       <span class="co"># person and within-family item variance</span></span></code></pre></div>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="aig.html#cb176-1" tabindex="-1"></a><span class="co"># install.packages(&quot;eirm&quot;)</span></span>
+<span id="cb176-2"><a href="aig.html#cb176-2" tabindex="-1"></a><span class="fu">library</span>(eirm)</span>
+<span id="cb176-3"><a href="aig.html#cb176-3" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">person =</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(resp)), <span class="fu">ncol</span>(resp)),</span>
+<span id="cb176-4"><a href="aig.html#cb176-4" tabindex="-1"></a>                   <span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">colnames</span>(resp), <span class="at">each =</span> <span class="fu">nrow</span>(resp)),</span>
+<span id="cb176-5"><a href="aig.html#cb176-5" tabindex="-1"></a>                   <span class="at">resp =</span> <span class="fu">as.vector</span>(resp))</span>
+<span id="cb176-6"><a href="aig.html#cb176-6" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">merge</span>(long, items[, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;model&quot;</span>, <span class="st">&quot;family&quot;</span>)])</span>
+<span id="cb176-7"><a href="aig.html#cb176-7" tabindex="-1"></a>long<span class="sc">$</span>two_step <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(long<span class="sc">$</span>family <span class="sc">==</span> <span class="st">&quot;FRA-nonunit&quot;</span>)</span>
+<span id="cb176-8"><a href="aig.html#cb176-8" tabindex="-1"></a>m_eirm <span class="ot">&lt;-</span> <span class="fu">eirm</span>(<span class="st">&quot;resp ~ -1 + model + two_step + (1|person) + (1|id)&quot;</span>, <span class="at">data =</span> long)</span>
+<span id="cb176-9"><a href="aig.html#cb176-9" tabindex="-1"></a><span class="fu">print</span>(m_eirm, <span class="at">difficulty =</span> <span class="cn">TRUE</span>)   <span class="co"># family difficulties and the two-step effect</span></span>
+<span id="cb176-10"><a href="aig.html#cb176-10" tabindex="-1"></a>lme4<span class="sc">::</span><span class="fu">VarCorr</span>(m_eirm<span class="sc">$</span>model)       <span class="co"># person and within-family item variance</span></span></code></pre></div>
 <p>With the feature in the model, the original three item models stay, and
 the fixed effect of <code>two_step</code> estimates how much the second step adds.
 Hierarchical models of this kind can also give each family its own
@@ -675,13 +678,13 @@ variance and its own discrimination <span class="citation">(<a href="#ref-sinhar
 <h2><span class="header-section-number">15.5</span> Example 4: Does the family mean predict new items?<a href="aig.html#example-4-does-the-family-mean-predict-new-items" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The real test of family calibration is a held-out one: Calibrate each
 family on some of its items and predict the others as if they were new.</p>
-<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="aig.html#cb173-1" tabindex="-1"></a>number <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">sub</span>(<span class="st">&quot;.*-&quot;</span>, <span class="st">&quot;&quot;</span>, items<span class="sc">$</span>id))</span>
-<span id="cb173-2"><a href="aig.html#cb173-2" tabindex="-1"></a>old <span class="ot">&lt;-</span> items[number <span class="sc">&lt;=</span> <span class="dv">6</span>, ]</span>
-<span id="cb173-3"><a href="aig.html#cb173-3" tabindex="-1"></a>new <span class="ot">&lt;-</span> items[number <span class="sc">&gt;</span> <span class="dv">6</span>, ]</span>
-<span id="cb173-4"><a href="aig.html#cb173-4" tabindex="-1"></a>cal_old <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(old, <span class="at">family =</span> <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
-<span id="cb173-5"><a href="aig.html#cb173-5" tabindex="-1"></a>new<span class="sc">$</span>predicted <span class="ot">&lt;-</span> cal_old<span class="sc">$</span>mean_b[<span class="fu">match</span>(new<span class="sc">$</span>family, cal_old<span class="sc">$</span>family)]</span>
-<span id="cb173-6"><a href="aig.html#cb173-6" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">mean</span>((new<span class="sc">$</span>predicted <span class="sc">-</span> new<span class="sc">$</span>b)<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb173-7"><a href="aig.html#cb173-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.251</span></span></code></pre></div>
+<div class="sourceCode" id="cb177"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb177-1"><a href="aig.html#cb177-1" tabindex="-1"></a>number <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">sub</span>(<span class="st">&quot;.*-&quot;</span>, <span class="st">&quot;&quot;</span>, items<span class="sc">$</span>id))</span>
+<span id="cb177-2"><a href="aig.html#cb177-2" tabindex="-1"></a>old <span class="ot">&lt;-</span> items[number <span class="sc">&lt;=</span> <span class="dv">6</span>, ]</span>
+<span id="cb177-3"><a href="aig.html#cb177-3" tabindex="-1"></a>new <span class="ot">&lt;-</span> items[number <span class="sc">&gt;</span> <span class="dv">6</span>, ]</span>
+<span id="cb177-4"><a href="aig.html#cb177-4" tabindex="-1"></a>cal_old <span class="ot">&lt;-</span> <span class="fu">calibrate_families</span>(old, <span class="at">family =</span> <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>)</span>
+<span id="cb177-5"><a href="aig.html#cb177-5" tabindex="-1"></a>new<span class="sc">$</span>predicted <span class="ot">&lt;-</span> cal_old<span class="sc">$</span>mean_b[<span class="fu">match</span>(new<span class="sc">$</span>family, cal_old<span class="sc">$</span>family)]</span>
+<span id="cb177-6"><a href="aig.html#cb177-6" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">mean</span>((new<span class="sc">$</span>predicted <span class="sc">-</span> new<span class="sc">$</span>b)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb177-7"><a href="aig.html#cb177-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.251</span></span></code></pre></div>
 <p>The family means miss the new items by about a quarter of a logit, about
 what the within-family SDs promised, and three times the standard error of
 an item calibrated on 800 students. That is precise enough to assemble
@@ -713,80 +716,80 @@ isomorphic, and what would that hide?</li>
 <summary>
 Solutions
 </summary>
-<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="aig.html#cb174-1" tabindex="-1"></a><span class="co"># 1. a constraint for distinct options</span></span>
-<span id="cb174-2"><a href="aig.html#cb174-2" tabindex="-1"></a>frac2 <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
-<span id="cb174-3"><a href="aig.html#cb174-3" tabindex="-1"></a>  <span class="at">stem =</span> frac<span class="sc">$</span>stem, <span class="at">key =</span> frac<span class="sc">$</span>key, <span class="at">distractors =</span> frac<span class="sc">$</span>distractors, <span class="at">values =</span> frac<span class="sc">$</span>values,</span>
-<span id="cb174-4"><a href="aig.html#cb174-4" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="fu">c</span>(frac<span class="sc">$</span>constraints,</span>
-<span id="cb174-5"><a href="aig.html#cb174-5" tabindex="-1"></a>                  <span class="st">&quot;length(unique(c(n * num / den, n * num, n - n * num / den, n / den * (num + 1)))) == 4&quot;</span>),</span>
-<span id="cb174-6"><a href="aig.html#cb174-6" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">&quot;FRA&quot;</span>)</span>
-<span id="cb174-7"><a href="aig.html#cb174-7" tabindex="-1"></a>frac2</span>
-<span id="cb174-8"><a href="aig.html#cb174-8" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; FRA</span></span>
-<span id="cb174-9"><a href="aig.html#cb174-9" tabindex="-1"></a><span class="co">#&gt;   Stem: A class of {n} students voted. {num}/{den} of them chose soccer. How many students chose soccer?</span></span>
-<span id="cb174-10"><a href="aig.html#cb174-10" tabindex="-1"></a><span class="co">#&gt;   Key:  {n * num / den}</span></span>
-<span id="cb174-11"><a href="aig.html#cb174-11" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {n * num}  (multiplied only)</span></span>
-<span id="cb174-12"><a href="aig.html#cb174-12" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {n - n * num / den}  (rest)</span></span>
-<span id="cb174-13"><a href="aig.html#cb174-13" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {n / den * (num + 1)}  (one part too many)</span></span>
-<span id="cb174-14"><a href="aig.html#cb174-14" tabindex="-1"></a><span class="co">#&gt;   n: 12, 18, 20, ..., 36, 40</span></span>
-<span id="cb174-15"><a href="aig.html#cb174-15" tabindex="-1"></a><span class="co">#&gt;   num: 1, 2, 3</span></span>
-<span id="cb174-16"><a href="aig.html#cb174-16" tabindex="-1"></a><span class="co">#&gt;   den: 2, 3, 4, 5, 6</span></span>
-<span id="cb174-17"><a href="aig.html#cb174-17" tabindex="-1"></a><span class="co">#&gt;   Constraints: num &lt; den; n %% den == 0; length(unique(c(n * num / den, n * num, n - n * num / den, n / den * (num + 1)))) == 4 </span></span>
-<span id="cb174-18"><a href="aig.html#cb174-18" tabindex="-1"></a><span class="co">#&gt;   31 combinations of values meet the constraints; 31 give items whose options all differ.</span></span>
-<span id="cb174-19"><a href="aig.html#cb174-19" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">den =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>)</span>
-<span id="cb174-20"><a href="aig.html#cb174-20" tabindex="-1"></a>g <span class="ot">&lt;-</span> g[g<span class="sc">$</span>num <span class="sc">&lt;</span> g<span class="sc">$</span>den, ]</span>
-<span id="cb174-21"><a href="aig.html#cb174-21" tabindex="-1"></a>g<span class="sc">$</span>distinct <span class="ot">&lt;-</span> <span class="fu">with</span>(g, num <span class="sc">/</span> den <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span> <span class="sc">&amp;</span> den <span class="sc">!=</span> <span class="dv">2</span> <span class="sc">*</span> num <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb174-22"><a href="aig.html#cb174-22" tabindex="-1"></a>g[<span class="sc">!</span>g<span class="sc">$</span>distinct, ]</span>
-<span id="cb174-23"><a href="aig.html#cb174-23" tabindex="-1"></a><span class="co">#&gt;    num den distinct</span></span>
-<span id="cb174-24"><a href="aig.html#cb174-24" tabindex="-1"></a><span class="co">#&gt; 1    1   2    FALSE</span></span>
-<span id="cb174-25"><a href="aig.html#cb174-25" tabindex="-1"></a><span class="co">#&gt; 4    1   3    FALSE</span></span>
-<span id="cb174-26"><a href="aig.html#cb174-26" tabindex="-1"></a><span class="co">#&gt; 8    2   4    FALSE</span></span>
-<span id="cb174-27"><a href="aig.html#cb174-27" tabindex="-1"></a><span class="co">#&gt; 11   2   5    FALSE</span></span>
-<span id="cb174-28"><a href="aig.html#cb174-28" tabindex="-1"></a><span class="co">#&gt; 15   3   6    FALSE</span></span>
-<span id="cb174-29"><a href="aig.html#cb174-29" tabindex="-1"></a></span>
-<span id="cb174-30"><a href="aig.html#cb174-30" tabindex="-1"></a><span class="co"># 2. the numerator as a feature</span></span>
-<span id="cb174-31"><a href="aig.html#cb174-31" tabindex="-1"></a>m_num <span class="ot">&lt;-</span> <span class="fu">predict_difficulty</span>(items, <span class="fu">c</span>(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;num&quot;</span>), <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">methods =</span> <span class="st">&quot;lltm&quot;</span>)</span>
-<span id="cb174-32"><a href="aig.html#cb174-32" tabindex="-1"></a><span class="fu">tidy</span>(m_num)</span>
-<span id="cb174-33"><a href="aig.html#cb174-33" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 × 4</span></span>
-<span id="cb174-34"><a href="aig.html#cb174-34" tabindex="-1"></a><span class="co">#&gt;   method term        estimate std_error</span></span>
-<span id="cb174-35"><a href="aig.html#cb174-35" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb174-36"><a href="aig.html#cb174-36" tabindex="-1"></a><span class="co">#&gt; 1 lltm   (Intercept)   -1.01     0.194 </span></span>
-<span id="cb174-37"><a href="aig.html#cb174-37" tabindex="-1"></a><span class="co">#&gt; 2 lltm   model: AVG     0.753    0.110 </span></span>
-<span id="cb174-38"><a href="aig.html#cb174-38" tabindex="-1"></a><span class="co">#&gt; 3 lltm   model: FRA     0.292    0.109 </span></span>
-<span id="cb174-39"><a href="aig.html#cb174-39" tabindex="-1"></a><span class="co">#&gt; 4 lltm   model: SPD     0       NA     </span></span>
-<span id="cb174-40"><a href="aig.html#cb174-40" tabindex="-1"></a><span class="co">#&gt; 5 lltm   num            0.415    0.0970</span></span>
-<span id="cb174-41"><a href="aig.html#cb174-41" tabindex="-1"></a>m_num<span class="sc">$</span>accuracy</span>
-<span id="cb174-42"><a href="aig.html#cb174-42" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span id="cb174-43"><a href="aig.html#cb174-43" tabindex="-1"></a><span class="co">#&gt;   method  rmse   mae     r    r2</span></span>
-<span id="cb174-44"><a href="aig.html#cb174-44" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span id="cb174-45"><a href="aig.html#cb174-45" tabindex="-1"></a><span class="co">#&gt; 1 lltm   0.276 0.214 0.791 0.625</span></span>
-<span id="cb174-46"><a href="aig.html#cb174-46" tabindex="-1"></a><span class="fu">predict_difficulty</span>(items, <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">methods =</span> <span class="st">&quot;lltm&quot;</span>)<span class="sc">$</span>accuracy</span>
-<span id="cb174-47"><a href="aig.html#cb174-47" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span id="cb174-48"><a href="aig.html#cb174-48" tabindex="-1"></a><span class="co">#&gt;   method  rmse   mae     r    r2</span></span>
-<span id="cb174-49"><a href="aig.html#cb174-49" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span id="cb174-50"><a href="aig.html#cb174-50" tabindex="-1"></a><span class="co">#&gt; 1 lltm   0.249 0.205 0.833 0.694</span></span>
-<span id="cb174-51"><a href="aig.html#cb174-51" tabindex="-1"></a></span>
-<span id="cb174-52"><a href="aig.html#cb174-52" tabindex="-1"></a><span class="co"># 3. wider values for the speed model</span></span>
-<span id="cb174-53"><a href="aig.html#cb174-53" tabindex="-1"></a>speed3 <span class="ot">&lt;-</span> <span class="fu">item_model</span>(<span class="at">stem =</span> speed<span class="sc">$</span>stem, <span class="at">key =</span> speed<span class="sc">$</span>key, <span class="at">distractors =</span> speed<span class="sc">$</span>distractors,</span>
-<span id="cb174-54"><a href="aig.html#cb174-54" tabindex="-1"></a>                     <span class="at">values =</span> <span class="fu">list</span>(<span class="at">v =</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">120</span>, <span class="dv">5</span>), <span class="at">t =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">10</span>), <span class="at">name =</span> <span class="st">&quot;SPD&quot;</span>)</span>
-<span id="cb174-55"><a href="aig.html#cb174-55" tabindex="-1"></a>speed3</span>
-<span id="cb174-56"><a href="aig.html#cb174-56" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; SPD</span></span>
-<span id="cb174-57"><a href="aig.html#cb174-57" tabindex="-1"></a><span class="co">#&gt;   Stem: A train travels {v * t} km in {t} hours. What is its average speed?</span></span>
-<span id="cb174-58"><a href="aig.html#cb174-58" tabindex="-1"></a><span class="co">#&gt;   Key:  {v} km/h</span></span>
-<span id="cb174-59"><a href="aig.html#cb174-59" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {v * t * t} km/h  (multiplied)</span></span>
-<span id="cb174-60"><a href="aig.html#cb174-60" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {v * t - t} km/h  (subtracted)</span></span>
-<span id="cb174-61"><a href="aig.html#cb174-61" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {v * t + t} km/h  (added)</span></span>
-<span id="cb174-62"><a href="aig.html#cb174-62" tabindex="-1"></a><span class="co">#&gt;   v: 5, 10, 15, ..., 115, 120</span></span>
-<span id="cb174-63"><a href="aig.html#cb174-63" tabindex="-1"></a><span class="co">#&gt;   t: 2, 3, 4, ..., 9, 10</span></span>
-<span id="cb174-64"><a href="aig.html#cb174-64" tabindex="-1"></a><span class="co">#&gt;   216 combinations of values meet the constraints; 216 give items whose options all differ.</span></span>
-<span id="cb174-65"><a href="aig.html#cb174-65" tabindex="-1"></a></span>
-<span id="cb174-66"><a href="aig.html#cb174-66" tabindex="-1"></a><span class="co"># 4. a looser threshold</span></span>
-<span id="cb174-67"><a href="aig.html#cb174-67" tabindex="-1"></a><span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;model&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">max_sd =</span> <span class="fl">0.5</span>)</span>
-<span id="cb174-68"><a href="aig.html#cb174-68" tabindex="-1"></a><span class="co">#&gt; Item families: 3 families, 36 items; SD within corrected for estimation error</span></span>
-<span id="cb174-69"><a href="aig.html#cb174-69" tabindex="-1"></a><span class="co">#&gt;  family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
-<span id="cb174-70"><a href="aig.html#cb174-70" tabindex="-1"></a><span class="co">#&gt;     SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
-<span id="cb174-71"><a href="aig.html#cb174-71" tabindex="-1"></a><span class="co">#&gt;     FRA    12   0.04      0.46    -0.89 to 0.97      23        yes</span></span>
-<span id="cb174-72"><a href="aig.html#cb174-72" tabindex="-1"></a><span class="co">#&gt;     AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
-<span id="cb174-73"><a href="aig.html#cb174-73" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
-<span id="cb174-74"><a href="aig.html#cb174-74" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.50.</span></span></code></pre></div>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="aig.html#cb178-1" tabindex="-1"></a><span class="co"># 1. a constraint for distinct options</span></span>
+<span id="cb178-2"><a href="aig.html#cb178-2" tabindex="-1"></a>frac2 <span class="ot">&lt;-</span> <span class="fu">item_model</span>(</span>
+<span id="cb178-3"><a href="aig.html#cb178-3" tabindex="-1"></a>  <span class="at">stem =</span> frac<span class="sc">$</span>stem, <span class="at">key =</span> frac<span class="sc">$</span>key, <span class="at">distractors =</span> frac<span class="sc">$</span>distractors, <span class="at">values =</span> frac<span class="sc">$</span>values,</span>
+<span id="cb178-4"><a href="aig.html#cb178-4" tabindex="-1"></a>  <span class="at">constraints =</span> <span class="fu">c</span>(frac<span class="sc">$</span>constraints,</span>
+<span id="cb178-5"><a href="aig.html#cb178-5" tabindex="-1"></a>                  <span class="st">&quot;length(unique(c(n * num / den, n * num, n - n * num / den, n / den * (num + 1)))) == 4&quot;</span>),</span>
+<span id="cb178-6"><a href="aig.html#cb178-6" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">&quot;FRA&quot;</span>)</span>
+<span id="cb178-7"><a href="aig.html#cb178-7" tabindex="-1"></a>frac2</span>
+<span id="cb178-8"><a href="aig.html#cb178-8" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; FRA</span></span>
+<span id="cb178-9"><a href="aig.html#cb178-9" tabindex="-1"></a><span class="co">#&gt;   Stem: A class of {n} students voted. {num}/{den} of them chose soccer. How many students chose soccer?</span></span>
+<span id="cb178-10"><a href="aig.html#cb178-10" tabindex="-1"></a><span class="co">#&gt;   Key:  {n * num / den}</span></span>
+<span id="cb178-11"><a href="aig.html#cb178-11" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {n * num}  (multiplied only)</span></span>
+<span id="cb178-12"><a href="aig.html#cb178-12" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {n - n * num / den}  (rest)</span></span>
+<span id="cb178-13"><a href="aig.html#cb178-13" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {n / den * (num + 1)}  (one part too many)</span></span>
+<span id="cb178-14"><a href="aig.html#cb178-14" tabindex="-1"></a><span class="co">#&gt;   n: 12, 18, 20, ..., 36, 40</span></span>
+<span id="cb178-15"><a href="aig.html#cb178-15" tabindex="-1"></a><span class="co">#&gt;   num: 1, 2, 3</span></span>
+<span id="cb178-16"><a href="aig.html#cb178-16" tabindex="-1"></a><span class="co">#&gt;   den: 2, 3, 4, 5, 6</span></span>
+<span id="cb178-17"><a href="aig.html#cb178-17" tabindex="-1"></a><span class="co">#&gt;   Constraints: num &lt; den; n %% den == 0; length(unique(c(n * num / den, n * num, n - n * num / den, n / den * (num + 1)))) == 4 </span></span>
+<span id="cb178-18"><a href="aig.html#cb178-18" tabindex="-1"></a><span class="co">#&gt;   31 combinations of values meet the constraints; 31 give items whose options all differ.</span></span>
+<span id="cb178-19"><a href="aig.html#cb178-19" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">den =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>)</span>
+<span id="cb178-20"><a href="aig.html#cb178-20" tabindex="-1"></a>g <span class="ot">&lt;-</span> g[g<span class="sc">$</span>num <span class="sc">&lt;</span> g<span class="sc">$</span>den, ]</span>
+<span id="cb178-21"><a href="aig.html#cb178-21" tabindex="-1"></a>g<span class="sc">$</span>distinct <span class="ot">&lt;-</span> <span class="fu">with</span>(g, num <span class="sc">/</span> den <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span> <span class="sc">&amp;</span> den <span class="sc">!=</span> <span class="dv">2</span> <span class="sc">*</span> num <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb178-22"><a href="aig.html#cb178-22" tabindex="-1"></a>g[<span class="sc">!</span>g<span class="sc">$</span>distinct, ]</span>
+<span id="cb178-23"><a href="aig.html#cb178-23" tabindex="-1"></a><span class="co">#&gt;    num den distinct</span></span>
+<span id="cb178-24"><a href="aig.html#cb178-24" tabindex="-1"></a><span class="co">#&gt; 1    1   2    FALSE</span></span>
+<span id="cb178-25"><a href="aig.html#cb178-25" tabindex="-1"></a><span class="co">#&gt; 4    1   3    FALSE</span></span>
+<span id="cb178-26"><a href="aig.html#cb178-26" tabindex="-1"></a><span class="co">#&gt; 8    2   4    FALSE</span></span>
+<span id="cb178-27"><a href="aig.html#cb178-27" tabindex="-1"></a><span class="co">#&gt; 11   2   5    FALSE</span></span>
+<span id="cb178-28"><a href="aig.html#cb178-28" tabindex="-1"></a><span class="co">#&gt; 15   3   6    FALSE</span></span>
+<span id="cb178-29"><a href="aig.html#cb178-29" tabindex="-1"></a></span>
+<span id="cb178-30"><a href="aig.html#cb178-30" tabindex="-1"></a><span class="co"># 2. the numerator as a feature</span></span>
+<span id="cb178-31"><a href="aig.html#cb178-31" tabindex="-1"></a>m_num <span class="ot">&lt;-</span> <span class="fu">predict_difficulty</span>(items, <span class="fu">c</span>(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;num&quot;</span>), <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">methods =</span> <span class="st">&quot;lltm&quot;</span>)</span>
+<span id="cb178-32"><a href="aig.html#cb178-32" tabindex="-1"></a><span class="fu">tidy</span>(m_num)</span>
+<span id="cb178-33"><a href="aig.html#cb178-33" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 × 4</span></span>
+<span id="cb178-34"><a href="aig.html#cb178-34" tabindex="-1"></a><span class="co">#&gt;   method term        estimate std_error</span></span>
+<span id="cb178-35"><a href="aig.html#cb178-35" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span id="cb178-36"><a href="aig.html#cb178-36" tabindex="-1"></a><span class="co">#&gt; 1 lltm   (Intercept)   -1.01     0.194 </span></span>
+<span id="cb178-37"><a href="aig.html#cb178-37" tabindex="-1"></a><span class="co">#&gt; 2 lltm   model: AVG     0.753    0.110 </span></span>
+<span id="cb178-38"><a href="aig.html#cb178-38" tabindex="-1"></a><span class="co">#&gt; 3 lltm   model: FRA     0.292    0.109 </span></span>
+<span id="cb178-39"><a href="aig.html#cb178-39" tabindex="-1"></a><span class="co">#&gt; 4 lltm   model: SPD     0       NA     </span></span>
+<span id="cb178-40"><a href="aig.html#cb178-40" tabindex="-1"></a><span class="co">#&gt; 5 lltm   num            0.415    0.0970</span></span>
+<span id="cb178-41"><a href="aig.html#cb178-41" tabindex="-1"></a>m_num<span class="sc">$</span>accuracy</span>
+<span id="cb178-42"><a href="aig.html#cb178-42" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb178-43"><a href="aig.html#cb178-43" tabindex="-1"></a><span class="co">#&gt;   method  rmse   mae     r    r2</span></span>
+<span id="cb178-44"><a href="aig.html#cb178-44" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb178-45"><a href="aig.html#cb178-45" tabindex="-1"></a><span class="co">#&gt; 1 lltm   0.276 0.214 0.791 0.625</span></span>
+<span id="cb178-46"><a href="aig.html#cb178-46" tabindex="-1"></a><span class="fu">predict_difficulty</span>(items, <span class="st">&quot;family&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">methods =</span> <span class="st">&quot;lltm&quot;</span>)<span class="sc">$</span>accuracy</span>
+<span id="cb178-47"><a href="aig.html#cb178-47" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb178-48"><a href="aig.html#cb178-48" tabindex="-1"></a><span class="co">#&gt;   method  rmse   mae     r    r2</span></span>
+<span id="cb178-49"><a href="aig.html#cb178-49" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb178-50"><a href="aig.html#cb178-50" tabindex="-1"></a><span class="co">#&gt; 1 lltm   0.249 0.205 0.833 0.694</span></span>
+<span id="cb178-51"><a href="aig.html#cb178-51" tabindex="-1"></a></span>
+<span id="cb178-52"><a href="aig.html#cb178-52" tabindex="-1"></a><span class="co"># 3. wider values for the speed model</span></span>
+<span id="cb178-53"><a href="aig.html#cb178-53" tabindex="-1"></a>speed3 <span class="ot">&lt;-</span> <span class="fu">item_model</span>(<span class="at">stem =</span> speed<span class="sc">$</span>stem, <span class="at">key =</span> speed<span class="sc">$</span>key, <span class="at">distractors =</span> speed<span class="sc">$</span>distractors,</span>
+<span id="cb178-54"><a href="aig.html#cb178-54" tabindex="-1"></a>                     <span class="at">values =</span> <span class="fu">list</span>(<span class="at">v =</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">120</span>, <span class="dv">5</span>), <span class="at">t =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">10</span>), <span class="at">name =</span> <span class="st">&quot;SPD&quot;</span>)</span>
+<span id="cb178-55"><a href="aig.html#cb178-55" tabindex="-1"></a>speed3</span>
+<span id="cb178-56"><a href="aig.html#cb178-56" tabindex="-1"></a><span class="co">#&gt; &lt;mv_item_model&gt; SPD</span></span>
+<span id="cb178-57"><a href="aig.html#cb178-57" tabindex="-1"></a><span class="co">#&gt;   Stem: A train travels {v * t} km in {t} hours. What is its average speed?</span></span>
+<span id="cb178-58"><a href="aig.html#cb178-58" tabindex="-1"></a><span class="co">#&gt;   Key:  {v} km/h</span></span>
+<span id="cb178-59"><a href="aig.html#cb178-59" tabindex="-1"></a><span class="co">#&gt;   Distractor 1: {v * t * t} km/h  (multiplied)</span></span>
+<span id="cb178-60"><a href="aig.html#cb178-60" tabindex="-1"></a><span class="co">#&gt;   Distractor 2: {v * t - t} km/h  (subtracted)</span></span>
+<span id="cb178-61"><a href="aig.html#cb178-61" tabindex="-1"></a><span class="co">#&gt;   Distractor 3: {v * t + t} km/h  (added)</span></span>
+<span id="cb178-62"><a href="aig.html#cb178-62" tabindex="-1"></a><span class="co">#&gt;   v: 5, 10, 15, ..., 115, 120</span></span>
+<span id="cb178-63"><a href="aig.html#cb178-63" tabindex="-1"></a><span class="co">#&gt;   t: 2, 3, 4, ..., 9, 10</span></span>
+<span id="cb178-64"><a href="aig.html#cb178-64" tabindex="-1"></a><span class="co">#&gt;   216 combinations of values meet the constraints; 216 give items whose options all differ.</span></span>
+<span id="cb178-65"><a href="aig.html#cb178-65" tabindex="-1"></a></span>
+<span id="cb178-66"><a href="aig.html#cb178-66" tabindex="-1"></a><span class="co"># 4. a looser threshold</span></span>
+<span id="cb178-67"><a href="aig.html#cb178-67" tabindex="-1"></a><span class="fu">calibrate_families</span>(items, <span class="at">family =</span> <span class="st">&quot;model&quot;</span>, <span class="at">se =</span> <span class="st">&quot;b_se&quot;</span>, <span class="at">max_sd =</span> <span class="fl">0.5</span>)</span>
+<span id="cb178-68"><a href="aig.html#cb178-68" tabindex="-1"></a><span class="co">#&gt; Item families: 3 families, 36 items; SD within corrected for estimation error</span></span>
+<span id="cb178-69"><a href="aig.html#cb178-69" tabindex="-1"></a><span class="co">#&gt;  family items mean_b sd_within 95% for new item field_n isomorphic</span></span>
+<span id="cb178-70"><a href="aig.html#cb178-70" tabindex="-1"></a><span class="co">#&gt;     SPD    12  -0.25      0.19    -0.64 to 0.14     135        yes</span></span>
+<span id="cb178-71"><a href="aig.html#cb178-71" tabindex="-1"></a><span class="co">#&gt;     FRA    12   0.04      0.46    -0.89 to 0.97      23        yes</span></span>
+<span id="cb178-72"><a href="aig.html#cb178-72" tabindex="-1"></a><span class="co">#&gt;     AVG    12   0.51      0.27    -0.04 to 1.07      69        yes</span></span>
+<span id="cb178-73"><a href="aig.html#cb178-73" tabindex="-1"></a><span class="co">#&gt; field_n: Test takers a field test would need to estimate a new isomorph&#39;s b as precisely</span></span>
+<span id="cb178-74"><a href="aig.html#cb178-74" tabindex="-1"></a><span class="co">#&gt; as its family mean predicts it. Isomorphic: SD within at most 0.50.</span></span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li>The constraint that the four answers are all different leaves 31
 combinations. It rules out <span class="math inline">\(\frac{1}{2}\)</span> (also written

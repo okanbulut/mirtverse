@@ -493,9 +493,11 @@ q$standards$impact
 ```
 
 The impact table gives the share of candidates in each level, overall
-and for each language group. The workbench’s *Standard setting* tab runs
-the same rounds without code: Download the rating sheet, upload the
-panel’s ratings, and read the feedback.
+and for each language group. The [standard
+setting](https://www.okanbulut.com/mirtverse/articles/standard-setting.md)
+article covers every method in more depth. The workbench’s *Standard
+setting* tab runs the same rounds without code: Download the rating
+sheet, upload the panel’s ratings, and read the feedback.
 
 ## 9. Scoring
 

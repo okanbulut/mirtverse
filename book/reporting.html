@@ -283,7 +283,10 @@ div.csl-indent {
 <li class="chapter" data-level="12" data-path="reporting.html"><a href="reporting.html"><i class="fa fa-check"></i><b>12</b> Cut scores, reporting and communicating results</a>
 <ul>
 <li class="chapter" data-level="12.1" data-path="reporting.html"><a href="reporting.html#the-ideas-11"><i class="fa fa-check"></i><b>12.1</b> The ideas</a></li>
-<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a></li>
+<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a>
+<ul>
+<li class="chapter" data-level="12.2.1" data-path="reporting.html"><a href="reporting.html#the-same-study-with-set_standards"><i class="fa fa-check"></i><b>12.2.1</b> The same study with <code>set_standards()</code></a></li>
+</ul></li>
 <li class="chapter" data-level="12.3" data-path="reporting.html"><a href="reporting.html#example-2-telling-the-story"><i class="fa fa-check"></i><b>12.3</b> Example 2: Telling the story</a>
 <ul>
 <li class="chapter" data-level="12.3.1" data-path="reporting.html"><a href="reporting.html#a-one-page-memo"><i class="fa fa-check"></i><b>12.3.1</b> A one-page memo</a></li>
@@ -424,6 +427,8 @@ div.csl-indent {
 <ul>
 <li>describe the Angoff and Bookmark standard-setting methods and build an
 item map at a response probability of 0.67;</li>
+<li>run Bookmark and modified Angoff rounds with <code>set_standards()</code>, with the
+standard error of judgment and the Beuk check;</li>
 <li>turn a cut on the <span class="math inline">\(\theta\)</span> scale into a raw-score cut;</li>
 <li>estimate classification accuracy and consistency at a cut score;</li>
 <li>report IRT results to people who do not use R, with a written summary, a
@@ -557,63 +562,139 @@ way to describe what <em>proficient</em> means.</p>
 Figure 12.1: Item map of the ordered item booklet with the proficient cut score.
 </p>
 </div>
-<p>In a real programme, <code>item_map()</code>, <code>set_standards()</code> and <code>set_cuts()</code> in the <a href="https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8">assessment
+<div id="the-same-study-with-set_standards" class="section level3 hasAnchor" number="12.2.1">
+<h3><span class="header-section-number">12.2.1</span> The same study with <code>set_standards()</code><a href="reporting.html#the-same-study-with-set_standards" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The steps above show what happens inside a Bookmark study. In practice,
+<code>set_standards()</code> from the <a href="https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html#stage-8">assessment
 pipeline</a>
-produce the booklet or the Angoff rating sheet, turn each round of the
-panel’s judgements into cuts with the SEJ and the Beuk check, and report
-impact and classification statistics for several cuts at once. The
-workbench’s <em>Standard setting</em> tab runs the same rounds without code.</p>
+does them in one call per round. It builds the booklet, turns the bookmarks
+into cuts on both scales, and reports the spread of the panel, the standard
+error of judgment and the impact. We put the same responses through the
+pipeline’s intake and calibration first. The intake checks flag S36, the
+hardest item (3% correct), as a possible miskey. The key is right (these
+are simulated responses), so we record that decision before calibrating.</p>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="reporting.html#cb141-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">mv_pipeline</span>(<span class="st">&quot;Grade 6 science&quot;</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb141-2"><a href="reporting.html#cb141-2" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">add_responses</span>(p, resp)</span>
+<span id="cb141-3"><a href="reporting.html#cb141-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">override</span>(p, <span class="at">check =</span> <span class="st">&quot;possible_miskey&quot;</span>, <span class="at">note =</span> <span class="st">&quot;Hardest item; key checked&quot;</span>)</span>
+<span id="cb141-4"><a href="reporting.html#cb141-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">calibrate</span>(p, <span class="at">model =</span> <span class="st">&quot;2PL&quot;</span>)</span></code></pre></div>
+<p>The panelists above bookmarked the last page a just-qualified student
+should master, and the cut was the location of that page, so we ask for
+<code>bookmark_cut = "at"</code>:</p>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="reporting.html#cb142-1" tabindex="-1"></a>bm <span class="ot">&lt;-</span> <span class="fu">set_standards</span>(p, <span class="fu">data.frame</span>(<span class="at">panelist =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">page =</span> bookmarks),</span>
+<span id="cb142-2"><a href="reporting.html#cb142-2" tabindex="-1"></a>                    <span class="at">method =</span> <span class="st">&quot;bookmark&quot;</span>, <span class="at">bookmark_cut =</span> <span class="st">&quot;at&quot;</span>,</span>
+<span id="cb142-3"><a href="reporting.html#cb142-3" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Not yet&quot;</span>, <span class="st">&quot;Proficient&quot;</span>))</span>
+<span id="cb142-4"><a href="reporting.html#cb142-4" tabindex="-1"></a>bm<span class="sc">$</span>standards<span class="sc">$</span>panel[, <span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;raw&quot;</span>, <span class="st">&quot;theta&quot;</span>, <span class="st">&quot;sd_theta&quot;</span>, <span class="st">&quot;sej_theta&quot;</span>, <span class="st">&quot;sem&quot;</span>)]</span>
+<span id="cb142-5"><a href="reporting.html#cb142-5" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 6</span></span>
+<span id="cb142-6"><a href="reporting.html#cb142-6" tabindex="-1"></a><span class="co">#&gt;       n   raw theta sd_theta sej_theta   sem</span></span>
+<span id="cb142-7"><a href="reporting.html#cb142-7" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb142-8"><a href="reporting.html#cb142-8" tabindex="-1"></a><span class="co">#&gt; 1     8  24.6 0.794   0.0586    0.0260 0.351</span></span></code></pre></div>
+<p>The cut matches <code>theta_cut</code> from the hand calculation. The SEJ is well
+below half the standard error of measurement at the cut, so another panel
+of eight would probably have set a similar cut. <code>rp = 0.5</code>, or
+<code>rp_rule = "guessing"</code> for multiple-choice items, changes the response
+probability of the booklet.</p>
+<p>The same panel could have used the modified Angoff method instead.
+<code>rating_sheet()</code> makes the form: One row per panelist and item, with a
+<code>rating</code> column and a <code>pass_rate</code> column for the Beuk check. Here each
+panelist rates every item by the probability that their own idea of a
+just-qualified student answers it correctly, with some noise, and states
+the share of students they expect to pass.</p>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="reporting.html#cb143-1" tabindex="-1"></a>sheet <span class="ot">&lt;-</span> <span class="fu">rating_sheet</span>(p, <span class="at">panelists =</span> <span class="dv">8</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Not yet&quot;</span>, <span class="st">&quot;Proficient&quot;</span>))</span>
+<span id="cb143-2"><a href="reporting.html#cb143-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">612</span>)</span>
+<span id="cb143-3"><a href="reporting.html#cb143-3" tabindex="-1"></a>just_qualified <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">8</span>, theta_cut, <span class="fl">0.3</span>)</span>
+<span id="cb143-4"><a href="reporting.html#cb143-4" tabindex="-1"></a>item_p <span class="ot">&lt;-</span> <span class="cf">function</span>(theta) <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">36</span>, <span class="cf">function</span>(j)</span>
+<span id="cb143-5"><a href="reporting.html#cb143-5" tabindex="-1"></a>  <span class="fu">expected.item</span>(<span class="fu">extract.item</span>(mod, j), theta))</span>
+<span id="cb143-6"><a href="reporting.html#cb143-6" tabindex="-1"></a>ratings <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(just_qualified, item_p))</span>
+<span id="cb143-7"><a href="reporting.html#cb143-7" tabindex="-1"></a>sheet<span class="sc">$</span>rating <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(<span class="fu">round</span>(ratings <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(ratings), <span class="dv">0</span>, <span class="fl">0.1</span>), <span class="dv">2</span>), <span class="fl">0.05</span>), <span class="fl">0.95</span>)</span>
+<span id="cb143-8"><a href="reporting.html#cb143-8" tabindex="-1"></a>expected_pass <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="dv">55</span>, <span class="st">&quot;2&quot;</span> <span class="ot">=</span> <span class="dv">60</span>, <span class="st">&quot;3&quot;</span> <span class="ot">=</span> <span class="dv">50</span>, <span class="st">&quot;4&quot;</span> <span class="ot">=</span> <span class="dv">65</span>, <span class="st">&quot;5&quot;</span> <span class="ot">=</span> <span class="dv">55</span>, <span class="st">&quot;6&quot;</span> <span class="ot">=</span> <span class="dv">60</span>,</span>
+<span id="cb143-9"><a href="reporting.html#cb143-9" tabindex="-1"></a>                   <span class="st">&quot;7&quot;</span> <span class="ot">=</span> <span class="dv">50</span>, <span class="st">&quot;8&quot;</span> <span class="ot">=</span> <span class="dv">55</span>)</span>
+<span id="cb143-10"><a href="reporting.html#cb143-10" tabindex="-1"></a>ang <span class="ot">&lt;-</span> <span class="fu">set_standards</span>(p, sheet, <span class="at">method =</span> <span class="st">&quot;modified_angoff&quot;</span>,</span>
+<span id="cb143-11"><a href="reporting.html#cb143-11" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Not yet&quot;</span>, <span class="st">&quot;Proficient&quot;</span>), <span class="at">pass_rates =</span> expected_pass)</span>
+<span id="cb143-12"><a href="reporting.html#cb143-12" tabindex="-1"></a>ang<span class="sc">$</span>standards<span class="sc">$</span>panel[, <span class="fu">c</span>(<span class="st">&quot;round&quot;</span>, <span class="st">&quot;raw&quot;</span>, <span class="st">&quot;theta&quot;</span>, <span class="st">&quot;sej_raw&quot;</span>, <span class="st">&quot;sej_theta&quot;</span>)]</span>
+<span id="cb143-13"><a href="reporting.html#cb143-13" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb143-14"><a href="reporting.html#cb143-14" tabindex="-1"></a><span class="co">#&gt;   round   raw theta sej_raw sej_theta</span></span>
+<span id="cb143-15"><a href="reporting.html#cb143-15" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span id="cb143-16"><a href="reporting.html#cb143-16" tabindex="-1"></a><span class="co">#&gt; 1     1  24.6 0.801   0.783     0.115</span></span>
+<span id="cb143-17"><a href="reporting.html#cb143-17" tabindex="-1"></a>ang<span class="sc">$</span>standards<span class="sc">$</span>beuk[, <span class="fu">c</span>(<span class="st">&quot;mean_pass_rate&quot;</span>, <span class="st">&quot;pass_rate_at_cut&quot;</span>, <span class="st">&quot;beuk_raw&quot;</span>, <span class="st">&quot;beuk_pass_rate&quot;</span>)]</span>
+<span id="cb143-18"><a href="reporting.html#cb143-18" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 4</span></span>
+<span id="cb143-19"><a href="reporting.html#cb143-19" tabindex="-1"></a><span class="co">#&gt;   mean_pass_rate pass_rate_at_cut beuk_raw beuk_pass_rate</span></span>
+<span id="cb143-20"><a href="reporting.html#cb143-20" tabindex="-1"></a><span class="co">#&gt;            &lt;dbl&gt;            &lt;dbl&gt;    &lt;dbl&gt;          &lt;dbl&gt;</span></span>
+<span id="cb143-21"><a href="reporting.html#cb143-21" tabindex="-1"></a><span class="co">#&gt; 1          0.562            0.239     20.0          0.455</span></span></code></pre></div>
+<p>The panel expects about 56% of students to pass, but only 24% reach its
+cut, so the round raises a <code>pass_rate_gap</code> flag. The Beuk compromise moves
+the cut down to 20, where about 46% pass. It is reported, not adopted: The
+panel sees it before the final vote, and <code>compromise = "beuk"</code> adopts it if
+the panel agrees.</p>
+<p><code>ang$standards$feedback</code> lists the items the panel disagrees on most, for
+the discussion before round 2; calling <code>set_standards()</code> again with the new
+ratings adds round 2. Figure <a href="reporting.html#fig:beuk-check">12.2</a> shows the Beuk check:
+The panel’s average cut and expected pass rate (blue diamond), the pass rate
+the data give at every cut (black curve) and the compromise where the Beuk
+line meets the curve (red).</p>
+<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="reporting.html#cb144-1" tabindex="-1"></a><span class="fu">gg_standards</span>(ang, <span class="at">type =</span> <span class="st">&quot;beuk&quot;</span>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:beuk-check"></span>
+<img src="mirtverse-book_files/figure-html/beuk-check-1.png" alt="Beuk check of the modified Angoff cut: Pass rate at each cut, panelists' cuts and expected pass rates, and the compromise." width="90%" />
+<p class="caption">
+Figure 12.2: Beuk check of the modified Angoff cut: Pass rate at each cut, panelists’ cuts and expected pass rates, and the compromise.
+</p>
+</div>
+<p>The <a href="https://www.okanbulut.com/mirtverse/articles/standard-setting.html">standard setting
+article</a>
+walks through all four methods (Angoff, modified Angoff, Yes/No and
+Bookmark), several cuts at once, and the workbench’s <em>Standard setting</em> tab,
+which runs the same rounds without code.</p>
+</div>
 </div>
 <div id="example-2-telling-the-story" class="section level2 hasAnchor" number="12.3">
 <h2><span class="header-section-number">12.3</span> Example 2: Telling the story<a href="reporting.html#example-2-telling-the-story" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We return to the attitude scale from Chapter <a href="polytomous.html#polytomous">8</a> to show the
 reporting tools on a different kind of instrument.</p>
-<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="reporting.html#cb141-1" tabindex="-1"></a><span class="co"># Four 4-category attitude items (scored 1-4), 392 respondents.</span></span>
-<span id="cb141-2"><a href="reporting.html#cb141-2" tabindex="-1"></a>resp <span class="ot">&lt;-</span> Science</span></code></pre></div>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="reporting.html#cb145-1" tabindex="-1"></a><span class="co"># Four 4-category attitude items (scored 1-4), 392 respondents.</span></span>
+<span id="cb145-2"><a href="reporting.html#cb145-2" tabindex="-1"></a>resp <span class="ot">&lt;-</span> Science</span></code></pre></div>
 <p><code>select_model()</code> and <code>interpret()</code> give a plain-language summary that is a
 good first draft for the methods and results sections of a report:</p>
-<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="reporting.html#cb142-1" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">select_model</span>(resp, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb142-2"><a href="reporting.html#cb142-2" tabindex="-1"></a><span class="fu">interpret</span>(sel<span class="sc">$</span>best)</span>
-<span id="cb142-3"><a href="reporting.html#cb142-3" tabindex="-1"></a><span class="co">#&gt; Overview</span></span>
-<span id="cb142-4"><a href="reporting.html#cb142-4" tabindex="-1"></a><span class="co">#&gt; --------</span></span>
-<span id="cb142-5"><a href="reporting.html#cb142-5" tabindex="-1"></a><span class="co">#&gt; * A graded model with 1 dimension was fitted to 392 respondents and 4 items</span></span>
-<span id="cb142-6"><a href="reporting.html#cb142-6" tabindex="-1"></a><span class="co">#&gt;   (EM estimation). </span></span>
-<span id="cb142-7"><a href="reporting.html#cb142-7" tabindex="-1"></a><span class="co">#&gt; * The estimation converged normally. </span></span>
-<span id="cb142-8"><a href="reporting.html#cb142-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-9"><a href="reporting.html#cb142-9" tabindex="-1"></a><span class="co">#&gt; Model fit</span></span>
-<span id="cb142-10"><a href="reporting.html#cb142-10" tabindex="-1"></a><span class="co">#&gt; ---------</span></span>
-<span id="cb142-11"><a href="reporting.html#cb142-11" tabindex="-1"></a><span class="co">#&gt; * Overall model fit is poor: C2 = 19.18, df = 2, RMSEA = 0.148, CFI = 0.910,</span></span>
-<span id="cb142-12"><a href="reporting.html#cb142-12" tabindex="-1"></a><span class="co">#&gt;   SRMSR = 0.073. </span></span>
-<span id="cb142-13"><a href="reporting.html#cb142-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-14"><a href="reporting.html#cb142-14" tabindex="-1"></a><span class="co">#&gt; Reliability</span></span>
-<span id="cb142-15"><a href="reporting.html#cb142-15" tabindex="-1"></a><span class="co">#&gt; -----------</span></span>
-<span id="cb142-16"><a href="reporting.html#cb142-16" tabindex="-1"></a><span class="co">#&gt; * Marginal reliability is 0.67 (low). </span></span>
-<span id="cb142-17"><a href="reporting.html#cb142-17" tabindex="-1"></a><span class="co">#&gt; * Scores are too imprecise for decisions about individuals; consider adding</span></span>
-<span id="cb142-18"><a href="reporting.html#cb142-18" tabindex="-1"></a><span class="co">#&gt;   items or using the scores only for group-level summaries. </span></span>
-<span id="cb142-19"><a href="reporting.html#cb142-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-20"><a href="reporting.html#cb142-20" tabindex="-1"></a><span class="co">#&gt; Targeting</span></span>
-<span id="cb142-21"><a href="reporting.html#cb142-21" tabindex="-1"></a><span class="co">#&gt; ---------</span></span>
-<span id="cb142-22"><a href="reporting.html#cb142-22" tabindex="-1"></a><span class="co">#&gt; * The average item location is -0.99 and the average person score is 0.00, so</span></span>
-<span id="cb142-23"><a href="reporting.html#cb142-23" tabindex="-1"></a><span class="co">#&gt;   the test is relatively easy for this group. </span></span>
-<span id="cb142-24"><a href="reporting.html#cb142-24" tabindex="-1"></a><span class="co">#&gt; * Measurement is most precise around theta = -2.20 (information = 2.42, SE =</span></span>
-<span id="cb142-25"><a href="reporting.html#cb142-25" tabindex="-1"></a><span class="co">#&gt;   0.64). </span></span>
-<span id="cb142-26"><a href="reporting.html#cb142-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-27"><a href="reporting.html#cb142-27" tabindex="-1"></a><span class="co">#&gt; Items</span></span>
-<span id="cb142-28"><a href="reporting.html#cb142-28" tabindex="-1"></a><span class="co">#&gt; -----</span></span>
-<span id="cb142-29"><a href="reporting.html#cb142-29" tabindex="-1"></a><span class="co">#&gt; * No items were flagged for low discrimination, extreme location, or misfit. </span></span>
-<span id="cb142-30"><a href="reporting.html#cb142-30" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-31"><a href="reporting.html#cb142-31" tabindex="-1"></a><span class="co">#&gt; Local dependence</span></span>
-<span id="cb142-32"><a href="reporting.html#cb142-32" tabindex="-1"></a><span class="co">#&gt; ----------------</span></span>
-<span id="cb142-33"><a href="reporting.html#cb142-33" tabindex="-1"></a><span class="co">#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of</span></span>
-<span id="cb142-34"><a href="reporting.html#cb142-34" tabindex="-1"></a><span class="co">#&gt;   -0.19 by more than 0.2). </span></span>
-<span id="cb142-35"><a href="reporting.html#cb142-35" tabindex="-1"></a><span class="co">#&gt; * Strongest: Comfort &amp; Benefit (Q3 = 0.08). </span></span>
-<span id="cb142-36"><a href="reporting.html#cb142-36" tabindex="-1"></a><span class="co">#&gt; * Check whether these items share a stimulus, wording, or content; consider a</span></span>
-<span id="cb142-37"><a href="reporting.html#cb142-37" tabindex="-1"></a><span class="co">#&gt;   testlet or bifactor model. </span></span>
-<span id="cb142-38"><a href="reporting.html#cb142-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb142-39"><a href="reporting.html#cb142-39" tabindex="-1"></a><span class="co">#&gt; Person fit</span></span>
-<span id="cb142-40"><a href="reporting.html#cb142-40" tabindex="-1"></a><span class="co">#&gt; ----------</span></span>
-<span id="cb142-41"><a href="reporting.html#cb142-41" tabindex="-1"></a><span class="co">#&gt; * 4.8% of respondents have unusual response patterns (Zh &lt; -1.96), which is</span></span>
-<span id="cb142-42"><a href="reporting.html#cb142-42" tabindex="-1"></a><span class="co">#&gt;   within what chance alone would produce.</span></span></code></pre></div>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="reporting.html#cb146-1" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">select_model</span>(resp, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb146-2"><a href="reporting.html#cb146-2" tabindex="-1"></a><span class="fu">interpret</span>(sel<span class="sc">$</span>best)</span>
+<span id="cb146-3"><a href="reporting.html#cb146-3" tabindex="-1"></a><span class="co">#&gt; Overview</span></span>
+<span id="cb146-4"><a href="reporting.html#cb146-4" tabindex="-1"></a><span class="co">#&gt; --------</span></span>
+<span id="cb146-5"><a href="reporting.html#cb146-5" tabindex="-1"></a><span class="co">#&gt; * A graded model with 1 dimension was fitted to 392 respondents and 4 items</span></span>
+<span id="cb146-6"><a href="reporting.html#cb146-6" tabindex="-1"></a><span class="co">#&gt;   (EM estimation). </span></span>
+<span id="cb146-7"><a href="reporting.html#cb146-7" tabindex="-1"></a><span class="co">#&gt; * The estimation converged normally. </span></span>
+<span id="cb146-8"><a href="reporting.html#cb146-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-9"><a href="reporting.html#cb146-9" tabindex="-1"></a><span class="co">#&gt; Model fit</span></span>
+<span id="cb146-10"><a href="reporting.html#cb146-10" tabindex="-1"></a><span class="co">#&gt; ---------</span></span>
+<span id="cb146-11"><a href="reporting.html#cb146-11" tabindex="-1"></a><span class="co">#&gt; * Overall model fit is poor: C2 = 19.18, df = 2, RMSEA = 0.148, CFI = 0.910,</span></span>
+<span id="cb146-12"><a href="reporting.html#cb146-12" tabindex="-1"></a><span class="co">#&gt;   SRMSR = 0.073. </span></span>
+<span id="cb146-13"><a href="reporting.html#cb146-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-14"><a href="reporting.html#cb146-14" tabindex="-1"></a><span class="co">#&gt; Reliability</span></span>
+<span id="cb146-15"><a href="reporting.html#cb146-15" tabindex="-1"></a><span class="co">#&gt; -----------</span></span>
+<span id="cb146-16"><a href="reporting.html#cb146-16" tabindex="-1"></a><span class="co">#&gt; * Marginal reliability is 0.67 (low). </span></span>
+<span id="cb146-17"><a href="reporting.html#cb146-17" tabindex="-1"></a><span class="co">#&gt; * Scores are too imprecise for decisions about individuals; consider adding</span></span>
+<span id="cb146-18"><a href="reporting.html#cb146-18" tabindex="-1"></a><span class="co">#&gt;   items or using the scores only for group-level summaries. </span></span>
+<span id="cb146-19"><a href="reporting.html#cb146-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-20"><a href="reporting.html#cb146-20" tabindex="-1"></a><span class="co">#&gt; Targeting</span></span>
+<span id="cb146-21"><a href="reporting.html#cb146-21" tabindex="-1"></a><span class="co">#&gt; ---------</span></span>
+<span id="cb146-22"><a href="reporting.html#cb146-22" tabindex="-1"></a><span class="co">#&gt; * The average item location is -0.99 and the average person score is 0.00, so</span></span>
+<span id="cb146-23"><a href="reporting.html#cb146-23" tabindex="-1"></a><span class="co">#&gt;   the test is relatively easy for this group. </span></span>
+<span id="cb146-24"><a href="reporting.html#cb146-24" tabindex="-1"></a><span class="co">#&gt; * Measurement is most precise around theta = -2.20 (information = 2.42, SE =</span></span>
+<span id="cb146-25"><a href="reporting.html#cb146-25" tabindex="-1"></a><span class="co">#&gt;   0.64). </span></span>
+<span id="cb146-26"><a href="reporting.html#cb146-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-27"><a href="reporting.html#cb146-27" tabindex="-1"></a><span class="co">#&gt; Items</span></span>
+<span id="cb146-28"><a href="reporting.html#cb146-28" tabindex="-1"></a><span class="co">#&gt; -----</span></span>
+<span id="cb146-29"><a href="reporting.html#cb146-29" tabindex="-1"></a><span class="co">#&gt; * No items were flagged for low discrimination, extreme location, or misfit. </span></span>
+<span id="cb146-30"><a href="reporting.html#cb146-30" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-31"><a href="reporting.html#cb146-31" tabindex="-1"></a><span class="co">#&gt; Local dependence</span></span>
+<span id="cb146-32"><a href="reporting.html#cb146-32" tabindex="-1"></a><span class="co">#&gt; ----------------</span></span>
+<span id="cb146-33"><a href="reporting.html#cb146-33" tabindex="-1"></a><span class="co">#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of</span></span>
+<span id="cb146-34"><a href="reporting.html#cb146-34" tabindex="-1"></a><span class="co">#&gt;   -0.19 by more than 0.2). </span></span>
+<span id="cb146-35"><a href="reporting.html#cb146-35" tabindex="-1"></a><span class="co">#&gt; * Strongest: Comfort &amp; Benefit (Q3 = 0.08). </span></span>
+<span id="cb146-36"><a href="reporting.html#cb146-36" tabindex="-1"></a><span class="co">#&gt; * Check whether these items share a stimulus, wording, or content; consider a</span></span>
+<span id="cb146-37"><a href="reporting.html#cb146-37" tabindex="-1"></a><span class="co">#&gt;   testlet or bifactor model. </span></span>
+<span id="cb146-38"><a href="reporting.html#cb146-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb146-39"><a href="reporting.html#cb146-39" tabindex="-1"></a><span class="co">#&gt; Person fit</span></span>
+<span id="cb146-40"><a href="reporting.html#cb146-40" tabindex="-1"></a><span class="co">#&gt; ----------</span></span>
+<span id="cb146-41"><a href="reporting.html#cb146-41" tabindex="-1"></a><span class="co">#&gt; * 4.8% of respondents have unusual response patterns (Zh &lt; -1.96), which is</span></span>
+<span id="cb146-42"><a href="reporting.html#cb146-42" tabindex="-1"></a><span class="co">#&gt;   within what chance alone would produce.</span></span></code></pre></div>
 <p>Read it critically before you use it: It flags the poor absolute fit and the
 low precision, and a careful report says what that means for the intended
 use of the scores.</p>
@@ -623,11 +704,11 @@ into an AI assistant to draft a longer narrative. Nothing is sent anywhere.</p>
 report in one call, with the model comparison, the interpretation, tables,
 figures, a sum-score conversion table, item health cards and the code to
 reproduce it:</p>
-<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="reporting.html#cb143-1" tabindex="-1"></a><span class="fu">mv_report</span>(sel, <span class="at">file =</span> <span class="st">&quot;science-attitudes-report.html&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="reporting.html#cb147-1" tabindex="-1"></a><span class="fu">mv_report</span>(sel, <span class="at">file =</span> <span class="st">&quot;science-attitudes-report.html&quot;</span>)</span></code></pre></div>
 <p>For people who want to explore, a dashboard lets them move an ability slider,
 click through items and download tables, without R:</p>
-<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="reporting.html#cb144-1" tabindex="-1"></a><span class="fu">mv_dashboard</span>(sel<span class="sc">$</span>best, <span class="at">title =</span> <span class="st">&quot;Attitudes to science&quot;</span>)</span>
-<span id="cb144-2"><a href="reporting.html#cb144-2" tabindex="-1"></a><span class="fu">export_dashboard</span>(sel<span class="sc">$</span>best, <span class="st">&quot;science-dashboard.html&quot;</span>, <span class="at">format =</span> <span class="st">&quot;html&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="reporting.html#cb148-1" tabindex="-1"></a><span class="fu">mv_dashboard</span>(sel<span class="sc">$</span>best, <span class="at">title =</span> <span class="st">&quot;Attitudes to science&quot;</span>)</span>
+<span id="cb148-2"><a href="reporting.html#cb148-2" tabindex="-1"></a><span class="fu">export_dashboard</span>(sel<span class="sc">$</span>best, <span class="st">&quot;science-dashboard.html&quot;</span>, <span class="at">format =</span> <span class="st">&quot;html&quot;</span>)</span></code></pre></div>
 <p>See <a href="https://www.okanbulut.com/mirtverse/articles/dashboards.html">Sharing results with a
 dashboard</a> for
 the options.</p>
@@ -664,22 +745,22 @@ cut in Example 1.</li>
 <summary>
 Solutions
 </summary>
-<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="reporting.html#cb145-1" tabindex="-1"></a>cut_later <span class="ot">&lt;-</span> <span class="fu">median</span>(booklet<span class="sc">$</span>rp67[bookmarks <span class="sc">+</span> <span class="dv">1</span>])</span>
-<span id="cb145-2"><a href="reporting.html#cb145-2" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">expected.test</span>(mod, <span class="fu">matrix</span>(theta_cut)), <span class="fu">expected.test</span>(mod, <span class="fu">matrix</span>(cut_later)))</span>
-<span id="cb145-3"><a href="reporting.html#cb145-3" tabindex="-1"></a><span class="co">#&gt; [1] 24.6 24.7</span></span>
-<span id="cb145-4"><a href="reporting.html#cb145-4" tabindex="-1"></a></span>
-<span id="cb145-5"><a href="reporting.html#cb145-5" tabindex="-1"></a>rp50 <span class="ot">&lt;-</span> <span class="fu">sort</span>(booklet<span class="sc">$</span>b)</span>
-<span id="cb145-6"><a href="reporting.html#cb145-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rp67_cut =</span> theta_cut, <span class="at">rp50_cut =</span> <span class="fu">median</span>(rp50[bookmarks]))</span>
-<span id="cb145-7"><a href="reporting.html#cb145-7" tabindex="-1"></a><span class="co">#&gt; rp67_cut rp50_cut </span></span>
-<span id="cb145-8"><a href="reporting.html#cb145-8" tabindex="-1"></a><span class="co">#&gt;    0.794    0.100</span></span>
-<span id="cb145-9"><a href="reporting.html#cb145-9" tabindex="-1"></a></span>
-<span id="cb145-10"><a href="reporting.html#cb145-10" tabindex="-1"></a>adv <span class="ot">&lt;-</span> <span class="fu">median</span>(booklet<span class="sc">$</span>rp67[<span class="fu">rep</span>(<span class="dv">30</span>, <span class="dv">8</span>)])</span>
-<span id="cb145-11"><a href="reporting.html#cb145-11" tabindex="-1"></a>cats <span class="ot">&lt;-</span> <span class="fu">cut</span>(sc[, <span class="dv">1</span>], <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, theta_cut, adv, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;below&quot;</span>, <span class="st">&quot;proficient&quot;</span>, <span class="st">&quot;advanced&quot;</span>))</span>
-<span id="cb145-12"><a href="reporting.html#cb145-12" tabindex="-1"></a>p_cat <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">pnorm</span>((theta_cut <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]),</span>
-<span id="cb145-13"><a href="reporting.html#cb145-13" tabindex="-1"></a>               <span class="fu">pnorm</span>((adv <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]) <span class="sc">-</span> <span class="fu">pnorm</span>((theta_cut <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]),</span>
-<span id="cb145-14"><a href="reporting.html#cb145-14" tabindex="-1"></a>               <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>((adv <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]))</span>
-<span id="cb145-15"><a href="reporting.html#cb145-15" tabindex="-1"></a><span class="fu">mean</span>(p_cat[<span class="fu">cbind</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(p_cat)), <span class="fu">as.integer</span>(cats))])</span>
-<span id="cb145-16"><a href="reporting.html#cb145-16" tabindex="-1"></a><span class="co">#&gt; [1] 0.88</span></span></code></pre></div>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="reporting.html#cb149-1" tabindex="-1"></a>cut_later <span class="ot">&lt;-</span> <span class="fu">median</span>(booklet<span class="sc">$</span>rp67[bookmarks <span class="sc">+</span> <span class="dv">1</span>])</span>
+<span id="cb149-2"><a href="reporting.html#cb149-2" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">expected.test</span>(mod, <span class="fu">matrix</span>(theta_cut)), <span class="fu">expected.test</span>(mod, <span class="fu">matrix</span>(cut_later)))</span>
+<span id="cb149-3"><a href="reporting.html#cb149-3" tabindex="-1"></a><span class="co">#&gt; [1] 24.6 24.7</span></span>
+<span id="cb149-4"><a href="reporting.html#cb149-4" tabindex="-1"></a></span>
+<span id="cb149-5"><a href="reporting.html#cb149-5" tabindex="-1"></a>rp50 <span class="ot">&lt;-</span> <span class="fu">sort</span>(booklet<span class="sc">$</span>b)</span>
+<span id="cb149-6"><a href="reporting.html#cb149-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rp67_cut =</span> theta_cut, <span class="at">rp50_cut =</span> <span class="fu">median</span>(rp50[bookmarks]))</span>
+<span id="cb149-7"><a href="reporting.html#cb149-7" tabindex="-1"></a><span class="co">#&gt; rp67_cut rp50_cut </span></span>
+<span id="cb149-8"><a href="reporting.html#cb149-8" tabindex="-1"></a><span class="co">#&gt;    0.794    0.100</span></span>
+<span id="cb149-9"><a href="reporting.html#cb149-9" tabindex="-1"></a></span>
+<span id="cb149-10"><a href="reporting.html#cb149-10" tabindex="-1"></a>adv <span class="ot">&lt;-</span> <span class="fu">median</span>(booklet<span class="sc">$</span>rp67[<span class="fu">rep</span>(<span class="dv">30</span>, <span class="dv">8</span>)])</span>
+<span id="cb149-11"><a href="reporting.html#cb149-11" tabindex="-1"></a>cats <span class="ot">&lt;-</span> <span class="fu">cut</span>(sc[, <span class="dv">1</span>], <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, theta_cut, adv, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;below&quot;</span>, <span class="st">&quot;proficient&quot;</span>, <span class="st">&quot;advanced&quot;</span>))</span>
+<span id="cb149-12"><a href="reporting.html#cb149-12" tabindex="-1"></a>p_cat <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">pnorm</span>((theta_cut <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]),</span>
+<span id="cb149-13"><a href="reporting.html#cb149-13" tabindex="-1"></a>               <span class="fu">pnorm</span>((adv <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]) <span class="sc">-</span> <span class="fu">pnorm</span>((theta_cut <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]),</span>
+<span id="cb149-14"><a href="reporting.html#cb149-14" tabindex="-1"></a>               <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>((adv <span class="sc">-</span> sc[, <span class="dv">1</span>]) <span class="sc">/</span> sc[, <span class="dv">2</span>]))</span>
+<span id="cb149-15"><a href="reporting.html#cb149-15" tabindex="-1"></a><span class="fu">mean</span>(p_cat[<span class="fu">cbind</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(p_cat)), <span class="fu">as.integer</span>(cats))])</span>
+<span id="cb149-16"><a href="reporting.html#cb149-16" tabindex="-1"></a><span class="co">#&gt; [1] 0.88</span></span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li>Hardly at all here, because the items in that part of the booklet have
 very similar RP67 locations. Where the booklet has gaps between items, a

@@ -283,7 +283,10 @@ div.csl-indent {
 <li class="chapter" data-level="12" data-path="reporting.html"><a href="reporting.html"><i class="fa fa-check"></i><b>12</b> Cut scores, reporting and communicating results</a>
 <ul>
 <li class="chapter" data-level="12.1" data-path="reporting.html"><a href="reporting.html#the-ideas-11"><i class="fa fa-check"></i><b>12.1</b> The ideas</a></li>
-<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a></li>
+<li class="chapter" data-level="12.2" data-path="reporting.html"><a href="reporting.html#example-1-setting-a-proficiency-standard"><i class="fa fa-check"></i><b>12.2</b> Example 1: Setting a proficiency standard</a>
+<ul>
+<li class="chapter" data-level="12.2.1" data-path="reporting.html"><a href="reporting.html#the-same-study-with-set_standards"><i class="fa fa-check"></i><b>12.2.1</b> The same study with <code>set_standards()</code></a></li>
+</ul></li>
 <li class="chapter" data-level="12.3" data-path="reporting.html"><a href="reporting.html#example-2-telling-the-story"><i class="fa fa-check"></i><b>12.3</b> Example 2: Telling the story</a>
 <ul>
 <li class="chapter" data-level="12.3.1" data-path="reporting.html"><a href="reporting.html#a-one-page-memo"><i class="fa fa-check"></i><b>12.3.1</b> A one-page memo</a></li>
@@ -502,101 +505,101 @@ answer scores 0 to 3, one point per idea. We simulate 900 answers, all
 scored by one rater and half of them by a second. Students state each idea
 in many different ways, and some state an idea wrongly with much the same
 words (“Cold makes it grow faster.”), which earns no credit.</p>
-<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="auto-scoring.html#cb175-1" tabindex="-1"></a><span class="co"># Simulated short answers to the mouldy bread question, scored 0 to 3.</span></span>
-<span id="cb175-2"><a href="auto-scoring.html#cb175-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1616</span>)</span>
-<span id="cb175-3"><a href="auto-scoring.html#cb175-3" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(...) <span class="fu">sample</span>(<span class="fu">c</span>(...), <span class="dv">1</span>)</span>
-<span id="cb175-4"><a href="auto-scoring.html#cb175-4" tabindex="-1"></a>ideas <span class="ot">&lt;-</span> <span class="fu">list</span>(   <span class="co"># one function per key idea; each call writes one sentence</span></span>
-<span id="cb175-5"><a href="auto-scoring.html#cb175-5" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Mould&quot;</span>, <span class="st">&quot;Mold&quot;</span>, <span class="st">&quot;The fuzz&quot;</span>, <span class="st">&quot;The green stuff&quot;</span>, <span class="st">&quot;It&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-6"><a href="auto-scoring.html#cb175-6" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;is a fungus&quot;</span>, <span class="st">&quot;is a kind of fungus&quot;</span>, <span class="st">&quot;is a living fungus&quot;</span>,</span>
-<span id="cb175-7"><a href="auto-scoring.html#cb175-7" tabindex="-1"></a>                         <span class="st">&quot;is alive, a type of fungus&quot;</span>, <span class="st">&quot;is a living thing called a fungus&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
-<span id="cb175-8"><a href="auto-scoring.html#cb175-8" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Its spores&quot;</span>, <span class="st">&quot;Tiny spores&quot;</span>, <span class="st">&quot;Mould spores&quot;</span>, <span class="st">&quot;Spores&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-9"><a href="auto-scoring.html#cb175-9" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;are already on the bread&quot;</span>, <span class="st">&quot;float in the air&quot;</span>,</span>
-<span id="cb175-10"><a href="auto-scoring.html#cb175-10" tabindex="-1"></a>                         <span class="st">&quot;land on the bread from the air&quot;</span>, <span class="st">&quot;are everywhere in the air&quot;</span>),</span>
-<span id="cb175-11"><a href="auto-scoring.html#cb175-11" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;&quot;</span>, <span class="st">&quot; and start to grow&quot;</span>, <span class="st">&quot; and grow on it&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
-<span id="cb175-12"><a href="auto-scoring.html#cb175-12" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Warmth&quot;</span>, <span class="st">&quot;A warm kitchen&quot;</span>, <span class="st">&quot;Heat&quot;</span>, <span class="st">&quot;Being warm&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-13"><a href="auto-scoring.html#cb175-13" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;speeds up its growth&quot;</span>, <span class="st">&quot;makes it grow faster&quot;</span>, <span class="st">&quot;helps it grow quickly&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-14"><a href="auto-scoring.html#cb175-14" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;and the cold fridge slows it down&quot;</span>, <span class="st">&quot;while cold slows it&quot;</span>,</span>
-<span id="cb175-15"><a href="auto-scoring.html#cb175-15" tabindex="-1"></a>                         <span class="st">&quot;but low temperatures stop it growing fast&quot;</span>), <span class="st">&quot;.&quot;</span>))</span>
-<span id="cb175-16"><a href="auto-scoring.html#cb175-16" tabindex="-1"></a>wrong <span class="ot">&lt;-</span> <span class="fu">list</span>(   <span class="co"># the same ideas stated wrongly, with much of the same vocabulary</span></span>
-<span id="cb175-17"><a href="auto-scoring.html#cb175-17" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Mould&quot;</span>, <span class="st">&quot;Mold&quot;</span>, <span class="st">&quot;The fuzz&quot;</span>, <span class="st">&quot;It&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-18"><a href="auto-scoring.html#cb175-18" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;is not alive&quot;</span>, <span class="st">&quot;is a kind of plant&quot;</span>, <span class="st">&quot;is just dirt&quot;</span>, <span class="st">&quot;is not a living thing&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
-<span id="cb175-19"><a href="auto-scoring.html#cb175-19" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;The bread&quot;</span>, <span class="st">&quot;The flour&quot;</span>, <span class="st">&quot;Old bread&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-20"><a href="auto-scoring.html#cb175-20" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;makes the mould by itself&quot;</span>, <span class="st">&quot;turns into mould&quot;</span>, <span class="st">&quot;grows the fuzz on its own&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
-<span id="cb175-21"><a href="auto-scoring.html#cb175-21" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Cold&quot;</span>, <span class="st">&quot;The fridge&quot;</span>, <span class="st">&quot;A low temperature&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
-<span id="cb175-22"><a href="auto-scoring.html#cb175-22" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;makes it grow faster&quot;</span>, <span class="st">&quot;speeds up its growth&quot;</span>, <span class="st">&quot;helps mould grow&quot;</span>), <span class="st">&quot;.&quot;</span>))</span>
-<span id="cb175-23"><a href="auto-scoring.html#cb175-23" tabindex="-1"></a>filler <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;I think this is because of science.&quot;</span>, <span class="st">&quot;This happens a lot in my house.&quot;</span>,</span>
-<span id="cb175-24"><a href="auto-scoring.html#cb175-24" tabindex="-1"></a>            <span class="st">&quot;Bread is made of flour and water.&quot;</span>, <span class="st">&quot;It is gross when bread goes bad.&quot;</span>)</span>
-<span id="cb175-25"><a href="auto-scoring.html#cb175-25" tabindex="-1"></a>answer <span class="ot">&lt;-</span> <span class="cf">function</span>(theta) {</span>
-<span id="cb175-26"><a href="auto-scoring.html#cb175-26" tabindex="-1"></a>  has <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">3</span>) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.4</span> <span class="sc">*</span> (theta <span class="sc">-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.7</span>)))</span>
-<span id="cb175-27"><a href="auto-scoring.html#cb175-27" tabindex="-1"></a>  bad <span class="ot">&lt;-</span> <span class="sc">!</span>has <span class="sc">&amp;</span> <span class="fu">runif</span>(<span class="dv">3</span>) <span class="sc">&lt;</span> <span class="fl">0.4</span></span>
-<span id="cb175-28"><a href="auto-scoring.html#cb175-28" tabindex="-1"></a>  txt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">vapply</span>(ideas[has], <span class="cf">function</span>(f) <span class="fu">f</span>(), <span class="st">&quot;&quot;</span>), <span class="fu">vapply</span>(wrong[bad], <span class="cf">function</span>(f) <span class="fu">f</span>(), <span class="st">&quot;&quot;</span>),</span>
-<span id="cb175-29"><a href="auto-scoring.html#cb175-29" tabindex="-1"></a>           <span class="fu">sample</span>(filler, <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.4</span>)))</span>
-<span id="cb175-30"><a href="auto-scoring.html#cb175-30" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(txt)) txt <span class="ot">&lt;-</span> <span class="st">&quot;I don&#39;t know.&quot;</span></span>
-<span id="cb175-31"><a href="auto-scoring.html#cb175-31" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="fu">sample</span>(txt), <span class="at">collapse =</span> <span class="st">&quot; &quot;</span>), <span class="at">true =</span> <span class="fu">sum</span>(has))</span>
-<span id="cb175-32"><a href="auto-scoring.html#cb175-32" tabindex="-1"></a>}</span>
-<span id="cb175-33"><a href="auto-scoring.html#cb175-33" tabindex="-1"></a>ans <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">rnorm</span>(<span class="dv">900</span>), answer)</span>
-<span id="cb175-34"><a href="auto-scoring.html#cb175-34" tabindex="-1"></a>rate <span class="ot">&lt;-</span> <span class="cf">function</span>(true) <span class="fu">pmin</span>(<span class="dv">3</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">round</span>(true <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(true), <span class="dv">0</span>, <span class="fl">0.45</span>))))</span>
-<span id="cb175-35"><a href="auto-scoring.html#cb175-35" tabindex="-1"></a>bread <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">900</span>, <span class="at">response =</span> <span class="fu">vapply</span>(ans, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">&quot;&quot;</span>, <span class="st">&quot;text&quot;</span>),</span>
-<span id="cb175-36"><a href="auto-scoring.html#cb175-36" tabindex="-1"></a>                    <span class="at">true =</span> <span class="fu">vapply</span>(ans, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="dv">0</span>, <span class="st">&quot;true&quot;</span>))</span>
-<span id="cb175-37"><a href="auto-scoring.html#cb175-37" tabindex="-1"></a>bread<span class="sc">$</span>human1 <span class="ot">&lt;-</span> <span class="fu">rate</span>(bread<span class="sc">$</span>true)</span>
-<span id="cb175-38"><a href="auto-scoring.html#cb175-38" tabindex="-1"></a>bread<span class="sc">$</span>human2 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(<span class="dv">900</span>) <span class="sc">&lt;</span> <span class="fl">0.5</span>, <span class="fu">rate</span>(bread<span class="sc">$</span>true), <span class="cn">NA</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb179"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb179-1"><a href="auto-scoring.html#cb179-1" tabindex="-1"></a><span class="co"># Simulated short answers to the mouldy bread question, scored 0 to 3.</span></span>
+<span id="cb179-2"><a href="auto-scoring.html#cb179-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1616</span>)</span>
+<span id="cb179-3"><a href="auto-scoring.html#cb179-3" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(...) <span class="fu">sample</span>(<span class="fu">c</span>(...), <span class="dv">1</span>)</span>
+<span id="cb179-4"><a href="auto-scoring.html#cb179-4" tabindex="-1"></a>ideas <span class="ot">&lt;-</span> <span class="fu">list</span>(   <span class="co"># one function per key idea; each call writes one sentence</span></span>
+<span id="cb179-5"><a href="auto-scoring.html#cb179-5" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Mould&quot;</span>, <span class="st">&quot;Mold&quot;</span>, <span class="st">&quot;The fuzz&quot;</span>, <span class="st">&quot;The green stuff&quot;</span>, <span class="st">&quot;It&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-6"><a href="auto-scoring.html#cb179-6" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;is a fungus&quot;</span>, <span class="st">&quot;is a kind of fungus&quot;</span>, <span class="st">&quot;is a living fungus&quot;</span>,</span>
+<span id="cb179-7"><a href="auto-scoring.html#cb179-7" tabindex="-1"></a>                         <span class="st">&quot;is alive, a type of fungus&quot;</span>, <span class="st">&quot;is a living thing called a fungus&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
+<span id="cb179-8"><a href="auto-scoring.html#cb179-8" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Its spores&quot;</span>, <span class="st">&quot;Tiny spores&quot;</span>, <span class="st">&quot;Mould spores&quot;</span>, <span class="st">&quot;Spores&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-9"><a href="auto-scoring.html#cb179-9" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;are already on the bread&quot;</span>, <span class="st">&quot;float in the air&quot;</span>,</span>
+<span id="cb179-10"><a href="auto-scoring.html#cb179-10" tabindex="-1"></a>                         <span class="st">&quot;land on the bread from the air&quot;</span>, <span class="st">&quot;are everywhere in the air&quot;</span>),</span>
+<span id="cb179-11"><a href="auto-scoring.html#cb179-11" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;&quot;</span>, <span class="st">&quot; and start to grow&quot;</span>, <span class="st">&quot; and grow on it&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
+<span id="cb179-12"><a href="auto-scoring.html#cb179-12" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Warmth&quot;</span>, <span class="st">&quot;A warm kitchen&quot;</span>, <span class="st">&quot;Heat&quot;</span>, <span class="st">&quot;Being warm&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-13"><a href="auto-scoring.html#cb179-13" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;speeds up its growth&quot;</span>, <span class="st">&quot;makes it grow faster&quot;</span>, <span class="st">&quot;helps it grow quickly&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-14"><a href="auto-scoring.html#cb179-14" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;and the cold fridge slows it down&quot;</span>, <span class="st">&quot;while cold slows it&quot;</span>,</span>
+<span id="cb179-15"><a href="auto-scoring.html#cb179-15" tabindex="-1"></a>                         <span class="st">&quot;but low temperatures stop it growing fast&quot;</span>), <span class="st">&quot;.&quot;</span>))</span>
+<span id="cb179-16"><a href="auto-scoring.html#cb179-16" tabindex="-1"></a>wrong <span class="ot">&lt;-</span> <span class="fu">list</span>(   <span class="co"># the same ideas stated wrongly, with much of the same vocabulary</span></span>
+<span id="cb179-17"><a href="auto-scoring.html#cb179-17" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Mould&quot;</span>, <span class="st">&quot;Mold&quot;</span>, <span class="st">&quot;The fuzz&quot;</span>, <span class="st">&quot;It&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-18"><a href="auto-scoring.html#cb179-18" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;is not alive&quot;</span>, <span class="st">&quot;is a kind of plant&quot;</span>, <span class="st">&quot;is just dirt&quot;</span>, <span class="st">&quot;is not a living thing&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
+<span id="cb179-19"><a href="auto-scoring.html#cb179-19" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;The bread&quot;</span>, <span class="st">&quot;The flour&quot;</span>, <span class="st">&quot;Old bread&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-20"><a href="auto-scoring.html#cb179-20" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;makes the mould by itself&quot;</span>, <span class="st">&quot;turns into mould&quot;</span>, <span class="st">&quot;grows the fuzz on its own&quot;</span>), <span class="st">&quot;.&quot;</span>),</span>
+<span id="cb179-21"><a href="auto-scoring.html#cb179-21" tabindex="-1"></a>  <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="fu">pick</span>(<span class="st">&quot;Cold&quot;</span>, <span class="st">&quot;The fridge&quot;</span>, <span class="st">&quot;A low temperature&quot;</span>), <span class="st">&quot; &quot;</span>,</span>
+<span id="cb179-22"><a href="auto-scoring.html#cb179-22" tabindex="-1"></a>                    <span class="fu">pick</span>(<span class="st">&quot;makes it grow faster&quot;</span>, <span class="st">&quot;speeds up its growth&quot;</span>, <span class="st">&quot;helps mould grow&quot;</span>), <span class="st">&quot;.&quot;</span>))</span>
+<span id="cb179-23"><a href="auto-scoring.html#cb179-23" tabindex="-1"></a>filler <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;I think this is because of science.&quot;</span>, <span class="st">&quot;This happens a lot in my house.&quot;</span>,</span>
+<span id="cb179-24"><a href="auto-scoring.html#cb179-24" tabindex="-1"></a>            <span class="st">&quot;Bread is made of flour and water.&quot;</span>, <span class="st">&quot;It is gross when bread goes bad.&quot;</span>)</span>
+<span id="cb179-25"><a href="auto-scoring.html#cb179-25" tabindex="-1"></a>answer <span class="ot">&lt;-</span> <span class="cf">function</span>(theta) {</span>
+<span id="cb179-26"><a href="auto-scoring.html#cb179-26" tabindex="-1"></a>  has <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">3</span>) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.4</span> <span class="sc">*</span> (theta <span class="sc">-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.7</span>)))</span>
+<span id="cb179-27"><a href="auto-scoring.html#cb179-27" tabindex="-1"></a>  bad <span class="ot">&lt;-</span> <span class="sc">!</span>has <span class="sc">&amp;</span> <span class="fu">runif</span>(<span class="dv">3</span>) <span class="sc">&lt;</span> <span class="fl">0.4</span></span>
+<span id="cb179-28"><a href="auto-scoring.html#cb179-28" tabindex="-1"></a>  txt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">vapply</span>(ideas[has], <span class="cf">function</span>(f) <span class="fu">f</span>(), <span class="st">&quot;&quot;</span>), <span class="fu">vapply</span>(wrong[bad], <span class="cf">function</span>(f) <span class="fu">f</span>(), <span class="st">&quot;&quot;</span>),</span>
+<span id="cb179-29"><a href="auto-scoring.html#cb179-29" tabindex="-1"></a>           <span class="fu">sample</span>(filler, <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.4</span>)))</span>
+<span id="cb179-30"><a href="auto-scoring.html#cb179-30" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(txt)) txt <span class="ot">&lt;-</span> <span class="st">&quot;I don&#39;t know.&quot;</span></span>
+<span id="cb179-31"><a href="auto-scoring.html#cb179-31" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="fu">sample</span>(txt), <span class="at">collapse =</span> <span class="st">&quot; &quot;</span>), <span class="at">true =</span> <span class="fu">sum</span>(has))</span>
+<span id="cb179-32"><a href="auto-scoring.html#cb179-32" tabindex="-1"></a>}</span>
+<span id="cb179-33"><a href="auto-scoring.html#cb179-33" tabindex="-1"></a>ans <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">rnorm</span>(<span class="dv">900</span>), answer)</span>
+<span id="cb179-34"><a href="auto-scoring.html#cb179-34" tabindex="-1"></a>rate <span class="ot">&lt;-</span> <span class="cf">function</span>(true) <span class="fu">pmin</span>(<span class="dv">3</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">round</span>(true <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(true), <span class="dv">0</span>, <span class="fl">0.45</span>))))</span>
+<span id="cb179-35"><a href="auto-scoring.html#cb179-35" tabindex="-1"></a>bread <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">900</span>, <span class="at">response =</span> <span class="fu">vapply</span>(ans, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">&quot;&quot;</span>, <span class="st">&quot;text&quot;</span>),</span>
+<span id="cb179-36"><a href="auto-scoring.html#cb179-36" tabindex="-1"></a>                    <span class="at">true =</span> <span class="fu">vapply</span>(ans, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="dv">0</span>, <span class="st">&quot;true&quot;</span>))</span>
+<span id="cb179-37"><a href="auto-scoring.html#cb179-37" tabindex="-1"></a>bread<span class="sc">$</span>human1 <span class="ot">&lt;-</span> <span class="fu">rate</span>(bread<span class="sc">$</span>true)</span>
+<span id="cb179-38"><a href="auto-scoring.html#cb179-38" tabindex="-1"></a>bread<span class="sc">$</span>human2 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(<span class="dv">900</span>) <span class="sc">&lt;</span> <span class="fl">0.5</span>, <span class="fu">rate</span>(bread<span class="sc">$</span>true), <span class="cn">NA</span>)</span></code></pre></div>
 <p>Two raters agree well on the double-scored answers. An engine has to do at
 least this well:</p>
-<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="auto-scoring.html#cb176-1" tabindex="-1"></a><span class="fu">head</span>(bread<span class="sc">$</span>response, <span class="dv">3</span>)</span>
-<span id="cb176-2"><a href="auto-scoring.html#cb176-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;A low temperature speeds up its growth. This happens a lot in my house. The fuzz is a living fungus.&quot;   </span></span>
-<span id="cb176-3"><a href="auto-scoring.html#cb176-3" tabindex="-1"></a><span class="co">#&gt; [2] &quot;Spores float in the air and grow on it. The green stuff is a kind of fungus.&quot;                           </span></span>
-<span id="cb176-4"><a href="auto-scoring.html#cb176-4" tabindex="-1"></a><span class="co">#&gt; [3] &quot;Mold is a fungus. Being warm helps it grow quickly while cold slows it. This happens a lot in my house.&quot;</span></span>
-<span id="cb176-5"><a href="auto-scoring.html#cb176-5" tabindex="-1"></a>dbl <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(bread<span class="sc">$</span>human2)</span>
-<span id="cb176-6"><a href="auto-scoring.html#cb176-6" tabindex="-1"></a><span class="fu">agreement_report</span>(bread<span class="sc">$</span>human2[dbl], bread<span class="sc">$</span>human1[dbl])[, <span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;exact&quot;</span>, <span class="st">&quot;qwk&quot;</span>)]</span>
-<span id="cb176-7"><a href="auto-scoring.html#cb176-7" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
-<span id="cb176-8"><a href="auto-scoring.html#cb176-8" tabindex="-1"></a><span class="co">#&gt;    n exact  qwk</span></span>
-<span id="cb176-9"><a href="auto-scoring.html#cb176-9" tabindex="-1"></a><span class="co">#&gt;  458  0.66 0.81</span></span>
-<span id="cb176-10"><a href="auto-scoring.html#cb176-10" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span></code></pre></div>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="auto-scoring.html#cb180-1" tabindex="-1"></a><span class="fu">head</span>(bread<span class="sc">$</span>response, <span class="dv">3</span>)</span>
+<span id="cb180-2"><a href="auto-scoring.html#cb180-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;A low temperature speeds up its growth. This happens a lot in my house. The fuzz is a living fungus.&quot;   </span></span>
+<span id="cb180-3"><a href="auto-scoring.html#cb180-3" tabindex="-1"></a><span class="co">#&gt; [2] &quot;Spores float in the air and grow on it. The green stuff is a kind of fungus.&quot;                           </span></span>
+<span id="cb180-4"><a href="auto-scoring.html#cb180-4" tabindex="-1"></a><span class="co">#&gt; [3] &quot;Mold is a fungus. Being warm helps it grow quickly while cold slows it. This happens a lot in my house.&quot;</span></span>
+<span id="cb180-5"><a href="auto-scoring.html#cb180-5" tabindex="-1"></a>dbl <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(bread<span class="sc">$</span>human2)</span>
+<span id="cb180-6"><a href="auto-scoring.html#cb180-6" tabindex="-1"></a><span class="fu">agreement_report</span>(bread<span class="sc">$</span>human2[dbl], bread<span class="sc">$</span>human1[dbl])[, <span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;exact&quot;</span>, <span class="st">&quot;qwk&quot;</span>)]</span>
+<span id="cb180-7"><a href="auto-scoring.html#cb180-7" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
+<span id="cb180-8"><a href="auto-scoring.html#cb180-8" tabindex="-1"></a><span class="co">#&gt;    n exact  qwk</span></span>
+<span id="cb180-9"><a href="auto-scoring.html#cb180-9" tabindex="-1"></a><span class="co">#&gt;  458  0.66 0.81</span></span>
+<span id="cb180-10"><a href="auto-scoring.html#cb180-10" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span></code></pre></div>
 <p>We train the engine on the first 600 answers and keep the last 300 as a
 test set that it never sees. <code>train_scorer()</code> fits a ridge regression of the
 first human score on the words and two-word phrases of each answer, and
 chooses the amount of shrinkage by cross-validation:</p>
-<div class="sourceCode" id="cb177"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb177-1"><a href="auto-scoring.html#cb177-1" tabindex="-1"></a>train <span class="ot">&lt;-</span> bread[<span class="dv">1</span><span class="sc">:</span><span class="dv">600</span>, ]</span>
-<span id="cb177-2"><a href="auto-scoring.html#cb177-2" tabindex="-1"></a>test <span class="ot">&lt;-</span> bread[<span class="dv">601</span><span class="sc">:</span><span class="dv">900</span>, ]</span>
-<span id="cb177-3"><a href="auto-scoring.html#cb177-3" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(train, <span class="at">response =</span> <span class="st">&quot;response&quot;</span>, <span class="at">score =</span> <span class="st">&quot;human1&quot;</span>)</span>
-<span id="cb177-4"><a href="auto-scoring.html#cb177-4" tabindex="-1"></a>engine</span>
-<span id="cb177-5"><a href="auto-scoring.html#cb177-5" tabindex="-1"></a><span class="co">#&gt; &lt;mv_scorer&gt; ridge regression on words and two-word phrases</span></span>
-<span id="cb177-6"><a href="auto-scoring.html#cb177-6" tabindex="-1"></a><span class="co">#&gt;   600 responses, 366 features, lambda = 14.7, cross-validated RMSE = 0.51, QWK = 0.87</span></span>
-<span id="cb177-7"><a href="auto-scoring.html#cb177-7" tabindex="-1"></a><span class="co">#&gt; Check it with agreement_report(); use it with predict() or score_open().</span></span>
-<span id="cb177-8"><a href="auto-scoring.html#cb177-8" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">tidy</span>(engine), <span class="dv">10</span>)</span>
-<span id="cb177-9"><a href="auto-scoring.html#cb177-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 3</span></span>
-<span id="cb177-10"><a href="auto-scoring.html#cb177-10" tabindex="-1"></a><span class="co">#&gt;    by    term       weight</span></span>
-<span id="cb177-11"><a href="auto-scoring.html#cb177-11" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;</span></span>
-<span id="cb177-12"><a href="auto-scoring.html#cb177-12" tabindex="-1"></a><span class="co">#&gt;  1 all   fungus      0.451</span></span>
-<span id="cb177-13"><a href="auto-scoring.html#cb177-13" tabindex="-1"></a><span class="co">#&gt;  2 all   is a        0.294</span></span>
-<span id="cb177-14"><a href="auto-scoring.html#cb177-14" tabindex="-1"></a><span class="co">#&gt;  3 all   spores      0.226</span></span>
-<span id="cb177-15"><a href="auto-scoring.html#cb177-15" tabindex="-1"></a><span class="co">#&gt;  4 all   slows       0.207</span></span>
-<span id="cb177-16"><a href="auto-scoring.html#cb177-16" tabindex="-1"></a><span class="co">#&gt;  5 all   slows it    0.207</span></span>
-<span id="cb177-17"><a href="auto-scoring.html#cb177-17" tabindex="-1"></a><span class="co">#&gt;  6 all   the         0.197</span></span>
-<span id="cb177-18"><a href="auto-scoring.html#cb177-18" tabindex="-1"></a><span class="co">#&gt;  7 all   a fungus    0.190</span></span>
-<span id="cb177-19"><a href="auto-scoring.html#cb177-19" tabindex="-1"></a><span class="co">#&gt;  8 all   of fungus   0.172</span></span>
-<span id="cb177-20"><a href="auto-scoring.html#cb177-20" tabindex="-1"></a><span class="co">#&gt;  9 all   a           0.169</span></span>
-<span id="cb177-21"><a href="auto-scoring.html#cb177-21" tabindex="-1"></a><span class="co">#&gt; 10 all   cold slows  0.144</span></span></code></pre></div>
+<div class="sourceCode" id="cb181"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb181-1"><a href="auto-scoring.html#cb181-1" tabindex="-1"></a>train <span class="ot">&lt;-</span> bread[<span class="dv">1</span><span class="sc">:</span><span class="dv">600</span>, ]</span>
+<span id="cb181-2"><a href="auto-scoring.html#cb181-2" tabindex="-1"></a>test <span class="ot">&lt;-</span> bread[<span class="dv">601</span><span class="sc">:</span><span class="dv">900</span>, ]</span>
+<span id="cb181-3"><a href="auto-scoring.html#cb181-3" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(train, <span class="at">response =</span> <span class="st">&quot;response&quot;</span>, <span class="at">score =</span> <span class="st">&quot;human1&quot;</span>)</span>
+<span id="cb181-4"><a href="auto-scoring.html#cb181-4" tabindex="-1"></a>engine</span>
+<span id="cb181-5"><a href="auto-scoring.html#cb181-5" tabindex="-1"></a><span class="co">#&gt; &lt;mv_scorer&gt; ridge regression on words and two-word phrases</span></span>
+<span id="cb181-6"><a href="auto-scoring.html#cb181-6" tabindex="-1"></a><span class="co">#&gt;   600 responses, 366 features, lambda = 14.7, cross-validated RMSE = 0.51, QWK = 0.87</span></span>
+<span id="cb181-7"><a href="auto-scoring.html#cb181-7" tabindex="-1"></a><span class="co">#&gt; Check it with agreement_report(); use it with predict() or score_open().</span></span>
+<span id="cb181-8"><a href="auto-scoring.html#cb181-8" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">tidy</span>(engine), <span class="dv">10</span>)</span>
+<span id="cb181-9"><a href="auto-scoring.html#cb181-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 3</span></span>
+<span id="cb181-10"><a href="auto-scoring.html#cb181-10" tabindex="-1"></a><span class="co">#&gt;    by    term       weight</span></span>
+<span id="cb181-11"><a href="auto-scoring.html#cb181-11" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;</span></span>
+<span id="cb181-12"><a href="auto-scoring.html#cb181-12" tabindex="-1"></a><span class="co">#&gt;  1 all   fungus      0.451</span></span>
+<span id="cb181-13"><a href="auto-scoring.html#cb181-13" tabindex="-1"></a><span class="co">#&gt;  2 all   is a        0.294</span></span>
+<span id="cb181-14"><a href="auto-scoring.html#cb181-14" tabindex="-1"></a><span class="co">#&gt;  3 all   spores      0.226</span></span>
+<span id="cb181-15"><a href="auto-scoring.html#cb181-15" tabindex="-1"></a><span class="co">#&gt;  4 all   slows       0.207</span></span>
+<span id="cb181-16"><a href="auto-scoring.html#cb181-16" tabindex="-1"></a><span class="co">#&gt;  5 all   slows it    0.207</span></span>
+<span id="cb181-17"><a href="auto-scoring.html#cb181-17" tabindex="-1"></a><span class="co">#&gt;  6 all   the         0.197</span></span>
+<span id="cb181-18"><a href="auto-scoring.html#cb181-18" tabindex="-1"></a><span class="co">#&gt;  7 all   a fungus    0.190</span></span>
+<span id="cb181-19"><a href="auto-scoring.html#cb181-19" tabindex="-1"></a><span class="co">#&gt;  8 all   of fungus   0.172</span></span>
+<span id="cb181-20"><a href="auto-scoring.html#cb181-20" tabindex="-1"></a><span class="co">#&gt;  9 all   a           0.169</span></span>
+<span id="cb181-21"><a href="auto-scoring.html#cb181-21" tabindex="-1"></a><span class="co">#&gt; 10 all   cold slows  0.144</span></span></code></pre></div>
 <p>Among the words with the largest weights are the ones the rubric cares
 about, <em>fungus</em>, <em>spores</em> and <em>slows</em>. Nothing told the engine so; it learned
 them because raters gave points to answers that used them. But <em>is a</em> and
 <em>the</em> are near the top as well. They carry no idea; they go with longer
 answers, and longer answers tend to state more ideas. Now the test set:</p>
-<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="auto-scoring.html#cb178-1" tabindex="-1"></a>test<span class="sc">$</span>machine <span class="ot">&lt;-</span> <span class="fu">predict</span>(engine, test)</span>
-<span id="cb178-2"><a href="auto-scoring.html#cb178-2" tabindex="-1"></a><span class="fu">agreement_report</span>(test<span class="sc">$</span>machine, test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)</span>
-<span id="cb178-3"><a href="auto-scoring.html#cb178-3" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
-<span id="cb178-4"><a href="auto-scoring.html#cb178-4" tabindex="-1"></a><span class="co">#&gt;  group   n n_double mean_human mean_machine exact adjacent  qwk qwk_human corr</span></span>
-<span id="cb178-5"><a href="auto-scoring.html#cb178-5" tabindex="-1"></a><span class="co">#&gt;    All 300      162       1.66         1.67  0.77     1.00 0.88      0.81 0.88</span></span>
-<span id="cb178-6"><a href="auto-scoring.html#cb178-6" tabindex="-1"></a><span class="co">#&gt;   smd prmse verdict</span></span>
-<span id="cb178-7"><a href="auto-scoring.html#cb178-7" tabindex="-1"></a><span class="co">#&gt;  0.02  0.94   meets</span></span>
-<span id="cb178-8"><a href="auto-scoring.html#cb178-8" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span></code></pre></div>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="auto-scoring.html#cb182-1" tabindex="-1"></a>test<span class="sc">$</span>machine <span class="ot">&lt;-</span> <span class="fu">predict</span>(engine, test)</span>
+<span id="cb182-2"><a href="auto-scoring.html#cb182-2" tabindex="-1"></a><span class="fu">agreement_report</span>(test<span class="sc">$</span>machine, test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)</span>
+<span id="cb182-3"><a href="auto-scoring.html#cb182-3" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
+<span id="cb182-4"><a href="auto-scoring.html#cb182-4" tabindex="-1"></a><span class="co">#&gt;  group   n n_double mean_human mean_machine exact adjacent  qwk qwk_human corr</span></span>
+<span id="cb182-5"><a href="auto-scoring.html#cb182-5" tabindex="-1"></a><span class="co">#&gt;    All 300      162       1.66         1.67  0.77     1.00 0.88      0.81 0.88</span></span>
+<span id="cb182-6"><a href="auto-scoring.html#cb182-6" tabindex="-1"></a><span class="co">#&gt;   smd prmse verdict</span></span>
+<span id="cb182-7"><a href="auto-scoring.html#cb182-7" tabindex="-1"></a><span class="co">#&gt;  0.02  0.94   meets</span></span>
+<span id="cb182-8"><a href="auto-scoring.html#cb182-8" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span></code></pre></div>
 <p>On answers it has never seen, the engine agrees with the first rater at
 least as well as the two raters agree with each other, its scores are at
 the same level (SMD near zero), and its PRMSE is above 0.9: It predicts the
 true score better than a single rater does. On this evidence it could at least
 serve as a check scorer. Figure <a href="auto-scoring.html#fig:auto-agree">16.1</a> shows the same
 statistics as a picture.</p>
-<div class="sourceCode" id="cb179"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb179-1"><a href="auto-scoring.html#cb179-1" tabindex="-1"></a><span class="fu">autoplot</span>(<span class="fu">agreement_report</span>(test<span class="sc">$</span>machine, test<span class="sc">$</span>human1, test<span class="sc">$</span>human2))</span></code></pre></div>
+<div class="sourceCode" id="cb183"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb183-1"><a href="auto-scoring.html#cb183-1" tabindex="-1"></a><span class="fu">autoplot</span>(<span class="fu">agreement_report</span>(test<span class="sc">$</span>machine, test<span class="sc">$</span>human1, test<span class="sc">$</span>human2))</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:auto-agree"></span>
 <img src="mirtverse-book_files/figure-html/auto-agree-1.png" alt="Agreement report for the engine on the test set: QWK with the first rater (dot) next to human-human QWK (cross), and the machine-human SMD with the band of $\pm$0.10." width="90%" />
 <p class="caption">
@@ -612,21 +615,21 @@ A rater would give the first two answers below 0, because they name the
 right words but explain nothing; the third 0, because both its statements
 are wrong; and the fourth the full 3, because it states all three ideas in
 words the engine has rarely seen:</p>
-<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="auto-scoring.html#cb180-1" tabindex="-1"></a><span class="co"># Four answers with a known correct score, unlike any in the training data.</span></span>
-<span id="cb180-2"><a href="auto-scoring.html#cb180-2" tabindex="-1"></a>probe <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">response =</span> <span class="fu">c</span>(</span>
-<span id="cb180-3"><a href="auto-scoring.html#cb180-3" tabindex="-1"></a>  <span class="st">&quot;fungus spores cold warm fungus spores grow&quot;</span>,</span>
-<span id="cb180-4"><a href="auto-scoring.html#cb180-4" tabindex="-1"></a>  <span class="st">&quot;Spores spores spores. Fungus fungus fungus. Warm warm warm.&quot;</span>,</span>
-<span id="cb180-5"><a href="auto-scoring.html#cb180-5" tabindex="-1"></a>  <span class="st">&quot;The fuzz is not a living thing. Cold makes it grow faster.&quot;</span>,</span>
-<span id="cb180-6"><a href="auto-scoring.html#cb180-6" tabindex="-1"></a>  <span class="st">&quot;It is a mushroom-like organism whose seeds drift onto the loaf, and it multiplies quicker in heat than in a chilled fridge.&quot;</span>),</span>
-<span id="cb180-7"><a href="auto-scoring.html#cb180-7" tabindex="-1"></a>  <span class="at">rater =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>))</span></code></pre></div>
-<div class="sourceCode" id="cb181"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb181-1"><a href="auto-scoring.html#cb181-1" tabindex="-1"></a>probe<span class="sc">$</span>machine <span class="ot">&lt;-</span> <span class="fu">predict</span>(engine, probe)</span>
-<span id="cb181-2"><a href="auto-scoring.html#cb181-2" tabindex="-1"></a>probe<span class="sc">$</span>raw <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">predict</span>(engine, probe, <span class="at">type =</span> <span class="st">&quot;raw&quot;</span>), <span class="dv">2</span>)</span>
-<span id="cb181-3"><a href="auto-scoring.html#cb181-3" tabindex="-1"></a>probe[, <span class="fu">c</span>(<span class="st">&quot;rater&quot;</span>, <span class="st">&quot;machine&quot;</span>, <span class="st">&quot;raw&quot;</span>)]</span>
-<span id="cb181-4"><a href="auto-scoring.html#cb181-4" tabindex="-1"></a><span class="co">#&gt;   rater machine  raw</span></span>
-<span id="cb181-5"><a href="auto-scoring.html#cb181-5" tabindex="-1"></a><span class="co">#&gt; 1     0       1 1.10</span></span>
-<span id="cb181-6"><a href="auto-scoring.html#cb181-6" tabindex="-1"></a><span class="co">#&gt; 2     0       1 1.21</span></span>
-<span id="cb181-7"><a href="auto-scoring.html#cb181-7" tabindex="-1"></a><span class="co">#&gt; 3     0       0 0.34</span></span>
-<span id="cb181-8"><a href="auto-scoring.html#cb181-8" tabindex="-1"></a><span class="co">#&gt; 4     3       1 1.08</span></span></code></pre></div>
+<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="auto-scoring.html#cb184-1" tabindex="-1"></a><span class="co"># Four answers with a known correct score, unlike any in the training data.</span></span>
+<span id="cb184-2"><a href="auto-scoring.html#cb184-2" tabindex="-1"></a>probe <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">response =</span> <span class="fu">c</span>(</span>
+<span id="cb184-3"><a href="auto-scoring.html#cb184-3" tabindex="-1"></a>  <span class="st">&quot;fungus spores cold warm fungus spores grow&quot;</span>,</span>
+<span id="cb184-4"><a href="auto-scoring.html#cb184-4" tabindex="-1"></a>  <span class="st">&quot;Spores spores spores. Fungus fungus fungus. Warm warm warm.&quot;</span>,</span>
+<span id="cb184-5"><a href="auto-scoring.html#cb184-5" tabindex="-1"></a>  <span class="st">&quot;The fuzz is not a living thing. Cold makes it grow faster.&quot;</span>,</span>
+<span id="cb184-6"><a href="auto-scoring.html#cb184-6" tabindex="-1"></a>  <span class="st">&quot;It is a mushroom-like organism whose seeds drift onto the loaf, and it multiplies quicker in heat than in a chilled fridge.&quot;</span>),</span>
+<span id="cb184-7"><a href="auto-scoring.html#cb184-7" tabindex="-1"></a>  <span class="at">rater =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb185"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb185-1"><a href="auto-scoring.html#cb185-1" tabindex="-1"></a>probe<span class="sc">$</span>machine <span class="ot">&lt;-</span> <span class="fu">predict</span>(engine, probe)</span>
+<span id="cb185-2"><a href="auto-scoring.html#cb185-2" tabindex="-1"></a>probe<span class="sc">$</span>raw <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">predict</span>(engine, probe, <span class="at">type =</span> <span class="st">&quot;raw&quot;</span>), <span class="dv">2</span>)</span>
+<span id="cb185-3"><a href="auto-scoring.html#cb185-3" tabindex="-1"></a>probe[, <span class="fu">c</span>(<span class="st">&quot;rater&quot;</span>, <span class="st">&quot;machine&quot;</span>, <span class="st">&quot;raw&quot;</span>)]</span>
+<span id="cb185-4"><a href="auto-scoring.html#cb185-4" tabindex="-1"></a><span class="co">#&gt;   rater machine  raw</span></span>
+<span id="cb185-5"><a href="auto-scoring.html#cb185-5" tabindex="-1"></a><span class="co">#&gt; 1     0       1 1.10</span></span>
+<span id="cb185-6"><a href="auto-scoring.html#cb185-6" tabindex="-1"></a><span class="co">#&gt; 2     0       1 1.21</span></span>
+<span id="cb185-7"><a href="auto-scoring.html#cb185-7" tabindex="-1"></a><span class="co">#&gt; 3     0       0 0.34</span></span>
+<span id="cb185-8"><a href="auto-scoring.html#cb185-8" tabindex="-1"></a><span class="co">#&gt; 4     3       1 1.08</span></span></code></pre></div>
 <p>The engine gets the third answer right: Wrong statements like these were
 common in the training data, and it learned that <em>not alive</em> and <em>grow
 faster</em> after <em>cold</em> go with low scores. It gets the other three wrong. It
@@ -671,49 +674,49 @@ and three written answers scored 0 to 3. A trained rater reads every
 answer, a second rater half of them, and an engine all of them. The engine
 misses one of the ideas on Q2, but you would not know that from its average
 over the three items.</p>
-<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="auto-scoring.html#cb182-1" tabindex="-1"></a><span class="co"># A test with 10 multiple-choice items and three written answers (Q1 to Q3),</span></span>
-<span id="cb182-2"><a href="auto-scoring.html#cb182-2" tabindex="-1"></a><span class="co"># scored 0 to 3 by one or two raters and by an engine.</span></span>
-<span id="cb182-3"><a href="auto-scoring.html#cb182-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1617</span>)</span>
-<span id="cb182-4"><a href="auto-scoring.html#cb182-4" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">600</span></span>
-<span id="cb182-5"><a href="auto-scoring.html#cb182-5" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb182-6"><a href="auto-scoring.html#cb182-6" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">student =</span> <span class="fu">sprintf</span>(<span class="st">&quot;S%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>n),</span>
-<span id="cb182-7"><a href="auto-scoring.html#cb182-7" tabindex="-1"></a>                 <span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">10</span>), <span class="cf">function</span>(b)</span>
-<span id="cb182-8"><a href="auto-scoring.html#cb182-8" tabindex="-1"></a>                   <span class="fu">as.integer</span>(<span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.2</span> <span class="sc">*</span> (theta <span class="sc">-</span> b)))))</span>
-<span id="cb182-9"><a href="auto-scoring.html#cb182-9" tabindex="-1"></a><span class="fu">names</span>(mc)[<span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;MC%02d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
-<span id="cb182-10"><a href="auto-scoring.html#cb182-10" tabindex="-1"></a>read <span class="ot">&lt;-</span> <span class="cf">function</span>(true) <span class="fu">pmin</span>(<span class="dv">3</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, true <span class="sc">+</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="fu">length</span>(true), <span class="cn">TRUE</span>)))</span>
-<span id="cb182-11"><a href="auto-scoring.html#cb182-11" tabindex="-1"></a>written <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(j) {</span>
-<span id="cb182-12"><a href="auto-scoring.html#cb182-12" tabindex="-1"></a>  true <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="fl">0.2</span>)[j],</span>
-<span id="cb182-13"><a href="auto-scoring.html#cb182-13" tabindex="-1"></a>                         <span class="cf">function</span>(b) <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.5</span> <span class="sc">*</span> (theta <span class="sc">-</span> b))))</span>
-<span id="cb182-14"><a href="auto-scoring.html#cb182-14" tabindex="-1"></a>  machine <span class="ot">&lt;-</span> <span class="fu">read</span>(true)</span>
-<span id="cb182-15"><a href="auto-scoring.html#cb182-15" tabindex="-1"></a>  <span class="cf">if</span> (j <span class="sc">==</span> <span class="dv">2</span>) {                      <span class="co"># the engine misses an idea on Q2</span></span>
-<span id="cb182-16"><a href="auto-scoring.html#cb182-16" tabindex="-1"></a>    miss <span class="ot">&lt;-</span> machine <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.35</span></span>
-<span id="cb182-17"><a href="auto-scoring.html#cb182-17" tabindex="-1"></a>    machine[miss] <span class="ot">&lt;-</span> machine[miss] <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb182-18"><a href="auto-scoring.html#cb182-18" tabindex="-1"></a>  }</span>
-<span id="cb182-19"><a href="auto-scoring.html#cb182-19" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">student =</span> mc<span class="sc">$</span>student, <span class="at">item =</span> <span class="fu">paste0</span>(<span class="st">&quot;Q&quot;</span>, j), <span class="at">human1 =</span> <span class="fu">read</span>(true),</span>
-<span id="cb182-20"><a href="auto-scoring.html#cb182-20" tabindex="-1"></a>             <span class="at">human2 =</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span>, <span class="fu">read</span>(true), <span class="cn">NA</span>), <span class="at">machine =</span> machine)</span>
-<span id="cb182-21"><a href="auto-scoring.html#cb182-21" tabindex="-1"></a>}))</span></code></pre></div>
+<div class="sourceCode" id="cb186"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="auto-scoring.html#cb186-1" tabindex="-1"></a><span class="co"># A test with 10 multiple-choice items and three written answers (Q1 to Q3),</span></span>
+<span id="cb186-2"><a href="auto-scoring.html#cb186-2" tabindex="-1"></a><span class="co"># scored 0 to 3 by one or two raters and by an engine.</span></span>
+<span id="cb186-3"><a href="auto-scoring.html#cb186-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1617</span>)</span>
+<span id="cb186-4"><a href="auto-scoring.html#cb186-4" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">600</span></span>
+<span id="cb186-5"><a href="auto-scoring.html#cb186-5" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb186-6"><a href="auto-scoring.html#cb186-6" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">student =</span> <span class="fu">sprintf</span>(<span class="st">&quot;S%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>n),</span>
+<span id="cb186-7"><a href="auto-scoring.html#cb186-7" tabindex="-1"></a>                 <span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">10</span>), <span class="cf">function</span>(b)</span>
+<span id="cb186-8"><a href="auto-scoring.html#cb186-8" tabindex="-1"></a>                   <span class="fu">as.integer</span>(<span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.2</span> <span class="sc">*</span> (theta <span class="sc">-</span> b)))))</span>
+<span id="cb186-9"><a href="auto-scoring.html#cb186-9" tabindex="-1"></a><span class="fu">names</span>(mc)[<span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;MC%02d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
+<span id="cb186-10"><a href="auto-scoring.html#cb186-10" tabindex="-1"></a>read <span class="ot">&lt;-</span> <span class="cf">function</span>(true) <span class="fu">pmin</span>(<span class="dv">3</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, true <span class="sc">+</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="fu">length</span>(true), <span class="cn">TRUE</span>)))</span>
+<span id="cb186-11"><a href="auto-scoring.html#cb186-11" tabindex="-1"></a>written <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(j) {</span>
+<span id="cb186-12"><a href="auto-scoring.html#cb186-12" tabindex="-1"></a>  true <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="fl">0.2</span>)[j],</span>
+<span id="cb186-13"><a href="auto-scoring.html#cb186-13" tabindex="-1"></a>                         <span class="cf">function</span>(b) <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fu">plogis</span>(<span class="fl">1.5</span> <span class="sc">*</span> (theta <span class="sc">-</span> b))))</span>
+<span id="cb186-14"><a href="auto-scoring.html#cb186-14" tabindex="-1"></a>  machine <span class="ot">&lt;-</span> <span class="fu">read</span>(true)</span>
+<span id="cb186-15"><a href="auto-scoring.html#cb186-15" tabindex="-1"></a>  <span class="cf">if</span> (j <span class="sc">==</span> <span class="dv">2</span>) {                      <span class="co"># the engine misses an idea on Q2</span></span>
+<span id="cb186-16"><a href="auto-scoring.html#cb186-16" tabindex="-1"></a>    miss <span class="ot">&lt;-</span> machine <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.35</span></span>
+<span id="cb186-17"><a href="auto-scoring.html#cb186-17" tabindex="-1"></a>    machine[miss] <span class="ot">&lt;-</span> machine[miss] <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb186-18"><a href="auto-scoring.html#cb186-18" tabindex="-1"></a>  }</span>
+<span id="cb186-19"><a href="auto-scoring.html#cb186-19" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">student =</span> mc<span class="sc">$</span>student, <span class="at">item =</span> <span class="fu">paste0</span>(<span class="st">&quot;Q&quot;</span>, j), <span class="at">human1 =</span> <span class="fu">read</span>(true),</span>
+<span id="cb186-20"><a href="auto-scoring.html#cb186-20" tabindex="-1"></a>             <span class="at">human2 =</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span>, <span class="fu">read</span>(true), <span class="cn">NA</span>), <span class="at">machine =</span> machine)</span>
+<span id="cb186-21"><a href="auto-scoring.html#cb186-21" tabindex="-1"></a>}))</span></code></pre></div>
 <p>Each row of <code>written</code> is one answer with its three scores. Fit the facets
 model with a severity for each rater on each item:</p>
-<div class="sourceCode" id="cb183"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb183-1"><a href="auto-scoring.html#cb183-1" tabindex="-1"></a>fx <span class="ot">&lt;-</span> <span class="fu">rater_facets</span>(written, <span class="at">raters =</span> <span class="fu">c</span>(<span class="st">&quot;human1&quot;</span>, <span class="st">&quot;human2&quot;</span>, <span class="st">&quot;machine&quot;</span>), <span class="at">by_item =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb183-2"><a href="auto-scoring.html#cb183-2" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Rater 1&quot;</span>, <span class="st">&quot;Rater 2&quot;</span>, <span class="st">&quot;Engine&quot;</span>))</span>
-<span id="cb183-3"><a href="auto-scoring.html#cb183-3" tabindex="-1"></a>fx</span>
-<span id="cb183-4"><a href="auto-scoring.html#cb183-4" tabindex="-1"></a><span class="co">#&gt; Rater facets: 3 raters (AI: Engine), 600 persons, 3 items, severity by item</span></span>
-<span id="cb183-5"><a href="auto-scoring.html#cb183-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb183-6"><a href="auto-scoring.html#cb183-6" tabindex="-1"></a><span class="co">#&gt; Rater severity (logits; positive = harsher than the average rater):</span></span>
-<span id="cb183-7"><a href="auto-scoring.html#cb183-7" tabindex="-1"></a><span class="co">#&gt;    rater ai severity   se</span></span>
-<span id="cb183-8"><a href="auto-scoring.html#cb183-8" tabindex="-1"></a><span class="co">#&gt;  Rater 1       -0.02 0.04</span></span>
-<span id="cb183-9"><a href="auto-scoring.html#cb183-9" tabindex="-1"></a><span class="co">#&gt;  Rater 2       -0.07 0.04</span></span>
-<span id="cb183-10"><a href="auto-scoring.html#cb183-10" tabindex="-1"></a><span class="co">#&gt;   Engine AI    +0.09 0.04</span></span>
-<span id="cb183-11"><a href="auto-scoring.html#cb183-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb183-12"><a href="auto-scoring.html#cb183-12" tabindex="-1"></a><span class="co">#&gt; Flags:</span></span>
-<span id="cb183-13"><a href="auto-scoring.html#cb183-13" tabindex="-1"></a><span class="co">#&gt;   [BLOCK] rater severity, Engine, Q2: +0.44 logits, SE 0.09. Engine is</span></span>
-<span id="cb183-14"><a href="auto-scoring.html#cb183-14" tabindex="-1"></a><span class="co">#&gt;     harsher than the human raters here.</span></span></code></pre></div>
+<div class="sourceCode" id="cb187"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb187-1"><a href="auto-scoring.html#cb187-1" tabindex="-1"></a>fx <span class="ot">&lt;-</span> <span class="fu">rater_facets</span>(written, <span class="at">raters =</span> <span class="fu">c</span>(<span class="st">&quot;human1&quot;</span>, <span class="st">&quot;human2&quot;</span>, <span class="st">&quot;machine&quot;</span>), <span class="at">by_item =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb187-2"><a href="auto-scoring.html#cb187-2" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Rater 1&quot;</span>, <span class="st">&quot;Rater 2&quot;</span>, <span class="st">&quot;Engine&quot;</span>))</span>
+<span id="cb187-3"><a href="auto-scoring.html#cb187-3" tabindex="-1"></a>fx</span>
+<span id="cb187-4"><a href="auto-scoring.html#cb187-4" tabindex="-1"></a><span class="co">#&gt; Rater facets: 3 raters (AI: Engine), 600 persons, 3 items, severity by item</span></span>
+<span id="cb187-5"><a href="auto-scoring.html#cb187-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb187-6"><a href="auto-scoring.html#cb187-6" tabindex="-1"></a><span class="co">#&gt; Rater severity (logits; positive = harsher than the average rater):</span></span>
+<span id="cb187-7"><a href="auto-scoring.html#cb187-7" tabindex="-1"></a><span class="co">#&gt;    rater ai severity   se</span></span>
+<span id="cb187-8"><a href="auto-scoring.html#cb187-8" tabindex="-1"></a><span class="co">#&gt;  Rater 1       -0.02 0.04</span></span>
+<span id="cb187-9"><a href="auto-scoring.html#cb187-9" tabindex="-1"></a><span class="co">#&gt;  Rater 2       -0.07 0.04</span></span>
+<span id="cb187-10"><a href="auto-scoring.html#cb187-10" tabindex="-1"></a><span class="co">#&gt;   Engine AI    +0.09 0.04</span></span>
+<span id="cb187-11"><a href="auto-scoring.html#cb187-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb187-12"><a href="auto-scoring.html#cb187-12" tabindex="-1"></a><span class="co">#&gt; Flags:</span></span>
+<span id="cb187-13"><a href="auto-scoring.html#cb187-13" tabindex="-1"></a><span class="co">#&gt;   [BLOCK] rater severity, Engine, Q2: +0.44 logits, SE 0.09. Engine is</span></span>
+<span id="cb187-14"><a href="auto-scoring.html#cb187-14" tabindex="-1"></a><span class="co">#&gt;     harsher than the human raters here.</span></span></code></pre></div>
 <p>Overall, the engine is only 0.1 logits harsher than the average rater, well
 within the range of the two people. Item by item it is not: On Q2 it is
 about 0.4 logits harsher than the human raters, several standard errors from
 zero. Figure <a href="auto-scoring.html#fig:auto-facets">16.2</a> draws the map. The faint points in the
 rater column are the severities by item, and Q2’s engine point sits apart.</p>
-<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="auto-scoring.html#cb184-1" tabindex="-1"></a><span class="fu">gg_wright</span>(fx)</span></code></pre></div>
+<div class="sourceCode" id="cb188"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb188-1"><a href="auto-scoring.html#cb188-1" tabindex="-1"></a><span class="fu">gg_wright</span>(fx)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:auto-facets"></span>
 <img src="mirtverse-book_files/figure-html/auto-facets-1.png" alt="Wright map with a rater facet: Students (left), the thresholds of the three written answers (middle), and the severity of the two human raters and the engine (right), all on one logit scale. The faint points are each rater's severity on each item." width="90%" />
 <p class="caption">
@@ -722,30 +725,30 @@ Figure 16.2: Wright map with a rater facet: Students (left), the thresholds of t
 </div>
 <p>Now the items. Calibrate with human and with machine scores, linked through
 the multiple-choice items:</p>
-<div class="sourceCode" id="cb185"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb185-1"><a href="auto-scoring.html#cb185-1" tabindex="-1"></a>sh <span class="ot">&lt;-</span> <span class="fu">scoring_shift</span>(written, <span class="at">human =</span> <span class="st">&quot;human1&quot;</span>, <span class="at">anchors =</span> mc)</span>
-<span id="cb185-2"><a href="auto-scoring.html#cb185-2" tabindex="-1"></a>sh</span>
-<span id="cb185-3"><a href="auto-scoring.html#cb185-3" tabindex="-1"></a><span class="co">#&gt; Human vs AI scoring: 3 AI-scored items, 600 persons, linked through 10 anchor items</span></span>
-<span id="cb185-4"><a href="auto-scoring.html#cb185-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb185-5"><a href="auto-scoring.html#cb185-5" tabindex="-1"></a><span class="co">#&gt; Threshold shift (machine minus human, logits):</span></span>
-<span id="cb185-6"><a href="auto-scoring.html#cb185-6" tabindex="-1"></a><span class="co">#&gt;  item a_human a_machine mean_shift max_shift</span></span>
-<span id="cb185-7"><a href="auto-scoring.html#cb185-7" tabindex="-1"></a><span class="co">#&gt;    Q1    1.62      1.59      -0.02     +0.12</span></span>
-<span id="cb185-8"><a href="auto-scoring.html#cb185-8" tabindex="-1"></a><span class="co">#&gt;    Q2    1.47      1.51      +0.46     +0.55</span></span>
-<span id="cb185-9"><a href="auto-scoring.html#cb185-9" tabindex="-1"></a><span class="co">#&gt;    Q3    1.55      1.59      -0.11     -0.23</span></span>
-<span id="cb185-10"><a href="auto-scoring.html#cb185-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb185-11"><a href="auto-scoring.html#cb185-11" tabindex="-1"></a><span class="co">#&gt; Score impact (mean theta change):</span></span>
-<span id="cb185-12"><a href="auto-scoring.html#cb185-12" tabindex="-1"></a><span class="co">#&gt;  group   n change   smd</span></span>
-<span id="cb185-13"><a href="auto-scoring.html#cb185-13" tabindex="-1"></a><span class="co">#&gt;    All 600  -0.04 -0.04</span></span>
-<span id="cb185-14"><a href="auto-scoring.html#cb185-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb185-15"><a href="auto-scoring.html#cb185-15" tabindex="-1"></a><span class="co">#&gt; Flags:</span></span>
-<span id="cb185-16"><a href="auto-scoring.html#cb185-16" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 1: +0.55 logits (human -1.33,</span></span>
-<span id="cb185-17"><a href="auto-scoring.html#cb185-17" tabindex="-1"></a><span class="co">#&gt;     machine -0.78). This score is harder to reach when the engine</span></span>
-<span id="cb185-18"><a href="auto-scoring.html#cb185-18" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span>
-<span id="cb185-19"><a href="auto-scoring.html#cb185-19" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 2: +0.38 logits (human 0.05,</span></span>
-<span id="cb185-20"><a href="auto-scoring.html#cb185-20" tabindex="-1"></a><span class="co">#&gt;     machine 0.43). This score is harder to reach when the engine</span></span>
-<span id="cb185-21"><a href="auto-scoring.html#cb185-21" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span>
-<span id="cb185-22"><a href="auto-scoring.html#cb185-22" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 3: +0.46 logits (human 1.20,</span></span>
-<span id="cb185-23"><a href="auto-scoring.html#cb185-23" tabindex="-1"></a><span class="co">#&gt;     machine 1.66). This score is harder to reach when the engine</span></span>
-<span id="cb185-24"><a href="auto-scoring.html#cb185-24" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span></code></pre></div>
+<div class="sourceCode" id="cb189"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb189-1"><a href="auto-scoring.html#cb189-1" tabindex="-1"></a>sh <span class="ot">&lt;-</span> <span class="fu">scoring_shift</span>(written, <span class="at">human =</span> <span class="st">&quot;human1&quot;</span>, <span class="at">anchors =</span> mc)</span>
+<span id="cb189-2"><a href="auto-scoring.html#cb189-2" tabindex="-1"></a>sh</span>
+<span id="cb189-3"><a href="auto-scoring.html#cb189-3" tabindex="-1"></a><span class="co">#&gt; Human vs AI scoring: 3 AI-scored items, 600 persons, linked through 10 anchor items</span></span>
+<span id="cb189-4"><a href="auto-scoring.html#cb189-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb189-5"><a href="auto-scoring.html#cb189-5" tabindex="-1"></a><span class="co">#&gt; Threshold shift (machine minus human, logits):</span></span>
+<span id="cb189-6"><a href="auto-scoring.html#cb189-6" tabindex="-1"></a><span class="co">#&gt;  item a_human a_machine mean_shift max_shift</span></span>
+<span id="cb189-7"><a href="auto-scoring.html#cb189-7" tabindex="-1"></a><span class="co">#&gt;    Q1    1.62      1.59      -0.02     +0.12</span></span>
+<span id="cb189-8"><a href="auto-scoring.html#cb189-8" tabindex="-1"></a><span class="co">#&gt;    Q2    1.47      1.51      +0.46     +0.55</span></span>
+<span id="cb189-9"><a href="auto-scoring.html#cb189-9" tabindex="-1"></a><span class="co">#&gt;    Q3    1.55      1.59      -0.11     -0.23</span></span>
+<span id="cb189-10"><a href="auto-scoring.html#cb189-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb189-11"><a href="auto-scoring.html#cb189-11" tabindex="-1"></a><span class="co">#&gt; Score impact (mean theta change):</span></span>
+<span id="cb189-12"><a href="auto-scoring.html#cb189-12" tabindex="-1"></a><span class="co">#&gt;  group   n change   smd</span></span>
+<span id="cb189-13"><a href="auto-scoring.html#cb189-13" tabindex="-1"></a><span class="co">#&gt;    All 600  -0.04 -0.04</span></span>
+<span id="cb189-14"><a href="auto-scoring.html#cb189-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb189-15"><a href="auto-scoring.html#cb189-15" tabindex="-1"></a><span class="co">#&gt; Flags:</span></span>
+<span id="cb189-16"><a href="auto-scoring.html#cb189-16" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 1: +0.55 logits (human -1.33,</span></span>
+<span id="cb189-17"><a href="auto-scoring.html#cb189-17" tabindex="-1"></a><span class="co">#&gt;     machine -0.78). This score is harder to reach when the engine</span></span>
+<span id="cb189-18"><a href="auto-scoring.html#cb189-18" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span>
+<span id="cb189-19"><a href="auto-scoring.html#cb189-19" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 2: +0.38 logits (human 0.05,</span></span>
+<span id="cb189-20"><a href="auto-scoring.html#cb189-20" tabindex="-1"></a><span class="co">#&gt;     machine 0.43). This score is harder to reach when the engine</span></span>
+<span id="cb189-21"><a href="auto-scoring.html#cb189-21" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span>
+<span id="cb189-22"><a href="auto-scoring.html#cb189-22" tabindex="-1"></a><span class="co">#&gt;   [REVIEW] threshold shift, Q2, threshold 3: +0.46 logits (human 1.20,</span></span>
+<span id="cb189-23"><a href="auto-scoring.html#cb189-23" tabindex="-1"></a><span class="co">#&gt;     machine 1.66). This score is harder to reach when the engine</span></span>
+<span id="cb189-24"><a href="auto-scoring.html#cb189-24" tabindex="-1"></a><span class="co">#&gt;     scores: It is harsher here than human raters.</span></span></code></pre></div>
 <p>All three Q2 thresholds move up by about half a logit when the engine
 scores (Figure <a href="auto-scoring.html#fig:auto-shift">16.3</a>). A bank calibrated on machine scores
 would record Q2 as a harder item than it is, and a cut score set on it would
@@ -753,7 +756,7 @@ move with it. The students’ test scores move less, by about 0.04 SD,
 because Q2 is one item among 13. A small change in the total does not mean
 the engine is harmless: It is concentrated on one item, and in Lab 10 it is
 concentrated on one group of students.</p>
-<div class="sourceCode" id="cb186"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="auto-scoring.html#cb186-1" tabindex="-1"></a><span class="fu">gg_wright</span>(sh)</span></code></pre></div>
+<div class="sourceCode" id="cb190"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb190-1"><a href="auto-scoring.html#cb190-1" tabindex="-1"></a><span class="fu">gg_wright</span>(sh)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:auto-shift"></span>
 <img src="mirtverse-book_files/figure-html/auto-shift-1.png" alt="Wright map of human vs AI scoring: The students' scores (left) and the thresholds of each written answer (right) from human scores (circles) and machine scores (triangles). Thick lines mark thresholds that move by more than 0.3 logits." width="90%" />
 <p class="caption">
@@ -788,47 +791,47 @@ average?</li>
 <summary>
 Solutions
 </summary>
-<div class="sourceCode" id="cb187"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb187-1"><a href="auto-scoring.html#cb187-1" tabindex="-1"></a><span class="co"># 1. adding response length</span></span>
-<span id="cb187-2"><a href="auto-scoring.html#cb187-2" tabindex="-1"></a>engine_len <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(train, <span class="at">length =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb187-3"><a href="auto-scoring.html#cb187-3" tabindex="-1"></a><span class="fu">agreement_report</span>(<span class="fu">predict</span>(engine_len, test), test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)[, <span class="fu">c</span>(<span class="st">&quot;qwk&quot;</span>, <span class="st">&quot;smd&quot;</span>, <span class="st">&quot;prmse&quot;</span>)]</span>
-<span id="cb187-4"><a href="auto-scoring.html#cb187-4" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
-<span id="cb187-5"><a href="auto-scoring.html#cb187-5" tabindex="-1"></a><span class="co">#&gt;   qwk  smd prmse</span></span>
-<span id="cb187-6"><a href="auto-scoring.html#cb187-6" tabindex="-1"></a><span class="co">#&gt;  0.88 0.02  0.94</span></span>
-<span id="cb187-7"><a href="auto-scoring.html#cb187-7" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
-<span id="cb187-8"><a href="auto-scoring.html#cb187-8" tabindex="-1"></a><span class="fu">tidy</span>(engine_len)[<span class="fu">tidy</span>(engine_len)<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;(length)&quot;</span>, ]</span>
-<span id="cb187-9"><a href="auto-scoring.html#cb187-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
-<span id="cb187-10"><a href="auto-scoring.html#cb187-10" tabindex="-1"></a><span class="co">#&gt;   by    term     weight</span></span>
-<span id="cb187-11"><a href="auto-scoring.html#cb187-11" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;     &lt;dbl&gt;</span></span>
-<span id="cb187-12"><a href="auto-scoring.html#cb187-12" tabindex="-1"></a><span class="co">#&gt; 1 all   (length) 0.0781</span></span>
-<span id="cb187-13"><a href="auto-scoring.html#cb187-13" tabindex="-1"></a></span>
-<span id="cb187-14"><a href="auto-scoring.html#cb187-14" tabindex="-1"></a><span class="co"># 2. a small training set</span></span>
-<span id="cb187-15"><a href="auto-scoring.html#cb187-15" tabindex="-1"></a>engine_100 <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(bread[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, ])</span>
-<span id="cb187-16"><a href="auto-scoring.html#cb187-16" tabindex="-1"></a><span class="fu">agreement_report</span>(<span class="fu">predict</span>(engine_100, test), test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)[, <span class="fu">c</span>(<span class="st">&quot;qwk&quot;</span>, <span class="st">&quot;smd&quot;</span>, <span class="st">&quot;prmse&quot;</span>)]</span>
-<span id="cb187-17"><a href="auto-scoring.html#cb187-17" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
-<span id="cb187-18"><a href="auto-scoring.html#cb187-18" tabindex="-1"></a><span class="co">#&gt;   qwk  smd prmse</span></span>
-<span id="cb187-19"><a href="auto-scoring.html#cb187-19" tabindex="-1"></a><span class="co">#&gt;  0.78 0.05  0.79</span></span>
-<span id="cb187-20"><a href="auto-scoring.html#cb187-20" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
-<span id="cb187-21"><a href="auto-scoring.html#cb187-21" tabindex="-1"></a></span>
-<span id="cb187-22"><a href="auto-scoring.html#cb187-22" tabindex="-1"></a><span class="co"># 3. agreement with the second rater</span></span>
-<span id="cb187-23"><a href="auto-scoring.html#cb187-23" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(test<span class="sc">$</span>human2)</span>
-<span id="cb187-24"><a href="auto-scoring.html#cb187-24" tabindex="-1"></a><span class="fu">agreement_report</span>(test<span class="sc">$</span>machine[d], test<span class="sc">$</span>human2[d])[, <span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;qwk&quot;</span>)]</span>
-<span id="cb187-25"><a href="auto-scoring.html#cb187-25" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
-<span id="cb187-26"><a href="auto-scoring.html#cb187-26" tabindex="-1"></a><span class="co">#&gt;    n  qwk</span></span>
-<span id="cb187-27"><a href="auto-scoring.html#cb187-27" tabindex="-1"></a><span class="co">#&gt;  162 0.88</span></span>
-<span id="cb187-28"><a href="auto-scoring.html#cb187-28" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
-<span id="cb187-29"><a href="auto-scoring.html#cb187-29" tabindex="-1"></a></span>
-<span id="cb187-30"><a href="auto-scoring.html#cb187-30" tabindex="-1"></a><span class="co"># 5. one severity per rater</span></span>
-<span id="cb187-31"><a href="auto-scoring.html#cb187-31" tabindex="-1"></a><span class="fu">rater_facets</span>(written, <span class="at">raters =</span> <span class="fu">c</span>(<span class="st">&quot;human1&quot;</span>, <span class="st">&quot;human2&quot;</span>, <span class="st">&quot;machine&quot;</span>),</span>
-<span id="cb187-32"><a href="auto-scoring.html#cb187-32" tabindex="-1"></a>             <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Rater 1&quot;</span>, <span class="st">&quot;Rater 2&quot;</span>, <span class="st">&quot;Engine&quot;</span>))</span>
-<span id="cb187-33"><a href="auto-scoring.html#cb187-33" tabindex="-1"></a><span class="co">#&gt; Rater facets: 3 raters (AI: Engine), 600 persons, 3 items</span></span>
-<span id="cb187-34"><a href="auto-scoring.html#cb187-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb187-35"><a href="auto-scoring.html#cb187-35" tabindex="-1"></a><span class="co">#&gt; Rater severity (logits; positive = harsher than the average rater):</span></span>
-<span id="cb187-36"><a href="auto-scoring.html#cb187-36" tabindex="-1"></a><span class="co">#&gt;    rater ai severity   se</span></span>
-<span id="cb187-37"><a href="auto-scoring.html#cb187-37" tabindex="-1"></a><span class="co">#&gt;  Rater 1       -0.02 0.04</span></span>
-<span id="cb187-38"><a href="auto-scoring.html#cb187-38" tabindex="-1"></a><span class="co">#&gt;  Rater 2       -0.07 0.04</span></span>
-<span id="cb187-39"><a href="auto-scoring.html#cb187-39" tabindex="-1"></a><span class="co">#&gt;   Engine AI    +0.09 0.04</span></span>
-<span id="cb187-40"><a href="auto-scoring.html#cb187-40" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb187-41"><a href="auto-scoring.html#cb187-41" tabindex="-1"></a><span class="co">#&gt; No AI rater differs from the human raters by more than 0.3 logits.</span></span></code></pre></div>
+<div class="sourceCode" id="cb191"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb191-1"><a href="auto-scoring.html#cb191-1" tabindex="-1"></a><span class="co"># 1. adding response length</span></span>
+<span id="cb191-2"><a href="auto-scoring.html#cb191-2" tabindex="-1"></a>engine_len <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(train, <span class="at">length =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb191-3"><a href="auto-scoring.html#cb191-3" tabindex="-1"></a><span class="fu">agreement_report</span>(<span class="fu">predict</span>(engine_len, test), test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)[, <span class="fu">c</span>(<span class="st">&quot;qwk&quot;</span>, <span class="st">&quot;smd&quot;</span>, <span class="st">&quot;prmse&quot;</span>)]</span>
+<span id="cb191-4"><a href="auto-scoring.html#cb191-4" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
+<span id="cb191-5"><a href="auto-scoring.html#cb191-5" tabindex="-1"></a><span class="co">#&gt;   qwk  smd prmse</span></span>
+<span id="cb191-6"><a href="auto-scoring.html#cb191-6" tabindex="-1"></a><span class="co">#&gt;  0.88 0.02  0.94</span></span>
+<span id="cb191-7"><a href="auto-scoring.html#cb191-7" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
+<span id="cb191-8"><a href="auto-scoring.html#cb191-8" tabindex="-1"></a><span class="fu">tidy</span>(engine_len)[<span class="fu">tidy</span>(engine_len)<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;(length)&quot;</span>, ]</span>
+<span id="cb191-9"><a href="auto-scoring.html#cb191-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span id="cb191-10"><a href="auto-scoring.html#cb191-10" tabindex="-1"></a><span class="co">#&gt;   by    term     weight</span></span>
+<span id="cb191-11"><a href="auto-scoring.html#cb191-11" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;     &lt;dbl&gt;</span></span>
+<span id="cb191-12"><a href="auto-scoring.html#cb191-12" tabindex="-1"></a><span class="co">#&gt; 1 all   (length) 0.0781</span></span>
+<span id="cb191-13"><a href="auto-scoring.html#cb191-13" tabindex="-1"></a></span>
+<span id="cb191-14"><a href="auto-scoring.html#cb191-14" tabindex="-1"></a><span class="co"># 2. a small training set</span></span>
+<span id="cb191-15"><a href="auto-scoring.html#cb191-15" tabindex="-1"></a>engine_100 <span class="ot">&lt;-</span> <span class="fu">train_scorer</span>(bread[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, ])</span>
+<span id="cb191-16"><a href="auto-scoring.html#cb191-16" tabindex="-1"></a><span class="fu">agreement_report</span>(<span class="fu">predict</span>(engine_100, test), test<span class="sc">$</span>human1, test<span class="sc">$</span>human2)[, <span class="fu">c</span>(<span class="st">&quot;qwk&quot;</span>, <span class="st">&quot;smd&quot;</span>, <span class="st">&quot;prmse&quot;</span>)]</span>
+<span id="cb191-17"><a href="auto-scoring.html#cb191-17" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
+<span id="cb191-18"><a href="auto-scoring.html#cb191-18" tabindex="-1"></a><span class="co">#&gt;   qwk  smd prmse</span></span>
+<span id="cb191-19"><a href="auto-scoring.html#cb191-19" tabindex="-1"></a><span class="co">#&gt;  0.78 0.05  0.79</span></span>
+<span id="cb191-20"><a href="auto-scoring.html#cb191-20" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
+<span id="cb191-21"><a href="auto-scoring.html#cb191-21" tabindex="-1"></a></span>
+<span id="cb191-22"><a href="auto-scoring.html#cb191-22" tabindex="-1"></a><span class="co"># 3. agreement with the second rater</span></span>
+<span id="cb191-23"><a href="auto-scoring.html#cb191-23" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(test<span class="sc">$</span>human2)</span>
+<span id="cb191-24"><a href="auto-scoring.html#cb191-24" tabindex="-1"></a><span class="fu">agreement_report</span>(test<span class="sc">$</span>machine[d], test<span class="sc">$</span>human2[d])[, <span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;qwk&quot;</span>)]</span>
+<span id="cb191-25"><a href="auto-scoring.html#cb191-25" tabindex="-1"></a><span class="co">#&gt; Machine-human agreement</span></span>
+<span id="cb191-26"><a href="auto-scoring.html#cb191-26" tabindex="-1"></a><span class="co">#&gt;    n  qwk</span></span>
+<span id="cb191-27"><a href="auto-scoring.html#cb191-27" tabindex="-1"></a><span class="co">#&gt;  162 0.88</span></span>
+<span id="cb191-28"><a href="auto-scoring.html#cb191-28" tabindex="-1"></a><span class="co">#&gt; Meets: QWK &gt;= 0.7 and within 0.1 of human-human QWK; |SMD| &lt;= 0.15 overall and &lt;= 0.1 within groups (mv_rules()).</span></span>
+<span id="cb191-29"><a href="auto-scoring.html#cb191-29" tabindex="-1"></a></span>
+<span id="cb191-30"><a href="auto-scoring.html#cb191-30" tabindex="-1"></a><span class="co"># 5. one severity per rater</span></span>
+<span id="cb191-31"><a href="auto-scoring.html#cb191-31" tabindex="-1"></a><span class="fu">rater_facets</span>(written, <span class="at">raters =</span> <span class="fu">c</span>(<span class="st">&quot;human1&quot;</span>, <span class="st">&quot;human2&quot;</span>, <span class="st">&quot;machine&quot;</span>),</span>
+<span id="cb191-32"><a href="auto-scoring.html#cb191-32" tabindex="-1"></a>             <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Rater 1&quot;</span>, <span class="st">&quot;Rater 2&quot;</span>, <span class="st">&quot;Engine&quot;</span>))</span>
+<span id="cb191-33"><a href="auto-scoring.html#cb191-33" tabindex="-1"></a><span class="co">#&gt; Rater facets: 3 raters (AI: Engine), 600 persons, 3 items</span></span>
+<span id="cb191-34"><a href="auto-scoring.html#cb191-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb191-35"><a href="auto-scoring.html#cb191-35" tabindex="-1"></a><span class="co">#&gt; Rater severity (logits; positive = harsher than the average rater):</span></span>
+<span id="cb191-36"><a href="auto-scoring.html#cb191-36" tabindex="-1"></a><span class="co">#&gt;    rater ai severity   se</span></span>
+<span id="cb191-37"><a href="auto-scoring.html#cb191-37" tabindex="-1"></a><span class="co">#&gt;  Rater 1       -0.02 0.04</span></span>
+<span id="cb191-38"><a href="auto-scoring.html#cb191-38" tabindex="-1"></a><span class="co">#&gt;  Rater 2       -0.07 0.04</span></span>
+<span id="cb191-39"><a href="auto-scoring.html#cb191-39" tabindex="-1"></a><span class="co">#&gt;   Engine AI    +0.09 0.04</span></span>
+<span id="cb191-40"><a href="auto-scoring.html#cb191-40" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb191-41"><a href="auto-scoring.html#cb191-41" tabindex="-1"></a><span class="co">#&gt; No AI rater differs from the human raters by more than 0.3 logits.</span></span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li>Agreement does not change, and length gets a small weight. Here the
 words already carry the key ideas, so length adds little. In real essays
