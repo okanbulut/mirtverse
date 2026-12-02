@@ -79,7 +79,7 @@ decides.**
 ```{r}
 library(mirtverse)
 mv_llm_replay()          # answer every model request from the recordings
-list_labs()              # the ten labs; today we use 7 to 10
+list_labs()              # the twelve labs; today we use 7 to 10
 run_lab("auto-scoring")  # opens Lab 7 in the browser
 ```
 

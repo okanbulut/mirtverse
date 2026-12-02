@@ -204,3 +204,10 @@ report", so other clients get the same workflow.
   analysis script from a request, inside R.
 - [An AI assistant for your course materials](instructor-mcp.html): The
   instructor MCP server, for labs, chapters and lecture notes.
+- [Agent crews](agent-crew.html): Several language-model agents draft a
+  blueprint and write and review items, and stop at checkpoints for a
+  person. The same analysis tools are available to any ellmer chat (OpenAI,
+  Gemini, Ollama and others) with `mv_tools()`.
+- The plugin lives in its own repository,
+  [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin),
+  where you can report problems with the skills.
