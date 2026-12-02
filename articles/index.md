@@ -128,8 +128,8 @@ A short path for each kind of user.
 - [Video demos](https://www.okanbulut.com/mirtverse/articles/videos.md):
 
   Short narrated demos of mirtverse: The point-and-click workbench, the
-  AI Hub and the thesis kit, about 90 seconds each with English
-  captions.
+  AI Hub, the thesis kit and agent crews, 90 seconds to two and a half
+  minutes each.
 
 ### Teaching and learning
 

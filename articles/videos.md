@@ -1,8 +1,8 @@
 # Video demos
 
-Each demo runs about 90 seconds and has English captions. Every number
-on screen comes from a real run of the package. To watch on YouTube, use
-the links under each video.
+Each demo runs 90 seconds to two and a half minutes, with captions on
+YouTube. Every number on screen comes from a real run of the package. To
+watch on YouTube, use the links under each video.
 
 ## Workbench tour
 
@@ -45,3 +45,19 @@ Unable to execute JavaScript.
 
 [Watch on YouTube](https://youtu.be/J3us00sk34g) · [Thesis
 kit](https://www.okanbulut.com/mirtverse/articles/thesis-kit.md)
+
+## Agent crews
+
+A crew of three AI agents drafts a grade 6 fractions quiz from a
+plain-language brief: The designer drafts the blueprint, the writer
+writes and revises items, and the reviewer answers each item without the
+key. The crew stops at each checkpoint, in the console and in the
+workbench’s Agents tab, and a person approves, rejects items or stops
+the run. A live run with OpenAI models: 93 requests, about \$0.09.
+
+# An error occurred.
+
+Unable to execute JavaScript.
+
+[Watch on YouTube](https://youtu.be/4e4hS84n-cA) · [Agent
+crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.md)

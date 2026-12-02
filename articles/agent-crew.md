@@ -24,6 +24,12 @@ use a different one, so a local Ollama model can write items while
 Claude or GPT checks them, and no response data has to leave your
 computer.
 
+A two-minute demo shows a live run, from the brief to the crew log:
+
+# An error occurred.
+
+Unable to execute JavaScript.
+
 ## The roles
 
 | Agent | Stage | What it does |
