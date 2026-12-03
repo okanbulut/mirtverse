@@ -189,7 +189,10 @@ tidy.mv_dif <- function(x, ...) x$table
 #' with flagged items highlighted; `type = "curves"` overlays the expected item
 #' score curves of each group for the chosen (by default the flagged) items.
 #'
-#' @param x an `mv_dif` object from [dif()].
+#' @param x an `mv_dif` object from [dif()], or a `ctt_dif` object from
+#'   [ctt_dif()]. For `ctt_dif`, `type = "effect"` shows the ETS delta (MH)
+#'   or the change in R-squared (logistic), and `type = "curves"` the mean
+#'   item score of each group across total-score groups.
 #' @param type `"effect"` or `"curves"`.
 #' @param which.items items to draw for `type = "curves"`, by name. Defaults to
 #'   the flagged items, or the item with the largest effect if none is flagged.
@@ -209,8 +212,9 @@ tidy.mv_dif <- function(x, ...) x$table
 #' @export
 gg_dif <- function(x, type = c("effect", "curves"), which.items = NULL,
                    theta_lim = c(-4, 4)) {
-  if (!inherits(x, "mv_dif")) stop("`x` must be the result of dif().", call. = FALSE)
   type <- match.arg(type)
+  if (inherits(x, "ctt_dif")) return(gg_ctt_dif(x, type = type, which.items = which.items))
+  if (!inherits(x, "mv_dif")) stop("`x` must be the result of dif() or ctt_dif().", call. = FALSE)
   tab <- as.data.frame(x$table)
   if (type == "effect") {
     if (all(is.na(tab$esd)))

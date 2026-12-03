@@ -109,6 +109,7 @@ articles:
   contents:
   - mirtverse
   - workbench
+  - articles/ctt
   - articles/which-model
   - response-times
   - articles/mv-ask-guide
@@ -148,6 +149,33 @@ reference:
   desc: Point-and-click analysis with reproducible code.
   contents:
   - launch_workbench
+- title: Classical test theory
+  desc: >
+    Get to know the data before IRT: Descriptives, item correlations, item
+    analysis, reliability, split-half and Spearman-Brown, criterion validity
+    and DIF by Mantel-Haenszel and logistic regression.
+  contents:
+  - launch_ctt
+  - ctt_report
+  - ctt_data
+  - ctt_describe
+  - ctt_cor
+  - ctt_items
+  - ctt_reliability
+  - score_band
+  - split_half
+  - spearman_brown
+  - ctt_validity
+  - ctt_dif
+  - gg_responses
+  - gg_cormat
+  - gg_dd
+  - gg_distractors
+  - gg_splits
+  - gg_prophecy
+  - gg_validity
+  - nfc
+  - nfc_key
 - title: Scripts from plain language
   desc: Describe an analysis in words and get a complete, tested R script.
   contents:

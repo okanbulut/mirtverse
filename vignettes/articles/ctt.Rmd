@@ -1,0 +1,194 @@
+---
+title: "Classical test theory with mirtverse"
+description: >
+  Get to know a scale before IRT: Descriptives, item correlations, item
+  analysis, reliability, split-half and Spearman-Brown, criterion validity
+  and DIF, on the Need for Cognition data.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", warning = FALSE,
+                      fig.width = 7, fig.height = 4.2)
+```
+
+Classical test theory (CTT) starts from one simple idea: An observed score
+is a true score plus error, X = T + E. Everything in this article follows
+from it. Item analysis asks which items carry the true score well,
+reliability asks how much of the score's variance is true-score variance,
+and validity asks whether the true score relates to what it should.
+
+CTT is the natural first step with any new test. It needs no model fitting,
+it runs in seconds, and it catches most data problems (a wrong key, a
+reverse-worded item, an item nobody understood) before they distort an IRT
+analysis. The functions here all start with `ctt_` and take the same input,
+so one object carries you through the whole analysis.
+
+```{r}
+library(mirtverse)
+```
+
+Prefer clicking? `launch_ctt()` opens an app that walks through every step
+below, explains each idea in plain words, and shows the same code. It is a
+good first stop for students who are new to R.
+
+## The data
+
+The examples use the Need for Cognition (NFC) scale: 16 items answered on a
+7-point scale by 1,209 adults, with three criterion measures (Grass et al.,
+2019). Need for Cognition is the tendency to engage in and enjoy effortful
+thinking. Ten of the items are worded the other way round ("I only think as
+hard as I have to"), so they have to be reversed before scoring.
+`nfc_key` marks them with `-1`.
+
+`ctt_data()` collects the item columns, reverses the right items and keeps
+the criterion and group columns for later:
+
+```{r}
+x <- ctt_data(nfc, items = sprintf("nfc%02d", 1:16), reverse = nfc_key,
+              criteria = c("action_orientation", "effortful_control", "self_control"),
+              groups = "sex")
+x
+```
+
+For multiple-choice tests, give the answer key instead: `ctt_data(SAT12,
+key = ..., missing = 8)` scores the items 0/1 and keeps the raw answers for
+the distractor analysis.
+
+## Explore the answers
+
+```{r}
+ctt_describe(x)
+```
+
+A response plot shows at a glance whether people used the whole scale and
+whether some items pile up at one end:
+
+```{r, fig.height = 5}
+gg_responses(x)
+```
+
+## Do the items hang together?
+
+Items meant to measure one trait should correlate positively. For rating
+scales, polychoric correlations (tetrachoric for 0/1 items) estimate the
+correlation between the traits behind the answers. Before reversing, the
+negatively worded items show up in red:
+
+```{r, fig.height = 6}
+gg_cormat(ctt_data(nfc, items = sprintf("nfc%02d", 1:16)))
+```
+
+After reversing, every correlation is positive:
+
+```{r}
+r <- ctt_cor(x)
+interpret(r)
+```
+
+## Item analysis
+
+```{r}
+it <- ctt_items(x)
+it
+```
+
+**Difficulty** is the proportion correct for 0/1 items, and the mean on a 0
+to 1 scale for rating items. **Discrimination** is the item-rest correlation
+(`rir`): Do people who score high on the other items also score high on
+this one? Many authors flag items below .20. `uli` compares the top and
+bottom 27% of people, and `alpha_if_dropped` shows what would happen to
+alpha without the item.
+
+```{r}
+gg_dd(it)
+interpret(it)
+```
+
+## Reliability
+
+```{r}
+rel <- ctt_reliability(x)
+rel
+interpret(rel)
+```
+
+The standard error of measurement turns reliability into score points. A
+person with a total of 80 most likely has a true score in this band:
+
+```{r}
+score_band(rel, 80)
+```
+
+## Split-half reliability and the Spearman-Brown formula
+
+Split the test into two halves, correlate the half scores, and step the
+correlation up to the full length:
+
+```{r}
+split_half(x)                              # odd versus even items
+split_half(x, "random", seed = 2022)
+```
+
+Every split gives a slightly different answer. Looking at all of them shows
+why coefficient alpha, which is close to their mean, is the usual choice:
+
+```{r}
+gg_splits(split_half(x, "all", seed = 1))
+```
+
+The Spearman-Brown formula predicts what happens to reliability when the
+test gets shorter or longer. With only 8 items, and to reach .90:
+
+```{r}
+spearman_brown(0.87, k = 0.5, items = 16)
+spearman_brown(0.87, target = 0.90, items = 16)
+gg_prophecy(0.87, items = 16, target = 0.90)
+```
+
+## Criterion-related validity
+
+Does the NFC score relate to the criteria the theory predicts? With the
+criteria's reliabilities (Grass et al., 2019), the correlations can also be
+corrected for attenuation:
+
+```{r}
+v <- ctt_validity(x, rel_criteria = c(0.791, 0.817, 0.783))
+v
+gg_validity(v, "action_orientation")
+```
+
+The item validity index shows which items carry the link to a criterion:
+
+```{r, fig.height = 5}
+gg_validity(v, "action_orientation", type = "ivi")
+```
+
+## Fairness: DIF with Mantel-Haenszel and logistic regression
+
+Do women and men with the same total score answer each item the same way?
+For rating scales, logistic regression compares an ordinal model with and
+without the group:
+
+```{r}
+d <- ctt_dif(x, group = "sex", method = "logistic")
+interpret(d)
+gg_dif(d)
+```
+
+For 0/1 items, `method = "MH"` runs the Mantel-Haenszel test with the ETS
+A, B and C classes.
+
+## Next: IRT
+
+When the CTT checks look good, the same data are ready for an IRT model.
+Start with `select_model(x$items)`, or open the workbench with
+`launch_workbench(x$items)`. `ctt_report(x)` saves the whole classical
+analysis as one HTML page.
+
+## References
+
+Grass, J., Krieger, F., Paulus, P., Greiff, S., Strobel, A., & Strobel, A.
+(2019). Thinking in action: Need for Cognition predicts self-control
+together with action orientation. *PLOS ONE, 14*(8), e0220282.
+<https://doi.org/10.1371/journal.pone.0220282>. Data:
+<https://osf.io/wn8xm/>.
