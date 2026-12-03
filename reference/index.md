@@ -498,6 +498,22 @@ chapters, swap datasets and check materials before class.
 - [`preview_lab()`](https://www.okanbulut.com/mirtverse/reference/preview_lab.md)
   : Open a lab in the browser
 
+## Assignments that mark themselves
+
+Give each group its own dataset, answer every question for every group,
+and mark the answer sheets into a gradebook.
+
+- [`assignment_question()`](https://www.okanbulut.com/mirtverse/reference/assignment_question.md)
+  : Define an assignment question
+- [`assignment_data()`](https://www.okanbulut.com/mirtverse/reference/assignment_data.md)
+  : Make a dataset for each group
+- [`assignment_key()`](https://www.okanbulut.com/mirtverse/reference/assignment_key.md)
+  : Answer key for each group
+- [`assignment_sheet()`](https://www.okanbulut.com/mirtverse/reference/assignment_sheet.md)
+  : Blank answer sheet for students
+- [`assignment_mark()`](https://www.okanbulut.com/mirtverse/reference/assignment_mark.md)
+  : Mark answer sheets against each group's key
+
 ## AI assistant for instructors
 
 Connect Claude or an OpenAI assistant to your course materials.

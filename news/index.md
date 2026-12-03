@@ -2,6 +2,21 @@
 
 ## mirtverse (development version)
 
+- Assignments that mark themselves.
+  [`assignment_data()`](https://www.okanbulut.com/mirtverse/reference/assignment_data.md)
+  gives each group its own random subsample of a dataset,
+  [`assignment_question()`](https://www.okanbulut.com/mirtverse/reference/assignment_question.md)
+  defines a question (a number with a tolerance, one choice, a set of
+  answers or a written answer),
+  [`assignment_key()`](https://www.okanbulut.com/mirtverse/reference/assignment_key.md)
+  answers every question on every group’s data,
+  [`assignment_sheet()`](https://www.okanbulut.com/mirtverse/reference/assignment_sheet.md)
+  writes the blank answer sheet, and
+  [`assignment_mark()`](https://www.okanbulut.com/mirtverse/reference/assignment_mark.md)
+  marks the sheets against each group’s key, adds your marks for the
+  written answers and writes a gradebook CSV for your learning
+  management system.
+
 - New app:
   [`launch_ctt()`](https://www.okanbulut.com/mirtverse/reference/launch_ctt.md)
   opens a friendly, step-by-step classical test theory app for learners
