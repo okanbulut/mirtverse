@@ -840,6 +840,96 @@ from its training to its audit.</p>
 </div>
 </div>
 <div class="section level2">
+<h2 id="kg-module">An optional module: Knowledge graphs<a class="anchor" aria-label="anchor" href="#kg-module"></a>
+</h2>
+<p>Two more weeks show students how a map of what a test measures (the
+concepts, their prerequisites and the items that need them) becomes an
+IRT model that the data can check, and how practice logs show students
+learning over time. They follow week 12, or the AI module, in a longer
+term, or fit a second course on multidimensional IRT and cognitive
+diagnosis. Book chapters 19 and 20 are the readings.</p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th>Week</th>
+<th>Topic</th>
+<th>Lab</th>
+<th>Main data</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>17</td>
+<td>Knowledge graphs and IRT</td>
+<td>Lab 11, <code>run_lab("kg-repair")</code>; Lab 12,
+<code>run_lab("kg-draft")</code>
+</td>
+<td>
+<code>fractions</code>, <code>fractions_kg</code>,
+<code>fraction_subtraction</code>
+</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Knowledge tracing</td>
+<td></td>
+<td>
+<code>cognitive_tutor</code>, <code>fractions_logs</code>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="section level3">
+<h3 id="week-17--knowledge-graphs-and-irt">Week 17. Knowledge graphs and IRT<a class="anchor" aria-label="anchor" href="#week-17--knowledge-graphs-and-irt"></a>
+</h3>
+<p><strong>By the end of the week, students can</strong> describe a test
+as a graph of concepts, prerequisites and items, turn the graph into a
+Q-matrix and an IRT model, check the graph against the answers, and
+review a graph that a language model drafted from the item text.</p>
+<ul>
+<li>
+<strong>Key terms:</strong> <a href="glossary.html#knowledge-graph">Knowledge graph</a>, <a href="glossary.html#q-matrix">Q-matrix</a>.</li>
+<li>
+<strong>Read:</strong> Book chapter <a href="../book/knowledge-graphs.html">Knowledge graphs and IRT</a>.</li>
+<li>
+<strong>Run:</strong> <code><a href="../reference/mv_kg_build.html">mv_kg_build()</a></code>,
+<code><a href="../reference/mv_kg_check.html">mv_kg_check()</a></code>, <code><a href="../reference/gg_kg.html">gg_kg()</a></code>,
+<code><a href="../reference/mv_kg_qmatrix.html">mv_kg_qmatrix()</a></code>, <code><a href="../reference/mv_kg_model.html">mv_kg_model()</a></code>,
+<code><a href="../reference/mv_kg_fit.html">mv_kg_fit()</a></code>, <code><a href="../reference/mv_kg_extract.html">mv_kg_extract()</a></code> with
+<code><a href="../reference/mv_llm_replay.html">mv_llm_replay()</a></code>, <code><a href="../reference/mv_kg_compare.html">mv_kg_compare()</a></code>.</li>
+<li>
+<strong>Lab:</strong> Lab 11 (<code>run_lab("kg-repair")</code>,
+about 60 minutes), then Lab 12 (<code>run_lab("kg-draft")</code>, about
+60 minutes) in the same week or as homework.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="week-18--knowledge-tracing">Week 18. Knowledge tracing<a class="anchor" aria-label="anchor" href="#week-18--knowledge-tracing"></a>
+</h3>
+<p><strong>By the end of the week, students can</strong> fit Bayesian
+knowledge tracing to practice logs, compare it with a Rasch model on the
+same logs, and use the logs to check the prerequisites in a knowledge
+graph.</p>
+<ul>
+<li>
+<strong>Key terms:</strong> <a href="glossary.html#knowledge-tracing">Knowledge tracing</a>.</li>
+<li>
+<strong>Read:</strong> Book chapter <a href="../book/knowledge-tracing.html">Knowledge tracing</a>.</li>
+<li>
+<strong>Run:</strong> <code><a href="../reference/mv_kt_fit.html">mv_kt_fit()</a></code>,
+<code><a href="../reference/mv_kt_cv.html">mv_kt_cv()</a></code>, <code><a href="../reference/mv_kt_irt.html">mv_kt_irt()</a></code>,
+<code><a href="../reference/mv_kt_prereq.html">mv_kt_prereq()</a></code>, <code><a href="../reference/gg_kt.html">gg_kt()</a></code>.</li>
+<li>
+<strong>Lab:</strong> None. The chapter’s “Your turn” exercises make
+a good problem set.</li>
+</ul>
+</div>
+</div>
+<div class="section level2">
 <h2 id="assessment-ideas">Assessment ideas<a class="anchor" aria-label="anchor" href="#assessment-ideas"></a>
 </h2>
 <table class="table">
@@ -905,6 +995,9 @@ as test security and bank monitoring.</li>
 <li>
 <strong>AI in measurement:</strong> Add the <a href="#ai-module">four-week AI module</a>, or run it as a one-day
 workshop.</li>
+<li>
+<strong>Knowledge graphs:</strong> Add the <a href="#kg-module">two-week knowledge graph module</a>, on its own or
+after the AI module.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -974,10 +1067,16 @@ labs</td>
 </td>
 </tr>
 <tr class="odd">
-<td>AI in measurement module: Four chapters and four labs, with toolkit
+<td>AI in measurement module: Six chapters and four labs, with toolkit
 sections for your own data</td>
 <td>Weeks 13 to 16</td>
 <td>Available: <a href="#ai-module">AI module</a>
+</td>
+</tr>
+<tr class="even">
+<td>Knowledge graph module: Two chapters and two labs</td>
+<td>Weeks 17 and 18</td>
+<td>Available: <a href="#kg-module">Knowledge graph module</a>
 </td>
 </tr>
 </tbody>

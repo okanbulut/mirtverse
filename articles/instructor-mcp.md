@@ -27,7 +27,8 @@ yourself; the assistant picks them.
 
 | Task | Tools |
 |----|----|
-| See what is in your course | `course_overview`, `list_materials`, `read_material` |
+| See what is in your course | `course_overview`, `list_materials`, `read_material`, `list_templates` (the built-in labs, section types and book chapters) |
+| Start a course | `start_course` (the same folder as [`new_course()`](https://www.okanbulut.com/mirtverse/reference/new_course.md)) |
 | Change files | `edit_material` (part of a file), `write_material` (new or whole file), `undo_last_change` |
 | Build and change labs | `copy_lab`, `new_lab`, `lab_outline`, `add_lab_section`, `add_lab_exercise`, `add_lab_question`, `remove_lab_section`, `swap_lab_data` |
 | Chapters and notes | `copy_chapter`, `new_chapter`, `swap_chapter_data` |

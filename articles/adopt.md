@@ -11,11 +11,12 @@ laptops.
 |----|----|----|
 | Sample syllabus | A 12-week graduate syllabus with outcomes, schedule and grading, ready to edit | [Word](https://www.okanbulut.com/mirtverse/adopt/mirtverse-sample-syllabus.docx) · [PDF](https://www.okanbulut.com/mirtverse/adopt/mirtverse-sample-syllabus.pdf) |
 | Book | One chapter per week, with worked examples and exercises with solutions; also as PDF and EPUB | [Read online](https://www.okanbulut.com/mirtverse/book/index.md) |
-| Ten labs | Interactive cases with live mirt models, learning goals, timing, discussion prompts and an answer key | [Teaching labs](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md) |
+| Twelve labs | Interactive cases with live mirt models, learning goals, timing, discussion prompts and an answer key | [Teaching labs](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md) |
 | Course map | Week-by-week readings, code, labs and datasets, plus versions for 8-week, undergraduate and second courses | [Course map](https://www.okanbulut.com/mirtverse/articles/course-map.md) |
 | Instructor toolkit | Labs on your own data, editable copies of the labs and chapters, checks before class | [Toolkit](https://www.okanbulut.com/mirtverse/articles/instructor-toolkit.md) |
 | AI in measurement module | Four weeks (book chapters 13 to 18, Labs 7 to 10) or a one-day workshop | [AI Hub](https://www.okanbulut.com/mirtverse/articles/ai-hub.md) |
-| Handouts | Two-page cheat sheet, a model-choice poster and a glossary of nearly 90 terms | [Cheat sheet](https://www.okanbulut.com/mirtverse/cheatsheet/mirtverse-cheatsheet.pdf) · [Which IRT model? poster](https://www.okanbulut.com/mirtverse/which-model/which-irt-model.pdf) · [Glossary](https://www.okanbulut.com/mirtverse/articles/glossary.md) |
+| Knowledge graph module | Two weeks (book chapters 19 and 20, Labs 11 and 12) | [Course map](https://www.okanbulut.com/mirtverse/articles/course-map.html#kg-module) |
+| Handouts | Two-page cheat sheet, a model-choice poster and a glossary of more than 100 terms | [Cheat sheet](https://www.okanbulut.com/mirtverse/cheatsheet/mirtverse-cheatsheet.pdf) · [Which IRT model? poster](https://www.okanbulut.com/mirtverse/which-model/which-irt-model.pdf) · [Glossary](https://www.okanbulut.com/mirtverse/articles/glossary.md) |
 
 ## Adopt it in four steps
 

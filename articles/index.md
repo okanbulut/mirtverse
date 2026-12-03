@@ -13,8 +13,8 @@ A short path for each kind of user.
 - [Start here:
   Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.md):
 
-  A complete IRT course in a box: A free book, ten interactive labs, a
-  course map, and tools to adapt everything to your own data.
+  A complete IRT course in a box: A free book, twelve interactive labs,
+  a course map, and tools to adapt everything to your own data.
 
 - [Start here: Testing
   programs](https://www.okanbulut.com/mirtverse/articles/for-practitioners.md):
@@ -144,8 +144,8 @@ A short path for each kind of user.
   course](https://www.okanbulut.com/mirtverse/articles/adopt.md):
 
   Everything an instructor needs to teach item response theory with
-  mirtverse: A sample syllabus to edit, a free book, ten labs, and a way
-  to hear about updates.
+  mirtverse: A sample syllabus to edit, a free book, twelve labs, and a
+  way to hear about updates.
 
 - [Teaching labs for measurement
   courses](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md):

@@ -20,15 +20,17 @@ mod <- mirt(expand.table(LSAT7), 1)   # five 0/1 items, 2PL model
 
 ## A to Z index
 
-**A** [Ability](#ability) · [AIC, BIC and SABIC](#information-criteria)
-· [Anchor items](#anchor-items) · [Angoff method](#standard-setting) ·
-[Answer copying](#answer-copying) · [Attribute
-hierarchy](#attribute-hierarchy) · [Automated item generation](#aig) ·
-[Automated scoring](#automated-scoring) · [Automated test
-assembly](#automated-test-assembly) **B** [Bookmark
-method](#standard-setting) **C** [Calibration](#calibration) · [Category
-response curve](#category-response-curve) · [CFI and TLI](#cfi-tli) ·
-[Classical test theory](#classical-test-theory) · [Classification
+**A** [Ability](#ability) · [Agent psychometrics](#agent-psychometrics)
+· [AIC, BIC and SABIC](#information-criteria) · [Anchor
+items](#anchor-items) · [Angoff method](#standard-setting) · [Answer
+copying](#answer-copying) · [Attribute hierarchy](#attribute-hierarchy)
+· [Automated item generation](#aig) · [Automated
+scoring](#automated-scoring) · [Automated test
+assembly](#automated-test-assembly) **B** [Beuk
+compromise](#standard-setting) · [Bookmark method](#standard-setting)
+**C** [Calibration](#calibration) · [Category response
+curve](#category-response-curve) · [CFI and TLI](#cfi-tli) · [Classical
+test theory](#classical-test-theory) · [Classification
 accuracy](#classification-accuracy) · [Classification
 consistency](#classification-consistency) · [Computerized adaptive
 test](#computerized-adaptive-test) · [Conditional standard
@@ -41,11 +43,12 @@ size](#dif-effect-size) · [Differential item functioning](#dif) ·
 [Discrimination](#discrimination) **E** [EAP](#eap) · [EM
 algorithm](#marginal-maximum-likelihood) · [Embedding](#embedding) ·
 [Empirical item curve](#empirical-item-curve) · [Equating](#linking) ·
-[Expected score](#expected-score) · [Exposure](#exposure) **F** [Factor
-score](#person-score) · [Feature](#feature) · [Fixed
-form](#automated-test-assembly) · [Focal group](#reference-focal-group)
-**G** [Generalized partial credit model](#gpcm) · [Graded response
-model](#graded-response-model) · [Guessing](#guessing) **H** [Haebara
+[Expected score](#expected-score) · [Explanatory IRT](#explanatory-irt)
+· [Exposure](#exposure) **F** [Factor score](#person-score) ·
+[Feature](#feature) · [Fixed form](#automated-test-assembly) · [Focal
+group](#reference-focal-group) **G** [Generalized partial credit
+model](#gpcm) · [Graded response model](#graded-response-model) ·
+[Guessing](#guessing) **H** [Haebara
 method](#characteristic-curve-linking) · [Hallucination](#hallucination)
 · [Human-in-the-loop](#human-in-the-loop) **I** [Information
 criteria](#information-criteria) · [Item bank](#item-bank) · [Item
@@ -63,11 +66,12 @@ independence](#local-independence) · [Logit](#logit) · [Lower
 asymptote](#guessing) **M** [M2](#m2) · [Machine
 learning](#machine-learning) · [MAP](#map) · [Marginal maximum
 likelihood](#marginal-maximum-likelihood) · [Marginal
-reliability](#marginal-reliability) · [Maximum likelihood
-scoring](#ml-scoring) · [Mean-sigma and mean-mean](#moment-linking) ·
-[Model fit](#model-fit) · [Multidimensional IRT](#multidimensional-irt)
-· [Multistage test](#multistage-test) **N** [Non-uniform
-DIF](#uniform-nonuniform-dif) **O** [One-parameter logistic
+reliability](#marginal-reliability) · [Many-facet Rasch
+model](#many-facet-rasch) · [Maximum likelihood scoring](#ml-scoring) ·
+[Mean-sigma and mean-mean](#moment-linking) · [Model fit](#model-fit) ·
+[Modified Angoff method](#standard-setting) · [Multidimensional
+IRT](#multidimensional-irt) · [Multistage test](#multistage-test) **N**
+[Non-uniform DIF](#uniform-nonuniform-dif) **O** [One-parameter logistic
 model](#rasch-model) · [Overfitting](#cross-validation) **P** [Parallel
 forms](#parallel-forms) · [Parameter drift](#parameter-drift) · [Person
 fit](#person-fit) · [Person score](#person-score) · [Polytomous
@@ -81,10 +85,12 @@ probability](#response-probability) · [Response time
 effort](#response-time-effort) · [RMSEA](#rmsea) **S** [Slope-intercept
 form](#slope-intercept) · [Speed](#speed) · [SRMSR](#srmsr) · [Standard
 error (of a parameter)](#standard-error) · [Standard error of
+judgment](#standard-setting) · [Standard error of
 measurement](#standard-error-of-measurement) · [Standard
 setting](#standard-setting) · [Stocking-Lord
 method](#characteristic-curve-linking) · [Sum score](#sum-score) ·
-[S-X2](#s-x2) **T** [Targeting](#targeting) · [Test characteristic
+[S-X2](#s-x2) · [Synthetic respondents](#synthetic-respondents) **T**
+[Targeting](#targeting) · [Test characteristic
 curve](#test-characteristic-curve) · [Test
 information](#test-information) · [Theta](#latent-trait) ·
 [Three-parameter logistic model](#three-pl) · [Threshold](#threshold) ·
@@ -1298,6 +1304,68 @@ it does not penalize a machine for the noise in human scores.
 A Rasch model in which each item’s difficulty is a weighted sum of item
 features, such as the cognitive operations the item needs. It is the
 psychometric ancestor of predicting item difficulty from item text.
+
+### Explanatory IRT
+
+An item response model that explains responses with properties of the
+items, the persons or both, instead of giving every item and person its
+own free parameter (De Boeck & Wilson, 2004). The LLTM is the best-known
+case. Because explanatory models are generalized linear mixed models,
+they can also be fitted with general mixed-model software.
+
+**In R:** The eirm package,
+[`mixedmirt()`](https://philchalmers.github.io/mirt/reference/mixedmirt.html)
+in mirt,
+[`predict_difficulty()`](https://www.okanbulut.com/mirtverse/reference/predict_difficulty.md),
+[`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md)
+and
+[`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md).
+
+### Many-facet Rasch model
+
+A Rasch model with more than persons and items: Each further *facet*,
+most often the rater, gets its own parameter on the same scale. A
+rater’s *severity* says how many logits lower a person scores with that
+rater than with an average one. An automated scorer can be treated as
+one more rater and compared with the human raters.
+
+**In R:**
+[`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md);
+[`scoring_shift()`](https://www.okanbulut.com/mirtverse/reference/scoring_shift.md)
+shows what machine scores do to item thresholds and test scores.
+
+### Synthetic respondents
+
+Answers to a survey or test generated by a language model that is asked
+to respond as a described person would. They are only useful if they
+look like real respondents: In where they land in the real population
+(*Overlap*) and in how the items relate to each other (*Structure*), not
+only in their means.
+
+**In R:**
+[`simulate_llm_respondents()`](https://www.okanbulut.com/mirtverse/reference/simulate_llm_respondents.md),
+[`compare_synthetic()`](https://www.okanbulut.com/mirtverse/reference/compare_synthetic.md),
+[`synthetic_coverage()`](https://www.okanbulut.com/mirtverse/reference/synthetic_coverage.md)
+and
+[`gg_coverage()`](https://www.okanbulut.com/mirtverse/reference/gg_coverage.md).
+See [Checking synthetic
+respondents](https://www.okanbulut.com/mirtverse/articles/synthetic-coverage.md).
+
+### Agent psychometrics
+
+Measuring AI agents the way a test measures people: Benchmark tasks are
+the items and agents are the test takers. An explanatory item response
+model splits each agent’s ability into what its language model and its
+scaffold (the software around the model) contribute, and puts agents and
+tasks on one scale.
+
+**In R:**
+[`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md),
+[`agent_cat()`](https://www.okanbulut.com/mirtverse/reference/agent_cat.md)
+and
+[`gg_agents()`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md).
+See [Agent
+psychometrics](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md).
 
 ## Where to go next
 

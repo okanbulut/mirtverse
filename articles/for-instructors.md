@@ -1,7 +1,7 @@
 # Start here: Instructors
 
 mirtverse gives you a complete, free set of materials for a course on
-item response theory: A book, ten interactive labs, a 12-week course
+item response theory: A book, twelve interactive labs, a 12-week course
 map, a glossary and a cheat sheet. Everything is open, editable and runs
 on student laptops.
 
@@ -20,7 +20,7 @@ complaint, with live mirt models and decisions to defend:
 ``` r
 
 library(mirtverse)
-list_labs()                 # the ten labs
+list_labs()                 # the twelve labs
 run_lab("fairness")         # Lab 3: Is the test fair?
 ```
 
@@ -55,6 +55,10 @@ lets it revise and adapt these materials for you.
   Four labs and six chapters on AI for a later module, and a [one-day
   workshop
   kit](https://www.okanbulut.com/mirtverse/articles/ai-workshop.md).
+- [Knowledge
+  graphs](https://www.okanbulut.com/mirtverse/articles/course-map.html#kg-module):
+  Two labs and two chapters on knowledge graphs and knowledge tracing,
+  for a two-week module.
 - [Glossary](https://www.okanbulut.com/mirtverse/articles/glossary.md)
   and [cheat
   sheet](https://www.okanbulut.com/mirtverse/cheatsheet/mirtverse-cheatsheet.pdf)

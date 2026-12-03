@@ -140,6 +140,8 @@ you picked above.
 | Item features explain difficulty? | Explanatory IRT (LLTM) with [`predict_difficulty()`](https://www.okanbulut.com/mirtverse/reference/predict_difficulty.md), the [eirm](https://CRAN.R-project.org/package=eirm) package or [`mixedmirt()`](https://philchalmers.github.io/mirt/reference/mixedmirt.html) | [Book: Item text](https://www.okanbulut.com/mirtverse/book/item-text.md) |
 | Response times too? | Model speed together with ability with `fit_rt(mod, rt)` | [Response times](https://www.okanbulut.com/mirtverse/articles/response-times.md) |
 | Classes rather than a continuum? | Mastery groups or latent classes with `mdirt(data, 2)` | [`?mdirt`](https://philchalmers.github.io/mirt/reference/mdirt.html) |
+| Concepts that build on each other? | Describe them as a knowledge graph with [`mv_kg_build()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_build.md), turn it into a confirmatory model with [`mv_kg_model()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_model.md), and check it against the data with [`mv_kg_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_fit.md) | [Book: Knowledge graphs](https://www.okanbulut.com/mirtverse/book/knowledge-graphs.md) |
+| Several raters, human or AI? | A many-facet Rasch model with rater severity, fitted with [`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md) | [Book: Automated scoring](https://www.okanbulut.com/mirtverse/book/auto-scoring.md) |
 
 ## Before you trust the model
 

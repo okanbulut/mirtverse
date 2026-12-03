@@ -75,7 +75,7 @@ değilseniz `select_model(data)` aday modelleri sizin için karşılaştırır.
 | Ben… | Buradan başlayın (İngilizce) |
 |----|----|
 | MTK öğrenen ya da tez verisini çözümleyen bir öğrenciyim | [Öğrenciler](https://www.okanbulut.com/mirtverse/articles/for-students.md) · [Tez kiti](https://www.okanbulut.com/mirtverse/articles/thesis-kit.md) |
-| Ölçme ve değerlendirme dersi veriyorum (kitap, on laboratuvar, örnek ders izlencesi) | [Öğretim elemanları](https://www.okanbulut.com/mirtverse/articles/for-instructors.md) · [Dersinizde kullanın](https://www.okanbulut.com/mirtverse/articles/adopt.md) |
+| Ölçme ve değerlendirme dersi veriyorum (kitap, on iki laboratuvar, örnek ders izlencesi) | [Öğretim elemanları](https://www.okanbulut.com/mirtverse/articles/for-instructors.md) · [Dersinizde kullanın](https://www.okanbulut.com/mirtverse/articles/adopt.md) |
 | Bir sınav ya da sertifika programında çalışan bir psikometristim | [Sınav programları](https://www.okanbulut.com/mirtverse/articles/for-practitioners.md) · [Örnek olay](https://www.okanbulut.com/mirtverse/articles/case-study.md) |
 | mirt, ltm, eRm, TAM veya irtQ kullanan bir araştırmacıyım | [Araştırmacılar](https://www.okanbulut.com/mirtverse/articles/for-researchers.md) · [mirt’e geçiş](https://www.okanbulut.com/mirtverse/articles/mirtify.md) |
 | R’ye yeniyim ya da Winsteps, SPSS veya Excel’den geliyorum | [R’ye yeni olanlar](https://www.okanbulut.com/mirtverse/articles/for-new-to-r.md) |
@@ -113,13 +113,45 @@ değilseniz `select_model(data)` aday modelleri sizin için karşılaştırır.
   bir Angoff ya da Bookmark panelinin puanlamalarını kesme puanına
   çevirir. [Ölçme
   süreci](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.md)
+- **Yapay zekâ ajanlarından bir ekip kurun.**
+  [`mv_crew()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+  ile tanımlanan ajanlar (tasarımcı, madde yazarı, gözden geçiren) kısa
+  bir tanımdan belirtke tablosu taslağı hazırlar, maddeleri yazar ve
+  kontrol eder; her kontrol noktasında kararı bir insan verir
+  ([`decide()`](https://www.okanbulut.com/mirtverse/reference/decide.md)).
+  [Ajan
+  ekipleri](https://www.okanbulut.com/mirtverse/articles/agent-crew.md)
+- **Yapay zekâ ajanlarını sınava girenler gibi ölçün.**
+  [`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md)
+  kıyaslama görevlerini madde, ajanları da sınava giren olarak ele alır
+  ve açıklayıcı MTK ile her ajanın yeteneğini dil modelinin ve iskelenin
+  (scaffold) katkılarına ayırır. [Ajan
+  psikometrisi](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md)
+- **Bilgi grafikleri kurun ve öğrenmeyi izleyin.**
+  [`mv_kg_build()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_build.md)
+  kavramları, önkoşulları ve maddeleri bir bilgi grafiğinde toplar;
+  [`mv_kg_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_fit.md)
+  grafiği cevaplara karşı sınar.
+  [`mv_kt_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_fit.md)
+  alıştırma kayıtlarından Bayesçi bilgi izleme modelini kestirir.
+  [Kitap: Bilgi
+  grafikleri](https://www.okanbulut.com/mirtverse/book/knowledge-graphs.md)
+- **Sentetik katılımcıları kontrol edin.**
+  [`synthetic_coverage()`](https://www.okanbulut.com/mirtverse/reference/synthetic_coverage.md)
+  ve
+  [`gg_coverage()`](https://www.okanbulut.com/mirtverse/reference/gg_coverage.md),
+  bir dil modelinin ürettiği cevapların gerçek popülasyonun neresine
+  düştüğünü gösterir. [Kapsam
+  şeridi](https://www.okanbulut.com/mirtverse/articles/synthetic-coverage.md)
 
 ## Kısa videolar
 
-Üç kısa tanıtım videosu (her biri yaklaşık 90 saniye, İngilizce
-altyazılı): [Workbench turu](https://youtu.be/huSxZzaFNs0) · [Yapay zekâ
+Dört kısa tanıtım videosu (her biri 90 saniye ile iki buçuk dakika
+arası, İngilizce altyazılı): [Workbench
+turu](https://youtu.be/huSxZzaFNs0) · [Yapay zekâ
 merkezi](https://youtu.be/4cFjnpSkcMQ) · [Tez
-kiti](https://youtu.be/J3us00sk34g).
+kiti](https://youtu.be/J3us00sk34g) · [Yapay zekâ ajan
+ekipleri](https://youtu.be/4e4hS84n-cA).
 
 ## mirt hakkında
 

@@ -93,4 +93,14 @@ to see what your stakeholders would get.
   book.
 - [Auditing AI
   components](https://www.okanbulut.com/mirtverse/reference/ai_audit.md)
-  if your program uses automated scoring.
+  if your program uses automated scoring, and [rater facets and scoring
+  shifts](https://www.okanbulut.com/mirtverse/reference/rater_facets.md)
+  ([`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md),
+  [`scoring_shift()`](https://www.okanbulut.com/mirtverse/reference/scoring_shift.md))
+  to compare human and AI raters on one scale.
+- [Agent
+  crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.md)
+  with
+  [`mv_crew()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md):
+  Language-model agents draft a blueprint and write and review items,
+  and stop at checkpoints for a person to decide.

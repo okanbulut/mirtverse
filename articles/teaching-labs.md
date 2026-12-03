@@ -241,10 +241,12 @@ which you can hand in as an assignment.
 ## For instructors
 
 Labs 1 and 2 follow one storyline, but Lab 2 also works on its own; Labs
-3 to 6 stand alone. The tables below list what students do in each
-section and the decisions they make. The answers are in the [answer
-key](#answer-key) at the end of the page. For where the labs fit in a
-full term, see the [course
+3 to 12 each tell their own story, and the
+[tips](#tips-for-running-the-labs) below say which ones work best
+together. The tables below list what students do in each section and the
+decisions they make. The answers are in the [answer key](#answer-key) at
+the end of the page. For where the labs fit in a full term, see the
+[course
 map](https://www.okanbulut.com/mirtverse/articles/course-map.md), a
 suggested 12-week syllabus.
 

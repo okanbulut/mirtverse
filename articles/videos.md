@@ -15,6 +15,12 @@ health card, and download the report and the R script.
 
 Unable to execute JavaScript.
 
+The tour was recorded when the workbench had eight tabs. It now has
+eleven: Knowledge graph, Agents and Standard setting were added since,
+and the [workbench
+guide](https://www.okanbulut.com/mirtverse/articles/workbench.md)
+describes them all.
+
 [Watch on YouTube](https://youtu.be/huSxZzaFNs0) · [Workbench
 guide](https://www.okanbulut.com/mirtverse/articles/workbench.md) · [New
 to R](https://www.okanbulut.com/mirtverse/articles/for-new-to-r.md)

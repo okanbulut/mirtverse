@@ -582,6 +582,66 @@ has the slides and a facilitator’s guide for this schedule.
 With less time, keep Labs 7 and 10: Together they cover an engine from
 its training to its audit.
 
+## An optional module: Knowledge graphs
+
+Two more weeks show students how a map of what a test measures (the
+concepts, their prerequisites and the items that need them) becomes an
+IRT model that the data can check, and how practice logs show students
+learning over time. They follow week 12, or the AI module, in a longer
+term, or fit a second course on multidimensional IRT and cognitive
+diagnosis. Book chapters 19 and 20 are the readings.
+
+| Week | Topic | Lab | Main data |
+|----|----|----|----|
+| 17 | Knowledge graphs and IRT | Lab 11, `run_lab("kg-repair")`; Lab 12, `run_lab("kg-draft")` | `fractions`, `fractions_kg`, `fraction_subtraction` |
+| 18 | Knowledge tracing |  | `cognitive_tutor`, `fractions_logs` |
+
+### Week 17. Knowledge graphs and IRT
+
+**By the end of the week, students can** describe a test as a graph of
+concepts, prerequisites and items, turn the graph into a Q-matrix and an
+IRT model, check the graph against the answers, and review a graph that
+a language model drafted from the item text.
+
+- **Key terms:** [Knowledge
+  graph](https://www.okanbulut.com/mirtverse/articles/glossary.html#knowledge-graph),
+  [Q-matrix](https://www.okanbulut.com/mirtverse/articles/glossary.html#q-matrix).
+- **Read:** Book chapter [Knowledge graphs and
+  IRT](https://www.okanbulut.com/mirtverse/book/knowledge-graphs.md).
+- **Run:**
+  [`mv_kg_build()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_build.md),
+  [`mv_kg_check()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_check.md),
+  [`gg_kg()`](https://www.okanbulut.com/mirtverse/reference/gg_kg.md),
+  [`mv_kg_qmatrix()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_qmatrix.md),
+  [`mv_kg_model()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_model.md),
+  [`mv_kg_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_fit.md),
+  [`mv_kg_extract()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_extract.md)
+  with
+  [`mv_llm_replay()`](https://www.okanbulut.com/mirtverse/reference/mv_llm_replay.md),
+  [`mv_kg_compare()`](https://www.okanbulut.com/mirtverse/reference/mv_kg_compare.md).
+- **Lab:** Lab 11 (`run_lab("kg-repair")`, about 60 minutes), then Lab
+  12 (`run_lab("kg-draft")`, about 60 minutes) in the same week or as
+  homework.
+
+### Week 18. Knowledge tracing
+
+**By the end of the week, students can** fit Bayesian knowledge tracing
+to practice logs, compare it with a Rasch model on the same logs, and
+use the logs to check the prerequisites in a knowledge graph.
+
+- **Key terms:** [Knowledge
+  tracing](https://www.okanbulut.com/mirtverse/articles/glossary.html#knowledge-tracing).
+- **Read:** Book chapter [Knowledge
+  tracing](https://www.okanbulut.com/mirtverse/book/knowledge-tracing.md).
+- **Run:**
+  [`mv_kt_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_fit.md),
+  [`mv_kt_cv()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_cv.md),
+  [`mv_kt_irt()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_irt.md),
+  [`mv_kt_prereq()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_prereq.md),
+  [`gg_kt()`](https://www.okanbulut.com/mirtverse/reference/gg_kt.md).
+- **Lab:** None. The chapter’s “Your turn” exercises make a good problem
+  set.
+
 ## Assessment ideas
 
 | Weight | Task | When |
@@ -616,6 +676,8 @@ each next step, which works well as a checklist for the write-up.
   such as test security and bank monitoring.
 - **AI in measurement:** Add the [four-week AI module](#ai-module), or
   run it as a one-day workshop.
+- **Knowledge graphs:** Add the [two-week knowledge graph
+  module](#kg-module), on its own or after the AI module.
 
 ## Planned resources
 
@@ -632,4 +694,5 @@ when they are released.
 | CAT design lab | Week 11 | Available: `run_lab("cat-design")` |
 | Open-ended scoring lab | Week 8 | Available: `run_lab("open-ended")` |
 | Instructor toolkit: Labs on your own data, editable copies of the labs | All weeks | Available: [Guide](https://www.okanbulut.com/mirtverse/articles/instructor-toolkit.md) |
-| AI in measurement module: Four chapters and four labs, with toolkit sections for your own data | Weeks 13 to 16 | Available: [AI module](#ai-module) |
+| AI in measurement module: Six chapters and four labs, with toolkit sections for your own data | Weeks 13 to 16 | Available: [AI module](#ai-module) |
+| Knowledge graph module: Two chapters and two labs | Weeks 17 and 18 | Available: [Knowledge graph module](#kg-module) |

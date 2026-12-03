@@ -55,7 +55,7 @@ shows what each figure looks like.
 ## Keep going
 
 - [Glossary](https://www.okanbulut.com/mirtverse/articles/glossary.md):
-  Nearly 90 IRT terms in plain language.
+  More than 100 IRT terms in plain language.
 - [Cheat
   sheet](https://www.okanbulut.com/mirtverse/cheatsheet/mirtverse-cheatsheet.pdf):
   The main functions on two printable pages.

@@ -2,6 +2,21 @@
 
 ## mirtverse (development version)
 
+- Website articles brought up to date: Every page now counts twelve labs
+  (some said six or ten), the course map has a two-week knowledge graph
+  module (book chapters 19 and 20, Labs 11 and 12), and the glossary
+  adds explanatory IRT, the many-facet Rasch model, synthetic
+  respondents and agent psychometrics. The Start here pages, the
+  gallery, the reading list, the Which IRT model? page, the case study,
+  the assessment pipeline, the agent and instructor MCP pages and the
+  Turkish introduction now point to the newer tools (knowledge graphs,
+  [`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md),
+  [`scoring_shift()`](https://www.okanbulut.com/mirtverse/reference/scoring_shift.md),
+  [`synthetic_coverage()`](https://www.okanbulut.com/mirtverse/reference/synthetic_coverage.md),
+  agent crews, agent psychometrics and
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md))
+  and cite the PsyArXiv and arXiv preprints.
+
 - New article: “Standard setting: Angoff, Bookmark and the Beuk check”.
   It walks through Angoff, modified Angoff, Yes/No and Bookmark rounds
   with

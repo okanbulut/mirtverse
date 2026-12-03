@@ -1,6 +1,6 @@
 # The instructor toolkit
 
-mirtverse comes with six [teaching
+mirtverse comes with twelve [teaching
 labs](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md), a
 [course map](https://www.okanbulut.com/mirtverse/articles/course-map.md)
 and a
@@ -199,8 +199,9 @@ for example, how many families are not isomorphic in *your* items and
 whether *your* engine can score on its own.
 
 For longer, story-driven AI labs with planted problems, copy Labs 7 to
-10 (`copy_lab("ai-audit")` and so on), and see the [AI module of the
-course
+10 (`copy_lab("ai-audit")` and so on) or the knowledge graph Labs 11 and
+12 (`copy_lab("kg-repair")`, `copy_lab("kg-draft")`), and see the [AI
+module of the course
 map](https://www.okanbulut.com/mirtverse/articles/course-map.html#ai-module)
 for how to fit them into a term.
 

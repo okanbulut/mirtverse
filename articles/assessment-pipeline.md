@@ -115,6 +115,12 @@ distractors, near-duplicate items and readability above the grade level.
 Items written by people come in with
 [`add_items()`](https://www.okanbulut.com/mirtverse/reference/generate_items.md)
 and pass the same checks.
+[`revise_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+sends items with fixable flags (a disputed or invalid key, weak
+distractors, an incomplete rubric) back to the item writer with what the
+checks found and checks them again, and
+[`reject_items()`](https://www.okanbulut.com/mirtverse/reference/revise_items.md)
+takes items out of the pool.
 
 [`review_packet()`](https://www.okanbulut.com/mirtverse/reference/review_packet.md)
 writes a CSV review form (it opens in Excel) for content and sensitivity
@@ -131,7 +137,13 @@ p <- review_packet(p, "review.csv", reviewers = c("Ana", "Ben", "Chen"))
 p <- read_reviews(p, "review-returned.csv")
 ```
 
-The certexam items already exist, so we skip these steps here.
+The certexam items already exist, so we skip these steps here. To hand
+the blueprint, item writing and the first review to a team of
+language-model agents that stops at checkpoints for a person, see [Agent
+crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.md)
+([`mv_crew()`](https://www.okanbulut.com/mirtverse/reference/mv_agent.md)
+and
+[`run_crew()`](https://www.okanbulut.com/mirtverse/reference/run_crew.md)).
 
 ## 3. Field-test design
 
@@ -690,4 +702,6 @@ runs uploaded data through the intake and calibration gates, or loads a
 pipeline saved with [`saveRDS()`](https://rdrr.io/r/base/readRDS.html).
 It shows the stage tracker and the flags. Select flags there to
 acknowledge, override or drop items, then recalibrate. The tab shows the
-R code for every step as you go.
+R code for every step as you go. The **Agents** tab runs an agent crew
+through the first stages, and the **Standard setting** tab runs a
+panel’s Angoff or Bookmark rounds on the calibrated pipeline.

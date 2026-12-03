@@ -113,6 +113,11 @@ forms and monitoring the item bank after the exam goes live.
   and you can change the thresholds to match your program’s standards.
 - `mv_pipeline(strict = TRUE)` stops at any open review or block flag
   instead of warning, which suits operational use.
+- To set the cut score with a panel rather than take it as given, run an
+  Angoff or Bookmark study with
+  [`set_standards()`](https://www.okanbulut.com/mirtverse/reference/set_standards.md);
+  see [Standard
+  setting](https://www.okanbulut.com/mirtverse/articles/standard-setting.md).
 - The report is a single HTML file. Open it in a browser and print it to
   PDF for your records.
 

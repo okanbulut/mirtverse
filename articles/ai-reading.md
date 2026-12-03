@@ -8,7 +8,7 @@ Hub](https://www.okanbulut.com/mirtverse/articles/ai-hub.md) learning
 path, and the first group is the place to start. Links point to the
 publisher’s page or a free copy where one exists.
 
-The field moves quickly: This list was checked in November 2026. To
+The field moves quickly: This list was checked in December 2026. To
 suggest an addition, open an issue on
 [GitHub](https://github.com/okanbulut/mirtverse/issues).
 
@@ -224,3 +224,44 @@ suggest an addition, open an issue on
   (2022). *Guidelines for technology-based assessment.*  
   Practical guidance on scoring, security, accessibility and fairness
   for computer-delivered tests, including automated scoring.
+
+## Knowledge graphs and knowledge tracing
+
+- Corbett, A. T., & Anderson, J. R. (1995). Knowledge tracing: Modeling
+  the acquisition of procedural knowledge. *User Modeling and
+  User-Adapted Interaction, 4*(4), 253–278.
+  [doi:10.1007/BF01099821](https://doi.org/10.1007/BF01099821)  
+  The paper that introduced Bayesian knowledge tracing, the model behind
+  [`mv_kt_fit()`](https://www.okanbulut.com/mirtverse/reference/mv_kt_fit.md).
+- Bulut, O., Shin, J., Yildirim-Erbasli, S. N., Gorgun, G., &
+  Pardos, Z. A. (2023). An introduction to Bayesian knowledge tracing
+  with pyBKT. *Psych, 5*(3), 770–786.
+  [doi:10.3390/psych5030050](https://doi.org/10.3390/psych5030050)  
+  Knowledge tracing for readers who know IRT. The book’s [chapter on
+  knowledge
+  tracing](https://www.okanbulut.com/mirtverse/book/knowledge-tracing.md)
+  follows its examples in R.
+- Piech, C., Bassen, J., Huang, J., Ganguli, S., Sahami, M., Guibas, L.
+  J., & Sohl-Dickstein, J. (2015). Deep knowledge tracing. *Advances in
+  Neural Information Processing Systems, 28*.  
+  Replaces the hidden Markov model with a recurrent neural network. Read
+  it to see what is gained in prediction and lost in interpretation. For
+  drafting a knowledge graph from item text with a language model, see
+  the book’s [chapter on knowledge
+  graphs](https://www.okanbulut.com/mirtverse/book/knowledge-graphs.md)
+  and [Lab
+  12](https://www.okanbulut.com/mirtverse/articles/teaching-labs.html#lab-12).
+
+## AI agents as test takers
+
+- Bulut, O. (2026). Model or scaffold? Decomposing the ability of AI
+  coding agents with explanatory item response theory.
+  *arXiv:2611.41619*. <https://arxiv.org/abs/2611.41619>  
+  Treats benchmark tasks as items and coding agents as test takers, and
+  splits each agent’s ability into what its language model and its
+  scaffold contribute. In mirtverse:
+  [`measure_agents()`](https://www.okanbulut.com/mirtverse/reference/measure_agents.md)
+  and the [Agent
+  psychometrics](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md)
+  article. The model is an explanatory item response model (De Boeck &
+  Wilson, 2004, under [Item text](#item-text) above).

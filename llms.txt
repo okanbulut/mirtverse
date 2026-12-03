@@ -43,7 +43,7 @@ paragraph](reference/figures/home-video-thesis-kit.png)](https://youtu.be/J3us00
 | I am… | Start here |
 |----|----|
 | A student learning IRT or analysing thesis data | [Students](https://www.okanbulut.com/mirtverse/articles/for-students.html) · [Thesis kit](https://www.okanbulut.com/mirtverse/articles/thesis-kit.html) |
-| An instructor teaching measurement (book, ten labs, sample syllabus) | [Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.html) · [Adopt for your course](https://www.okanbulut.com/mirtverse/articles/adopt.html) |
+| An instructor teaching measurement (book, twelve labs, sample syllabus) | [Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.html) · [Adopt for your course](https://www.okanbulut.com/mirtverse/articles/adopt.html) |
 | A psychometrician at a testing or credentialing program | [Testing programs](https://www.okanbulut.com/mirtverse/articles/for-practitioners.html) · [Case study](https://www.okanbulut.com/mirtverse/articles/case-study.html) |
 | A researcher who already uses mirt, ltm, eRm, TAM or irtQ | [Researchers](https://www.okanbulut.com/mirtverse/articles/for-researchers.html) · [Moving to mirt](https://www.okanbulut.com/mirtverse/articles/mirtify.html) |
 | New to R, or coming from Winsteps, SPSS or Excel | [New to R](https://www.okanbulut.com/mirtverse/articles/for-new-to-r.html) |
@@ -712,8 +712,8 @@ A short path for each kind of user.
 - [Start here:
   Instructors](https://www.okanbulut.com/mirtverse/articles/for-instructors.md):
 
-  A complete IRT course in a box: A free book, ten interactive labs, a
-  course map, and tools to adapt everything to your own data.
+  A complete IRT course in a box: A free book, twelve interactive labs,
+  a course map, and tools to adapt everything to your own data.
 
 - [Start here: Testing
   programs](https://www.okanbulut.com/mirtverse/articles/for-practitioners.md):
@@ -843,8 +843,8 @@ A short path for each kind of user.
   course](https://www.okanbulut.com/mirtverse/articles/adopt.md):
 
   Everything an instructor needs to teach item response theory with
-  mirtverse: A sample syllabus to edit, a free book, ten labs, and a way
-  to hear about updates.
+  mirtverse: A sample syllabus to edit, a free book, twelve labs, and a
+  way to hear about updates.
 
 - [Teaching labs for measurement
   courses](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md):

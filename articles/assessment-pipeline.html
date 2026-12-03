@@ -225,7 +225,7 @@ this example.</p>
    {n:"0",t:"Blueprint",ph:0,a:"stage-0",fn:["set_blueprint()"],
     d:"Records what the test measures, how scores will be used, the content cells with their item counts and the target reliability.",
     g:["empty content cells","missing score use"],s:"ok",o:"Three content cells and a reliability target of 0.85 for a pass/fail decision."},
-   {n:"1",t:"Item generation",ph:0,a:"stage-1-2",fn:["generate_items()","verify_items()","add_items()"],
+   {n:"1",t:"Item generation",ph:0,a:"stage-1-2",fn:["generate_items()","verify_items()","revise_items()","reject_items()","add_items()"],
     d:"Drafts multiple-choice and open-ended items for each cell with a language model, has a second model check each key, and takes items written by people.",
     g:["disputed keys","weak distractors","near-duplicates","reading level","blueprint coverage"],s:"skip",o:"Skipped: The certexam items already exist."},
    {n:"2",t:"Item review",ph:0,a:"stage-1-2",fn:["review_packet()","read_reviews()"],
@@ -386,7 +386,11 @@ items for each blueprint cell with a language model through the ellmer
 package. It checks the drafts (a second model call verifies each key)
 and flags disputed keys, weak distractors, near-duplicate items and
 readability above the grade level. Items written by people come in with
-<code><a href="../reference/generate_items.html">add_items()</a></code> and pass the same checks.</p>
+<code><a href="../reference/generate_items.html">add_items()</a></code> and pass the same checks.
+<code><a href="../reference/revise_items.html">revise_items()</a></code> sends items with fixable flags (a disputed
+or invalid key, weak distractors, an incomplete rubric) back to the item
+writer with what the checks found and checks them again, and
+<code><a href="../reference/revise_items.html">reject_items()</a></code> takes items out of the pool.</p>
 <p><code><a href="../reference/review_packet.html">review_packet()</a></code> writes a CSV review form (it opens in
 Excel) for content and sensitivity reviewers, optionally with an AI
 screen. <code><a href="../reference/review_packet.html">read_reviews()</a></code> reads their decisions back and flags
@@ -397,7 +401,10 @@ low agreement between reviewers.</p>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_items.html">generate_items</a></span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/review_packet.html">review_packet</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"review.csv"</span>, reviewers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Ana"</span>, <span class="st">"Ben"</span>, <span class="st">"Chen"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/review_packet.html">read_reviews</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"review-returned.csv"</span><span class="op">)</span></span></code></pre></div>
-<p>The certexam items already exist, so we skip these steps here.</p>
+<p>The certexam items already exist, so we skip these steps here. To
+hand the blueprint, item writing and the first review to a team of
+language-model agents that stops at checkpoints for a person, see <a href="agent-crew.html">Agent crews</a> (<code><a href="../reference/mv_agent.html">mv_crew()</a></code> and
+<code><a href="../reference/run_crew.html">run_crew()</a></code>).</p>
 </div>
 <div class="section level2">
 <h2 id="stage-3">3. Field-test design<a class="anchor" aria-label="anchor" href="#stage-3"></a>
@@ -881,7 +888,9 @@ runs uploaded data through the intake and calibration gates, or loads a
 pipeline saved with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>. It shows the stage tracker
 and the flags. Select flags there to acknowledge, override or drop
 items, then recalibrate. The tab shows the R code for every step as you
-go.</p>
+go. The <strong>Agents</strong> tab runs an agent crew through the first
+stages, and the <strong>Standard setting</strong> tab runs a panel’s
+Angoff or Bookmark rounds on the calibrated pipeline.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

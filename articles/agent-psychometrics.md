@@ -130,7 +130,7 @@ truth:
 
 truth <- sim$truth$pairs
 cor(fit$agents$ability, truth$ability[match(fit$agents$agent, truth$agent)])
-#> [1] 0.9868221
+#> [1] 0.9868216
 ```
 
 ## Pairs nobody has run
@@ -164,7 +164,7 @@ new <- !pr$run
 c(correlation = cor(pr$ability[new], truth$ability[key][new]),
   rate_error  = mean(abs(pr$resolve_rate[new] - truth$resolve_rate[key][new])))
 #> correlation  rate_error 
-#>  0.97184687  0.03968795
+#>  0.97184481  0.03969059
 ```
 
 A model or scaffold the fit has never seen counts as average, with a
@@ -209,14 +209,14 @@ check
 #> # A tibble: 8 × 6
 #>   method   tasks correlation rank_correlation   rmse rate_error
 #>   <chr>    <dbl>       <dbl>            <dbl>  <dbl>      <dbl>
-#> 1 adaptive    10       0.729            0.758 0.490      0.0696
-#> 2 adaptive    25       0.818            0.816 0.409      0.0514
-#> 3 adaptive    50       0.962            0.974 0.200      0.0264
-#> 4 adaptive   100       0.991            0.990 0.0967     0.0135
-#> 5 random      10       0.609            0.613 0.571      0.0780
-#> 6 random      25       0.837            0.812 0.396      0.0548
-#> 7 random      50       0.938            0.928 0.248      0.0342
-#> 8 random     100       0.982            0.987 0.147      0.0206
+#> 1 adaptive    10       0.732            0.760 0.487      0.0682
+#> 2 adaptive    25       0.827            0.825 0.399      0.0488
+#> 3 adaptive    50       0.962            0.970 0.200      0.0264
+#> 4 adaptive   100       0.992            0.991 0.0951     0.0132
+#> 5 random      10       0.610            0.629 0.571      0.0778
+#> 6 random      25       0.830            0.807 0.404      0.0563
+#> 7 random      50       0.937            0.930 0.249      0.0340
+#> 8 random     100       0.981            0.983 0.151      0.0209
 autoplot(check)
 ```
 

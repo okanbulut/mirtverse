@@ -208,3 +208,13 @@ technical report”, so other clients get the same workflow.
 - [An AI assistant for your course
   materials](https://www.okanbulut.com/mirtverse/articles/instructor-mcp.md):
   The instructor MCP server, for labs, chapters and lecture notes.
+- [Agent
+  crews](https://www.okanbulut.com/mirtverse/articles/agent-crew.md):
+  Several language-model agents draft a blueprint and write and review
+  items, and stop at checkpoints for a person. The same analysis tools
+  are available to any ellmer chat (OpenAI, Gemini, Ollama and others)
+  with
+  [`mv_tools()`](https://www.okanbulut.com/mirtverse/reference/mv_tools.md).
+- The plugin lives in its own repository,
+  [okanbulut/mirtverse-plugin](https://github.com/okanbulut/mirtverse-plugin),
+  where you can report problems with the skills.

@@ -142,7 +142,7 @@ two sentences why it is worth your time. Entries are grouped in the
 order of the <a href="ai-hub.html">AI Hub</a> learning path, and the
 first group is the place to start. Links point to the publisher’s page
 or a free copy where one exists.</p>
-<p>The field moves quickly: This list was checked in November 2026. To
+<p>The field moves quickly: This list was checked in December 2026. To
 suggest an addition, open an issue on <a href="https://github.com/okanbulut/mirtverse/issues" class="external-link">GitHub</a>.</p>
 <div class="section level2">
 <h2 id="overviews">Start here: Overviews<a class="anchor" aria-label="anchor" href="#overviews"></a>
@@ -350,6 +350,45 @@ governance of AI</a> and <a href="teaching-labs.html#lab-10">Lab
 (2022). <em>Guidelines for technology-based assessment.</em><br>
 Practical guidance on scoring, security, accessibility and fairness for
 computer-delivered tests, including automated scoring.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="knowledge-tracing">Knowledge graphs and knowledge tracing<a class="anchor" aria-label="anchor" href="#knowledge-tracing"></a>
+</h2>
+<ul>
+<li>Corbett, A. T., &amp; Anderson, J. R. (1995). Knowledge tracing:
+Modeling the acquisition of procedural knowledge. <em>User Modeling and
+User-Adapted Interaction, 4</em>(4), 253–278. <a href="https://doi.org/10.1007/BF01099821" class="external-link">doi:10.1007/BF01099821</a><br>
+The paper that introduced Bayesian knowledge tracing, the model behind
+<code><a href="../reference/mv_kt_fit.html">mv_kt_fit()</a></code>.</li>
+<li>Bulut, O., Shin, J., Yildirim-Erbasli, S. N., Gorgun, G., &amp;
+Pardos, Z. A. (2023). An introduction to Bayesian knowledge tracing with
+pyBKT. <em>Psych, 5</em>(3), 770–786. <a href="https://doi.org/10.3390/psych5030050" class="external-link">doi:10.3390/psych5030050</a><br>
+Knowledge tracing for readers who know IRT. The book’s <a href="../book/knowledge-tracing.html">chapter on knowledge tracing</a>
+follows its examples in R.</li>
+<li>Piech, C., Bassen, J., Huang, J., Ganguli, S., Sahami, M., Guibas,
+L. J., &amp; Sohl-Dickstein, J. (2015). Deep knowledge tracing.
+<em>Advances in Neural Information Processing Systems, 28</em>.<br>
+Replaces the hidden Markov model with a recurrent neural network. Read
+it to see what is gained in prediction and lost in interpretation. For
+drafting a knowledge graph from item text with a language model, see the
+book’s <a href="../book/knowledge-graphs.html">chapter on knowledge
+graphs</a> and <a href="teaching-labs.html#lab-12">Lab 12</a>.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="agents">AI agents as test takers<a class="anchor" aria-label="anchor" href="#agents"></a>
+</h2>
+<ul>
+<li>Bulut, O. (2026). Model or scaffold? Decomposing the ability of AI
+coding agents with explanatory item response theory.
+<em>arXiv:2611.41619</em>. <a href="https://arxiv.org/abs/2611.41619" class="external-link uri">https://arxiv.org/abs/2611.41619</a><br>
+Treats benchmark tasks as items and coding agents as test takers, and
+splits each agent’s ability into what its language model and its
+scaffold contribute. In mirtverse: <code><a href="../reference/measure_agents.html">measure_agents()</a></code> and the
+<a href="agent-psychometrics.html">Agent psychometrics</a> article. The
+model is an explanatory item response model (De Boeck &amp; Wilson,
+2004, under <a href="#item-text">Item text</a> above).</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

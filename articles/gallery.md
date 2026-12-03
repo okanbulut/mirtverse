@@ -150,11 +150,27 @@ autoplot(fit)
 
 ![](gallery_files/figure-html/rt-1.png)
 
+## Figures from the newer tools
+
+These figures need longer examples, so they are shown where each tool is
+explained.
+
+| Figure | Made with | See it in |
+|----|----|----|
+| Panelists’ cuts by round, and the Beuk compromise | [`gg_standards()`](https://www.okanbulut.com/mirtverse/reference/gg_standards.md) | [Standard setting](https://www.okanbulut.com/mirtverse/articles/standard-setting.md) |
+| Coverage strip: Where synthetic respondents land among real ones | [`gg_coverage()`](https://www.okanbulut.com/mirtverse/reference/gg_coverage.md) of [`synthetic_coverage()`](https://www.okanbulut.com/mirtverse/reference/synthetic_coverage.md) | [Checking synthetic respondents](https://www.okanbulut.com/mirtverse/articles/synthetic-coverage.md) |
+| A knowledge graph of concepts, prerequisites and items, and its fit | [`gg_kg()`](https://www.okanbulut.com/mirtverse/reference/gg_kg.md), [`gg_kg_fit()`](https://www.okanbulut.com/mirtverse/reference/gg_kg_fit.md) | [Book: Knowledge graphs and IRT](https://www.okanbulut.com/mirtverse/book/knowledge-graphs.md) |
+| Mastery over practice, by skill, by student and on the graph | [`gg_kt()`](https://www.okanbulut.com/mirtverse/reference/gg_kt.md) | [Book: Knowledge tracing](https://www.okanbulut.com/mirtverse/book/knowledge-tracing.md) |
+| AI agents and benchmark tasks on one scale | [`gg_agents()`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md) | [Agent psychometrics](https://www.okanbulut.com/mirtverse/articles/agent-psychometrics.md) |
+| Human and AI raters on one Wright map, and how machine scores shift item thresholds | [`gg_wright()`](https://www.okanbulut.com/mirtverse/reference/gg_wright.md) of [`rater_facets()`](https://www.okanbulut.com/mirtverse/reference/rater_facets.md) and [`scoring_shift()`](https://www.okanbulut.com/mirtverse/reference/scoring_shift.md) | [Book: Automated scoring](https://www.okanbulut.com/mirtverse/book/auto-scoring.md) |
+| Machine-human agreement, and an AI audit | [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) of [`agreement_report()`](https://www.okanbulut.com/mirtverse/reference/agreement_report.md) and [`ai_audit()`](https://www.okanbulut.com/mirtverse/reference/ai_audit.md) | [Book: Validity, fairness and governance of AI](https://www.okanbulut.com/mirtverse/book/ai-validity.md) |
+| Item families after a field test | [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) of [`calibrate_families()`](https://www.okanbulut.com/mirtverse/reference/calibrate_families.md) | [Book: Generating items](https://www.okanbulut.com/mirtverse/book/aig.md) |
+
 ## Teaching labs
 
 The labs run in RStudio’s viewer or a browser. See [Teaching
 labs](https://www.okanbulut.com/mirtverse/articles/teaching-labs.md) for
-all ten.
+all twelve.
 
 ![A decision screen from Lab 2.](figures/lab-decisions.png)
 

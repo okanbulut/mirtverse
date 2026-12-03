@@ -171,8 +171,11 @@ models, DIF in one call, and explanatory item models from item text:</p>
 <div class="section level2">
 <h2 id="citing">Citing<a class="anchor" aria-label="anchor" href="#citing"></a>
 </h2>
-<p>Please cite both mirt and mirtverse.
-<code>citation("mirtverse")</code> returns both references; the <a href="../authors.html#citation">authors page</a> has them too, and the
+<p>Please cite both mirt and mirtverse. The paper that describes
+mirtverse is a PsyArXiv preprint (<a href="https://doi.org/10.31234/osf.io/j9ya7_v1" class="external-link">10.31234/osf.io/j9ya7_v1</a>).
+<code>citation("mirtverse")</code> returns it with the package itself,
+mirt, and the agent psychometrics study (<a href="https://arxiv.org/abs/2611.41619" class="external-link">arXiv:2611.41619</a>) for work
+that uses <code><a href="../reference/measure_agents.html">measure_agents()</a></code>. The <a href="../authors.html#citation">authors page</a> has them too, and the
 book can be cited separately (<a href="https://doi.org/10.5281/zenodo.23885605" class="external-link">10.5281/zenodo.23885605</a>).</p>
 </div>
 <div class="section level2">
@@ -181,6 +184,18 @@ book can be cited separately (<a href="https://doi.org/10.5281/zenodo.23885605" 
 <ul>
 <li>
 <a href="response-times.html">Response times</a> and the <a href="ai-hub.html">AI Hub</a> for newer methods.</li>
+<li>
+<a href="../book/knowledge-graphs.html">Knowledge graphs and IRT</a>
+(<code>mv_kg_*()</code>) and <a href="../book/knowledge-tracing.html">knowledge tracing</a>
+(<code>mv_kt_*()</code>) in the book.</li>
+<li>
+<a href="synthetic-coverage.html">Checking synthetic respondents</a>
+with <code><a href="../reference/synthetic_coverage.html">synthetic_coverage()</a></code>, for studies of LLM-generated
+survey data.</li>
+<li>
+<a href="agent-psychometrics.html">Agent psychometrics</a>:
+Benchmark tasks as items and AI agents as test takers, with
+<code><a href="../reference/measure_agents.html">measure_agents()</a></code>.</li>
 <li>
 <a href="https://github.com/okanbulut/mirtverse/issues" class="external-link">Contributing</a>:
 Bug reports and method requests are welcome.</li>
