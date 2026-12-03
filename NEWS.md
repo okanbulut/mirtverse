@@ -1,5 +1,14 @@
 # mirtverse (development version)
 
+* Assignments that mark themselves. `assignment_data()` gives each group
+  its own random subsample of a dataset, `assignment_question()` defines a
+  question (a number with a tolerance, one choice, a set of answers or a
+  written answer), `assignment_key()` answers every question on every
+  group's data, `assignment_sheet()` writes the blank answer sheet, and
+  `assignment_mark()` marks the sheets against each group's key, adds your
+  marks for the written answers and writes a gradebook CSV for your
+  learning management system.
+
 * New app: `launch_ctt()` opens a friendly, step-by-step classical test
   theory app for learners new to R. Nine steps (your data, explore,
   correlations, item analysis, reliability, split-half, validity, fairness
