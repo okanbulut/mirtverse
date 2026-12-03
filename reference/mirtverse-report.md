@@ -2,7 +2,7 @@
 
 # IRT analysis report
 
-December 02, 2026 \| mirt 1.48 \| mirtverse 0.7.0
+December 03, 2026 \| mirt 1.48 \| mirtverse 0.7.0
 
 **Contents**
 
@@ -251,7 +251,7 @@ Session information
     [139] evaluate_1.0.5        mvtnorm_1.5-0         cli_3.6.6            
     [142] compiler_4.6.2        rlang_1.3.0           future.apply_1.21.0  
     [145] labeling_0.4.3        plyr_1.8.9            fs_2.1.0             
-    [148] psych_2.6.9           stringi_1.8.9         viridisLite_0.4.3    
+    [148] stringi_1.8.9         psych_2.6.9           viridisLite_0.4.3    
     [151] Matrix_1.7-6          patchwork_1.3.2       future_1.82.0        
     [154] ggplot2_4.0.4         statmod_1.5.2         ltm_1.2-0            
     [157] shiny_1.15.0          rbibutils_2.4.1       Rfast_2.1.5.2        

@@ -84,7 +84,10 @@ mv_dashboard(mod, title = "LSAT results")   # interactive dashboard to share
 
 Prefer clicking? Run
 [`launch_workbench()`](https://www.okanbulut.com/mirtverse/reference/launch_workbench.md),
-which writes the R code for you. Every function is listed in the
+which writes the R code for you. New to R? Start with
+[`launch_ctt()`](https://www.okanbulut.com/mirtverse/reference/launch_ctt.md),
+a step-by-step classical test theory app that explains each idea and
+hands your items to the workbench. Every function is listed in the
 [Reference](https://www.okanbulut.com/mirtverse/reference/), and the
 [cheat sheet
 (PDF)](https://www.okanbulut.com/mirtverse/cheatsheet/mirtverse-cheatsheet.pdf)

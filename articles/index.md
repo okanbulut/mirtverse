@@ -49,6 +49,13 @@ A short path for each kind of user.
 - [The mirtverse
   workbench](https://www.okanbulut.com/mirtverse/articles/workbench.md):
 
+- [Classical test theory with
+  mirtverse](https://www.okanbulut.com/mirtverse/articles/ctt.md):
+
+  Get to know a scale before IRT: Descriptives, item correlations, item
+  analysis, reliability, split-half and Spearman-Brown, criterion
+  validity and DIF, on the Need for Cognition data.
+
 - [Which IRT model? A one-page
   flowchart](https://www.okanbulut.com/mirtverse/articles/which-model.md):
 

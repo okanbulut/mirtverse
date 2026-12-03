@@ -8,6 +8,56 @@ Point-and-click analysis with reproducible code.
   [`workbench_app()`](https://www.okanbulut.com/mirtverse/reference/launch_workbench.md)
   : Launch the mirtverse workbench
 
+## Classical test theory
+
+Get to know the data before IRT: Descriptives, item correlations, item
+analysis, reliability, split-half and Spearman-Brown, criterion validity
+and DIF by Mantel-Haenszel and logistic regression.
+
+- [`launch_ctt()`](https://www.okanbulut.com/mirtverse/reference/launch_ctt.md)
+  [`ctt_app()`](https://www.okanbulut.com/mirtverse/reference/launch_ctt.md)
+  : Launch the classical test theory app
+- [`ctt_report()`](https://www.okanbulut.com/mirtverse/reference/ctt_report.md)
+  : HTML report of a classical test theory analysis
+- [`ctt_data()`](https://www.okanbulut.com/mirtverse/reference/ctt_data.md)
+  : Prepare data for a classical test theory analysis
+- [`ctt_describe()`](https://www.okanbulut.com/mirtverse/reference/ctt_describe.md)
+  : Descriptive statistics for items and other variables
+- [`ctt_cor()`](https://www.okanbulut.com/mirtverse/reference/ctt_cor.md)
+  : Correlations between items
+- [`ctt_items()`](https://www.okanbulut.com/mirtverse/reference/ctt_items.md)
+  : Classical item analysis
+- [`ctt_reliability()`](https://www.okanbulut.com/mirtverse/reference/ctt_reliability.md)
+  : Reliability coefficients from classical test theory
+- [`score_band()`](https://www.okanbulut.com/mirtverse/reference/score_band.md)
+  : Score band from the standard error of measurement
+- [`split_half()`](https://www.okanbulut.com/mirtverse/reference/split_half.md)
+  : Split-half reliability
+- [`spearman_brown()`](https://www.okanbulut.com/mirtverse/reference/spearman_brown.md)
+  : Spearman-Brown prophecy formula
+- [`ctt_validity()`](https://www.okanbulut.com/mirtverse/reference/ctt_validity.md)
+  : Criterion-related validity
+- [`ctt_dif()`](https://www.okanbulut.com/mirtverse/reference/ctt_dif.md)
+  : DIF with Mantel-Haenszel and logistic regression
+- [`gg_responses()`](https://www.okanbulut.com/mirtverse/reference/gg_responses.md)
+  : Response distribution of each item
+- [`gg_cormat()`](https://www.okanbulut.com/mirtverse/reference/gg_cormat.md)
+  : Correlation heat map
+- [`gg_dd()`](https://www.okanbulut.com/mirtverse/reference/gg_dd.md) :
+  Difficulty and discrimination plot
+- [`gg_distractors()`](https://www.okanbulut.com/mirtverse/reference/gg_distractors.md)
+  : Distractor analysis plot
+- [`gg_splits()`](https://www.okanbulut.com/mirtverse/reference/gg_splits.md)
+  : Histogram of split-half reliabilities
+- [`gg_prophecy()`](https://www.okanbulut.com/mirtverse/reference/gg_prophecy.md)
+  : Spearman-Brown prophecy curve
+- [`gg_validity()`](https://www.okanbulut.com/mirtverse/reference/gg_validity.md)
+  : Scale score against a criterion
+- [`nfc`](https://www.okanbulut.com/mirtverse/reference/nfc.md) : Need
+  for Cognition: A 16-item rating scale with three criteria
+- [`nfc_key`](https://www.okanbulut.com/mirtverse/reference/nfc_key.md)
+  : Scoring direction of the Need for Cognition items
+
 ## Scripts from plain language
 
 Describe an analysis in words and get a complete, tested R script.
@@ -315,10 +365,16 @@ a knowledge graph.
   [`autoplot(`*`<mv_agent_irt>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
   [`autoplot(`*`<mv_agent_cat_check>`*`)`](https://www.okanbulut.com/mirtverse/reference/gg_agents.md)
   : Plot agent measurement results
+- [`gg_cormat()`](https://www.okanbulut.com/mirtverse/reference/gg_cormat.md)
+  : Correlation heat map
 - [`gg_coverage()`](https://www.okanbulut.com/mirtverse/reference/gg_coverage.md)
   : Draw the coverage strip
+- [`gg_dd()`](https://www.okanbulut.com/mirtverse/reference/gg_dd.md) :
+  Difficulty and discrimination plot
 - [`gg_dif()`](https://www.okanbulut.com/mirtverse/reference/gg_dif.md)
   : DIF effect sizes plot
+- [`gg_distractors()`](https://www.okanbulut.com/mirtverse/reference/gg_distractors.md)
+  : Distractor analysis plot
 - [`gg_empirical()`](https://www.okanbulut.com/mirtverse/reference/gg_empirical.md)
   : Empirical versus model-implied item curve
 - [`gg_info()`](https://www.okanbulut.com/mirtverse/reference/gg_info.md)
@@ -331,14 +387,22 @@ a knowledge graph.
   : Draw the data's evidence on a knowledge graph
 - [`gg_kt()`](https://www.okanbulut.com/mirtverse/reference/gg_kt.md) :
   Plot knowledge tracing results
+- [`gg_prophecy()`](https://www.okanbulut.com/mirtverse/reference/gg_prophecy.md)
+  : Spearman-Brown prophecy curve
 - [`gg_q3()`](https://www.okanbulut.com/mirtverse/reference/gg_q3.md) :
   Local dependence heatmap (Yen's Q3)
+- [`gg_responses()`](https://www.okanbulut.com/mirtverse/reference/gg_responses.md)
+  : Response distribution of each item
 - [`gg_scores()`](https://www.okanbulut.com/mirtverse/reference/gg_scores.md)
   : Distribution of person scores
+- [`gg_splits()`](https://www.okanbulut.com/mirtverse/reference/gg_splits.md)
+  : Histogram of split-half reliabilities
 - [`gg_standards()`](https://www.okanbulut.com/mirtverse/reference/gg_standards.md)
   : Plot standard-setting rounds or the Beuk compromise
 - [`gg_trace()`](https://www.okanbulut.com/mirtverse/reference/gg_trace.md)
   : Item characteristic (trace) curves
+- [`gg_validity()`](https://www.okanbulut.com/mirtverse/reference/gg_validity.md)
+  : Scale score against a criterion
 - [`gg_wright()`](https://www.okanbulut.com/mirtverse/reference/gg_wright.md)
   : Wright map (person-item map)
 - [`autoplot(`*`<SingleGroupClass>`*`)`](https://www.okanbulut.com/mirtverse/reference/autoplot.SingleGroupClass.md)

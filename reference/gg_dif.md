@@ -21,7 +21,12 @@ gg_dif(
 - x:
 
   an `mv_dif` object from
-  [`dif()`](https://www.okanbulut.com/mirtverse/reference/dif.md).
+  [`dif()`](https://www.okanbulut.com/mirtverse/reference/dif.md), or a
+  `ctt_dif` object from
+  [`ctt_dif()`](https://www.okanbulut.com/mirtverse/reference/ctt_dif.md).
+  For `ctt_dif`, `type = "effect"` shows the ETS delta (MH) or the
+  change in R-squared (logistic), and `type = "curves"` the mean item
+  score of each group across total-score groups.
 
 - type:
 

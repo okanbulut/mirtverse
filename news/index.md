@@ -2,6 +2,69 @@
 
 ## mirtverse (development version)
 
+- New app:
+  [`launch_ctt()`](https://www.okanbulut.com/mirtverse/reference/launch_ctt.md)
+  opens a friendly, step-by-step classical test theory app for learners
+  new to R. Nine steps (your data, explore, correlations, item analysis,
+  reliability, split-half, validity, fairness and wrap up) each explain
+  the idea, say what the result means and show the R code that ran. It
+  suggests which items to reverse, lets you leave items out, downloads
+  an HTML report
+  ([`ctt_report()`](https://www.okanbulut.com/mirtverse/reference/ctt_report.md))
+  and an R script, and hands the scored items to
+  [`launch_workbench()`](https://www.okanbulut.com/mirtverse/reference/launch_workbench.md)
+  for IRT. The teaching text lives in Markdown files that instructors
+  can replace with `options(mirtverse.ctt_teach = )`.
+
+- Classical test theory. A new family of `ctt_*()` functions covers the
+  first step with any new test, before IRT:
+  [`ctt_data()`](https://www.okanbulut.com/mirtverse/reference/ctt_data.md)
+  collects the items (scored with a key, reverse-keyed where needed),
+  criteria and groups;
+  [`ctt_describe()`](https://www.okanbulut.com/mirtverse/reference/ctt_describe.md)
+  gives descriptives and response frequencies;
+  [`ctt_cor()`](https://www.okanbulut.com/mirtverse/reference/ctt_cor.md)
+  gives Pearson, polychoric or tetrachoric correlations and finds
+  negatively correlated (reverse-worded) items;
+  [`ctt_items()`](https://www.okanbulut.com/mirtverse/reference/ctt_items.md)
+  gives difficulty, item-total and item-rest correlations, the
+  upper-lower index, alpha if dropped and the distractor analysis;
+  [`ctt_reliability()`](https://www.okanbulut.com/mirtverse/reference/ctt_reliability.md)
+  gives coefficient alpha with its confidence interval, KR-20, KR-21,
+  Guttman’s lambda 2 and 6, omega and the SEM, and
+  [`score_band()`](https://www.okanbulut.com/mirtverse/reference/score_band.md)
+  the true-score band;
+  [`split_half()`](https://www.okanbulut.com/mirtverse/reference/split_half.md)
+  splits odd-even, first-last, at random or every way;
+  [`spearman_brown()`](https://www.okanbulut.com/mirtverse/reference/spearman_brown.md)
+  predicts reliability for a new length or the length for a target;
+  [`ctt_validity()`](https://www.okanbulut.com/mirtverse/reference/ctt_validity.md)
+  gives criterion correlations, corrections for attenuation and the item
+  validity index; and
+  [`ctt_dif()`](https://www.okanbulut.com/mirtverse/reference/ctt_dif.md)
+  tests DIF with Mantel-Haenszel (with ETS classes) or logistic
+  regression (with R-squared effect sizes, for 0/1 and ordered items).
+  New plots:
+  [`gg_responses()`](https://www.okanbulut.com/mirtverse/reference/gg_responses.md),
+  [`gg_cormat()`](https://www.okanbulut.com/mirtverse/reference/gg_cormat.md),
+  [`gg_dd()`](https://www.okanbulut.com/mirtverse/reference/gg_dd.md),
+  [`gg_distractors()`](https://www.okanbulut.com/mirtverse/reference/gg_distractors.md),
+  [`gg_splits()`](https://www.okanbulut.com/mirtverse/reference/gg_splits.md),
+  [`gg_prophecy()`](https://www.okanbulut.com/mirtverse/reference/gg_prophecy.md)
+  and
+  [`gg_validity()`](https://www.okanbulut.com/mirtverse/reference/gg_validity.md);
+  [`gg_dif()`](https://www.okanbulut.com/mirtverse/reference/gg_dif.md)
+  and
+  [`interpret()`](https://www.okanbulut.com/mirtverse/reference/interpret.md)
+  work on the new results too. The results match psych, CTT and difR.
+  New article: “Classical test theory with mirtverse”.
+
+- New data: `nfc`, the 16-item Need for Cognition scale with three
+  criterion measures (1,209 adults; Grass et al., 2019,
+  <https://doi.org/10.1371/journal.pone.0220282>, data at
+  <https://osf.io/wn8xm/>), and `nfc_key`, the scoring direction of its
+  items.
+
 - Website articles brought up to date: Every page now counts twelve labs
   (some said six or ten), the course map has a two-week knowledge graph
   module (book chapters 19 and 20, Labs 11 and 12), and the glossary

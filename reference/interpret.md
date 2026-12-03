@@ -8,6 +8,24 @@ straight into a report. The rules used are documented in the Details.
 ## Usage
 
 ``` r
+# S3 method for class 'ctt_cor'
+interpret(x, ...)
+
+# S3 method for class 'ctt_items'
+interpret(x, ...)
+
+# S3 method for class 'ctt_reliability'
+interpret(x, ...)
+
+# S3 method for class 'ctt_split'
+interpret(x, ...)
+
+# S3 method for class 'ctt_validity'
+interpret(x, ...)
+
+# S3 method for class 'ctt_dif'
+interpret(x, ...)
+
 # S3 method for class 'mv_dif'
 interpret(x, ...)
 
