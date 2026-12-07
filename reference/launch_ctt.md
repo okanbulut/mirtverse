@@ -40,7 +40,8 @@ workbench opens with the scored items when the CTT app closes.
 2.  **Explore**: Response distributions and descriptive statistics.
 
 3.  **Correlations**: A heat map of polychoric, tetrachoric or Pearson
-    correlations, with help to find and reverse negatively worded items.
+    correlations, a table of the weakest and strongest item pairs, and
+    help to find and reverse negatively worded items.
 
 4.  **Item analysis**: Difficulty, discrimination, alpha if dropped and
     distractor analysis
