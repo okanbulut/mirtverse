@@ -11,6 +11,36 @@ test_that("workbench app builds and its server runs the main path", {
     expect_s4_class(rv$model, "SingleGroupClass")
     expect_match(paste(script(), collapse = "\n"), "mirt\\(data, 1, itemtype = \"2PL\"\\)")
     expect_equal(nrow(scores()), 1000)
+    th <- mirt::fscores(rv$model, method = "EAP", full.scores.SE = TRUE)
+    expect_equal(wb_score_rel(rv$model, "EAP")$empirical, unname(mirt::empirical_rxx(th)))
+    expect_match(paste(script(), collapse = "\n"), "empirical_rxx")
+  })
+})
+
+test_that("empirical reliability leaves out infinite standard errors", {
+  mod <- mirt::mirt(expand.table(LSAT7), 1, "Rasch", verbose = FALSE)
+  r <- wb_score_rel(mod, "ML")
+  expect_gt(r$dropped, 0)
+  expect_true(r$empirical > 0 && r$empirical < 1)
+  expect_equal(r$marginal, unname(mirt::marginal_rxx(mod)))
+})
+
+test_that("the pipeline tab simulates an adaptive test", {
+  skip_on_cran()
+  skip_if_not_installed("mirtCAT")
+  shiny::testServer(workbench_server(), {
+    session$setInputs(source = "example", example = names(example_datasets())[1],
+                      items = paste0("Item.", 1:5), key = "", missing = "",
+                      pipe_title = "LSAT7", pipe_model = "2PL", pipe_strict = FALSE,
+                      pipe_all = FALSE, pipe_note = "")
+    session$setInputs(cat_n = 100, cat_max = 10, cat_sem = 0.5, cat_seed = 1, cat_run = 1)
+    expect_match(rv$pipe_msg$error, "calibration first")
+    session$setInputs(pipe_run = 1)
+    session$setInputs(cat_run = 2)
+    expect_null(rv$pipe_msg$error)
+    expect_equal(cat_res()$summary$n, 100)
+    expect_lte(cat_res()$summary$mean_items, 5)
+    expect_match(paste(pipe_code(), collapse = "\n"), "simulate_cat\\(p, n = 100L")
   })
 })
 

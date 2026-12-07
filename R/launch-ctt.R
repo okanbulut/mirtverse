@@ -10,7 +10,8 @@
 #'    an answer key, criteria and groups.
 #' 2. **Explore**: Response distributions and descriptive statistics.
 #' 3. **Correlations**: A heat map of polychoric, tetrachoric or Pearson
-#'    correlations, with help to find and reverse negatively worded items.
+#'    correlations, a table of the weakest and strongest item pairs, and help
+#'    to find and reverse negatively worded items.
 #' 4. **Item analysis**: Difficulty, discrimination, alpha if dropped and
 #'    distractor analysis ([ctt_items()]).
 #' 5. **Reliability**: Alpha, KR-20, omega, the standard error of
@@ -253,6 +254,11 @@ ctt_ui <- function() {
                           c("Polychoric or tetrachoric (recommended)" = "auto", "Pearson" = "pearson",
                             "Spearman" = "spearman")),
       shiny::uiOutput("cor_plot_ui")),
+    ctt_card("Weakest and strongest pairs",
+      shiny::helpText("The item pairs with the lowest and the highest correlations, so you don't have to find them in the heat map by eye."),
+      shiny::div(class = "row",
+        shiny::div(class = "col-md-6", shiny::strong("Weakest pairs"), DT::DTOutput("cor_low")),
+        shiny::div(class = "col-md-6", shiny::strong("Strongest pairs"), DT::DTOutput("cor_high")))),
     shiny::uiOutput("reverse_help"),
     ctt_words("cor_words"),
     ctt_code_box("code_cor"))
@@ -573,6 +579,14 @@ ctt_server <- function(start = NULL) {
       ctt_plot("cor_plot", sprintf("%dpx", min(760, max(360, 140 + 30 * k))))
     })
     output$cor_plot <- shiny::renderPlot(gg_cormat(cr(), labels = ncol(x()$items) <= 25), res = 96)
+    cor_pairs <- shiny::reactive({
+      pr <- as.data.frame(tidy(cr()))
+      pr[order(pr$r), , drop = FALSE]
+    })
+    pair_dt <- function(d) DT::datatable(d, rownames = FALSE,
+      options = list(dom = "t", pageLength = 5, ordering = FALSE)) |> DT::formatRound("r", 3)
+    output$cor_low <- DT::renderDT(pair_dt(utils::head(cor_pairs(), 5)))
+    output$cor_high <- DT::renderDT(pair_dt(utils::head(cor_pairs()[rev(seq_len(nrow(cor_pairs()))), ], 5)))
     # Items split into two sets by the sign of their loading on the first
     # principal component. The data cannot tell which set is worded against
     # the trait, so the learner reads the wording and picks.
@@ -615,7 +629,9 @@ ctt_server <- function(start = NULL) {
     output$cor_words <- shiny::renderUI(ctt_interp_ui(interpret(cr())))
     output$code_cor <- shiny::renderUI(ctt_code_ui(c(
       sprintf("r <- ctt_cor(x%s)", if (input$cor_method == "auto") "" else sprintf(", \"%s\"", input$cor_method)),
-      "r", "gg_cormat(r)", "interpret(r)"), "pre_cor"))
+      "r", "gg_cormat(r)", "interpret(r)",
+      "pairs <- tidy(r)                 # one row per item pair",
+      "head(pairs[order(pairs$r), ], 5)  # the weakest pairs"), "pre_cor"))
 
     # Items ------------------------------------------------------------
     it <- shiny::reactive(ctt_items(x()))

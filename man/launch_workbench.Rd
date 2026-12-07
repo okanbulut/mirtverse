@@ -24,10 +24,12 @@ Runs the app; returns nothing useful.
 Opens a point-and-click application for a complete IRT analysis: Load and
 score data, explore items, let mirtverse pick a model or choose one
 yourself, read the plain-language interpretation, inspect item health
-cards and graphics, score examinees, analyse response times, and download
-an HTML report. The Pipeline tab runs the data through the assessment
-pipeline's intake and calibration checks (or loads a pipeline saved from
-R), shows the stage tracker, and lets you record decisions about flags.
+cards and graphics, score examinees (with the empirical reliability of the
+chosen scores), analyse response times, and download an HTML report. The
+Pipeline tab runs the data through the assessment pipeline's intake and
+calibration checks (or loads a pipeline saved from R), shows the stage
+tracker, lets you record decisions about flags and simulates an adaptive
+test from the calibrated items (\code{\link[=simulate_cat]{simulate_cat()}}, which needs mirtCAT).
 The Knowledge graph tab draws and checks a graph of concepts, prerequisites
 and items (an example or an uploaded Q-matrix) and fits the confirmatory
 model it implies to the data. The Agents tab starts an agent crew
