@@ -1,5 +1,12 @@
 # mirtverse (development version)
 
+* The apps now cover a full course without R code. The Scores tab of
+  `launch_workbench()` shows the empirical reliability of the chosen scores
+  next to the model's marginal reliability. The Pipeline tab gains an
+  Adaptive test (CAT) card that runs `simulate_cat()` on the calibrated
+  items. The Correlations step of `launch_ctt()` lists the weakest and
+  strongest item pairs, so you don't have to find them in the heat map.
+
 * Assignments that mark themselves. `assignment_data()` gives each group
   its own random subsample of a dataset, `assignment_question()` defines a
   question (a number with a tolerance, one choice, a set of answers or a

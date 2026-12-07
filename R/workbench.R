@@ -3,10 +3,12 @@
 #' Opens a point-and-click application for a complete IRT analysis: Load and
 #' score data, explore items, let mirtverse pick a model or choose one
 #' yourself, read the plain-language interpretation, inspect item health
-#' cards and graphics, score examinees, analyse response times, and download
-#' an HTML report. The Pipeline tab runs the data through the assessment
-#' pipeline's intake and calibration checks (or loads a pipeline saved from
-#' R), shows the stage tracker, and lets you record decisions about flags.
+#' cards and graphics, score examinees (with the empirical reliability of the
+#' chosen scores), analyse response times, and download an HTML report. The
+#' Pipeline tab runs the data through the assessment pipeline's intake and
+#' calibration checks (or loads a pipeline saved from R), shows the stage
+#' tracker, lets you record decisions about flags and simulates an adaptive
+#' test from the calibrated items ([simulate_cat()], which needs mirtCAT).
 #' The Knowledge graph tab draws and checks a graph of concepts, prerequisites
 #' and items (an example or an uploaded Q-matrix) and fits the confirmatory
 #' model it implies to the data. The Agents tab starts an agent crew
@@ -156,6 +158,7 @@ workbench_ui <- function() {
       card("Person scores",
            shiny::selectInput("score_method", "Scoring method", width = 300,
                               c("EAP", "MAP", "ML", "WLE")),
+           shiny::uiOutput("score_rel"),
            shiny::downloadButton("dl_scores", "Download scores (CSV)"),
            DT::DTOutput("scores")),
       card("Sum score conversion table", DT::DTOutput("conv"))),
@@ -213,6 +216,16 @@ workbench_ui <- function() {
              shiny::actionButton("pipe_override", "Override"),
              shiny::actionButton("pipe_drop", "Drop items"),
              shiny::actionButton("pipe_recal", "Recalibrate", class = "btn-primary"))),
+      card("Adaptive test (CAT)",
+           shiny::helpText("Simulate an adaptive test from the calibrated items: Each simulated person gets the most informative item for their current score, until the standard error is small enough or the item limit is reached. Needs the mirtCAT package."),
+           shiny::div(class = "d-flex gap-3 flex-wrap align-items-end",
+             shiny::numericInput("cat_n", "Simulated people", 500, min = 50, max = 5000, step = 50, width = 150),
+             shiny::numericInput("cat_max", "Most items", 20, min = 2, max = 200, step = 1, width = 120),
+             shiny::numericInput("cat_sem", "Stop at standard error", 0.4, min = 0.1, max = 1, step = 0.05, width = 170),
+             shiny::numericInput("cat_seed", "Seed", 1, min = 1, step = 1, width = 100),
+             shiny::actionButton("cat_run", "Simulate CAT", class = "btn-primary")),
+           shiny::uiOutput("cat_summary"),
+           DT::DTOutput("cat_exposure")),
       card("Pipeline code", shiny::verbatimTextOutput("pipe_code")))),
     bslib::nav_panel("9. Knowledge graph", bslib::layout_sidebar(
       sidebar = bslib::sidebar(width = 330,
@@ -417,6 +430,18 @@ workbench_server <- function(init_data = NULL, init_pipeline = NULL) {
     scores <- shiny::reactive(augment(model(), data = data.frame(row = seq_len(nrow(resp()$data))),
                                       method = input$score_method))
     output$scores <- DT::renderDT(wb_table(scores()))
+    output$score_rel <- shiny::renderUI({
+      shiny::validate(shiny::need(unidim(), "Available for unidimensional models."))
+      r <- wb_score_rel(model(), input$score_method)
+      shiny::div(class = "alert alert-info py-2",
+        shiny::strong(sprintf("Empirical reliability of the %s scores: %s. ", input$score_method,
+                              if (is.na(r$empirical)) "not available" else sprintf("%.2f", r$empirical))),
+        sprintf("Marginal reliability of the model: %s.",
+                if (is.na(r$marginal)) "not available" else sprintf("%.2f", r$marginal)),
+        if (r$dropped > 0) sprintf(" %d people with an infinite standard error (all right or all wrong) are left out.", r$dropped),
+        shiny::br(),
+        shiny::tags$small("Empirical reliability uses the scores and their standard errors; marginal reliability comes from the model alone. They are usually close."))
+    })
     output$dl_scores <- shiny::downloadHandler(
       filename = function() "mirtverse-scores.csv",
       content = function(file) utils::write.csv(scores(), file, row.names = FALSE))
@@ -490,6 +515,39 @@ workbench_server <- function(init_data = NULL, init_pipeline = NULL) {
       rv$pipe <- p
       rv$pipe_data_code <- NULL
       rv$pipe_msg <- list(info = sprintf("Loaded \"%s\".", p$title))
+    })
+    shiny::observeEvent(input$cat_run, {
+      if (is.null(rv$pipe) || is.null(rv$pipe$model)) {
+        rv$pipe_msg <- list(error = "Run intake and calibration first: The CAT needs calibrated items.")
+        return()
+      }
+      if (!requireNamespace("mirtCAT", quietly = TRUE)) {
+        rv$pipe_msg <- list(error = "The CAT simulation needs the mirtCAT package: Run install.packages(\"mirtCAT\") in R, then restart the workbench.")
+        return()
+      }
+      shiny::withProgress(message = "Simulating the adaptive test...", value = 0.5,
+        pipe_step(bquote(simulate_cat(p, n = .(as.integer(input$cat_n)), max_items = .(as.integer(input$cat_max)),
+                                      min_sem = .(input$cat_sem), seed = .(as.integer(input$cat_seed))))))
+    })
+    cat_res <- shiny::reactive({
+      f <- pipe()$forms
+      shiny::validate(shiny::need(!is.null(f) && identical(f$method, "cat"),
+                                  "Set the options above and press Simulate CAT."))
+      f
+    })
+    output$cat_summary <- shiny::renderUI({
+      s <- cat_res()$summary
+      shiny::div(class = "alert alert-info py-2 mt-2",
+        shiny::strong(sprintf("%d simulated people took %.1f items on average (out of %d in the bank). ",
+                              s$n, s$mean_items, nrow(cat_res()$exposure))),
+        sprintf("Mean standard error %.2f; %.0f%% reached the target standard error. ", s$mean_se, 100 * s$reached_sem),
+        sprintf("Error against the true scores: bias %.2f, RMSE %.2f. ", s$bias, s$rmse),
+        sprintf("The most used item went to %.0f%% of people; %.0f%% of the bank was never used.",
+                100 * s$max_exposure, 100 * s$unused))
+    })
+    output$cat_exposure <- DT::renderDT({
+      e <- as.data.frame(cat_res()$exposure)
+      wb_table(e[order(-e[[2]]), , drop = FALSE])
     })
     pipe <- shiny::reactive({
       shiny::validate(shiny::need(rv$pipe, "Run intake and calibration, or load a saved pipeline."))
@@ -661,6 +719,8 @@ workbench_server <- function(init_data = NULL, init_pipeline = NULL) {
         "# 3. Results", "interpret(mod)", "item_table(mod)", "tidy(mod)",
         "gg_wright(mod)", "gg_info(mod)", "item_card(mod, 1)", "",
         "# 4. Scores", sprintf("scores <- augment(mod, method = \"%s\")", input$score_method),
+        sprintf("th <- mirt::fscores(mod, method = \"%s\", full.scores.SE = TRUE)", input$score_method),
+        "mirt::empirical_rxx(th)     # empirical reliability of these scores",
         "write.csv(scores, \"mirtverse-scores.csv\", row.names = FALSE)",
         if (!is.null(rv$rt_code)) c("", "# 5. Response times", rv$rt_code), "",
         "# Report", sprintf("mv_report(%s, file = \"mirtverse-report.html\")",
@@ -702,6 +762,23 @@ wb_pipe_eval <- function(expr, vars) {
     })
   err <- if (inherits(value, "error")) conditionMessage(value)
   list(value = if (is.null(err)) value, error = err, warnings = warns)
+}
+
+# Empirical reliability of a scoring method (and the model's marginal
+# reliability), for the Scores tab. People with an infinite standard error
+# (ML scores for all-right or all-wrong patterns) are left out.
+wb_score_rel <- function(mod, method = "EAP") {
+  th <- tryCatch(mirt::fscores(mod, method = method, full.scores.SE = TRUE, verbose = FALSE),
+                 error = function(e) NULL)
+  emp <- NA_real_; dropped <- 0L
+  if (!is.null(th)) {
+    ok <- stats::complete.cases(th) & apply(is.finite(th), 1, all)
+    dropped <- sum(!ok)
+    if (sum(ok) > 2) emp <- tryCatch(unname(mirt::empirical_rxx(th[ok, , drop = FALSE])),
+                                     error = function(e) NA_real_)
+  }
+  marg <- tryCatch(unname(mirt::marginal_rxx(mod)), error = function(e) NA_real_)
+  list(empirical = emp, marginal = marg, dropped = dropped)
 }
 
 # The stage tracker: one row per stage with its status and open flags.

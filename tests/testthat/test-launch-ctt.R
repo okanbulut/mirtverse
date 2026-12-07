@@ -19,6 +19,11 @@ test_that("the CTT app builds and its steps compute", {
     session$setInputs(reverse = rev)
     expect_null(sides())
     expect_equal(round(sp()$r, 3), 0.807)
+    # the pair tables match the correlation matrix
+    m <- cr()$matrix; m[upper.tri(m, diag = TRUE)] <- NA
+    expect_equal(cor_pairs()$r[1], min(m, na.rm = TRUE))
+    expect_equal(cor_pairs()$r[nrow(cor_pairs())], max(m, na.rm = TRUE))
+    expect_equal(nrow(cor_pairs()), choose(16, 2))
     expect_equal(relc(), c(0.791, 0.817, 0.783))
     session$setInputs(leave_out = "nfc01")
     expect_equal(ncol(x()$items), 15)

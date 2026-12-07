@@ -32,7 +32,8 @@ steps are:
 an answer key, criteria and groups.
 \item \strong{Explore}: Response distributions and descriptive statistics.
 \item \strong{Correlations}: A heat map of polychoric, tetrachoric or Pearson
-correlations, with help to find and reverse negatively worded items.
+correlations, a table of the weakest and strongest item pairs, and help
+to find and reverse negatively worded items.
 \item \strong{Item analysis}: Difficulty, discrimination, alpha if dropped and
 distractor analysis (\code{\link[=ctt_items]{ctt_items()}}).
 \item \strong{Reliability}: Alpha, KR-20, omega, the standard error of
