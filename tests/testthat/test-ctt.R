@@ -111,6 +111,12 @@ test_that("criterion validity and correction for attenuation", {
   iv <- v$ivi[v$ivi$criterion == "action_orientation", ]
   expect_equal(round(iv$ivi[iv$item == "nfc05"], 2), 0.06)
   expect_error(ctt_validity(ctt_data(Science)), "criterion")
+  # unknown reliabilities stay NA; the others are still corrected
+  v2 <- ctt_validity(nfc_x(), rel_criteria = c(NA, 0.817, NA))
+  expect_equal(is.na(v2$table$corrected), c(TRUE, FALSE, TRUE))
+  expect_equal(v2$table$corrected[2], v$table$corrected[2])
+  expect_true(any(grepl("criterion, the correlation would be", unlist(interpret(v2)), fixed = TRUE)))
+  expect_error(ctt_validity(nfc_x(), rel_criteria = c(1.2, NA, NA)), "at most 1")
 })
 
 test_that("Mantel-Haenszel matches difR", {

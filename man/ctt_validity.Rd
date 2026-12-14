@@ -23,7 +23,8 @@ ctt_validity(
 \item{rel_scale}{reliability of the scale. Defaults to coefficient alpha.}
 
 \item{rel_criteria}{optional reliabilities of the criteria, one per
-criterion, for the correction for attenuation.}
+criterion, for the correction for attenuation. Use \code{NA} for a criterion
+whose reliability is unknown: Its corrected correlation is then \code{NA}.}
 
 \item{conf}{confidence level.}
 }

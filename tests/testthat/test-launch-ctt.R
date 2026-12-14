@@ -11,7 +11,7 @@ test_that("the CTT app builds and its steps compute", {
                       missing = "", reverse = character(), leave_out = character(),
                       cor_method = "auto", split_type = "odd-even", split_seed = 2022,
                       sb_target = 0.9, sb_items = 8, band_score = 80, crit = "self_control",
-                      rel_crit = "0.791, 0.817, 0.783")
+                      rel_crit_1 = 0.791, rel_crit_2 = 0.817, rel_crit_3 = 0.783)
     expect_equal(x()$n, 1209)
     # the two sets are the positively and negatively worded items
     rev <- names(nfc_key)[nfc_key == -1]
@@ -25,6 +25,12 @@ test_that("the CTT app builds and its steps compute", {
     expect_equal(cor_pairs()$r[nrow(cor_pairs())], max(m, na.rm = TRUE))
     expect_equal(nrow(cor_pairs()), choose(16, 2))
     expect_equal(relc(), c(0.791, 0.817, 0.783))
+    # one reliability alone corrects only that criterion
+    session$setInputs(rel_crit_1 = NA, rel_crit_3 = NA)
+    expect_equal(relc(), c(NA, 0.817, NA))
+    expect_equal(sum(!is.na(vd()$table$corrected)), 1)
+    expect_false(is.na(vd()$table$corrected[2]))
+    session$setInputs(rel_crit_1 = 0.791, rel_crit_3 = 0.783)
     session$setInputs(leave_out = "nfc01")
     expect_equal(ncol(x()$items), 15)
     session$setInputs(leave_out = character(), dif_group = "sex", dif_ref = "Female",

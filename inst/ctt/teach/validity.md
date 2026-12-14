@@ -15,5 +15,6 @@ Criterion correlations are only one part of validity. Content, response
 processes, internal structure and the consequences of using the scores
 matter too.
 <!-- try -->
-Enter the reliabilities of the criteria (for the example data: .79, .82 and
-.78). How much do the corrected correlations change?
+Each criterion has its own reliability box (for the example data: .79, .82
+and .78). Change one value at a time: How much does its corrected correlation
+change? Empty a box to drop the correction for that criterion.
