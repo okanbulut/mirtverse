@@ -118,10 +118,13 @@ interpret.ctt_validity <- function(x, ...) {
     t$criterion[i], fmt(t$r[i]), round(100 * x$conf), fmt(t$lower[i]), fmt(t$upper[i]),
     if (t$p.value[i] < .001) "< .001" else paste("=", fmt_p(t$p.value[i])), size(t$r[i])), character(1))
   out <- list(`Validity coefficients` = obs)
-  if (!all(is.na(t$corrected)))
+  tc <- t[!is.na(t$corrected), , drop = FALSE]
+  if (nrow(tc))
     out$`Correction for attenuation` <- c(
-      sprintf("Corrected for measurement error in both the scale and the criteria, the correlations would be %s.",
-              paste(sprintf("%s with %s", fmt(t$corrected), t$criterion), collapse = ", ")),
+      sprintf("Corrected for measurement error in both the scale and the %s, the %s %s.",
+              if (nrow(tc) == 1) "criterion" else "criteria",
+              if (nrow(tc) == 1) "correlation would be" else "correlations would be",
+              paste(sprintf("%s with %s", fmt(tc$corrected), tc$criterion), collapse = ", ")),
       "The corrected values show how strongly the traits are related; the observed values show how well the scores predict in practice.")
   iv <- as.data.frame(x$ivi)
   low <- iv[order(iv$ivi), ][seq_len(min(2, nrow(iv))), ]

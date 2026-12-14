@@ -369,7 +369,7 @@ ctt_nums <- function(s) {
 
 ctt_vec <- function(x) {
   if (!length(x)) return("NULL")
-  if (is.numeric(x)) return(sprintf("c(%s)", paste(format(x), collapse = ", ")))
+  if (is.numeric(x)) return(sprintf("c(%s)", paste(trimws(format(x)), collapse = ", ")))
   code_names(x)
 }
 
@@ -565,6 +565,7 @@ ctt_server <- function(start = NULL) {
     }, res = 96)
     output$desc_table <- DT::renderDT({
       t <- as.data.frame(desc()$items)
+      names(t)[names(t) == "variable"] <- "item"
       keep <- intersect(c("item", "n", "mean", "sd", "median", "min", "max", "skew", "kurtosis", "missing"),
                         names(t))
       ctt_dt(t[keep], digits = 2)
@@ -752,24 +753,37 @@ ctt_server <- function(start = NULL) {
           shiny::div(class = "mt-2", shiny::actionButton("to_data", "Go to Your data",
                                                          class = "btn-outline-primary btn-sm"))))
       shiny::tagList(
-        ctt_card("Choose a criterion",
-          bslib::layout_columns(col_widths = bslib::breakpoints(sm = 12, md = c(5, 7)),
-            shiny::selectInput("crit", "Criterion", crit_ok()),
-            shiny::textInput("rel_crit", "Reliability of each criterion (optional)", width = "100%",
-                             value = if (identical(input$source, "example") && identical(input$example, "nfc") &&
-                                         identical(crit_ok(), ex$nfc$criteria)) "0.791, 0.817, 0.783" else "",
-                             placeholder = sprintf("%d values, e.g. .80", length(crit_ok()))))),
+        ctt_card("Reliability of each criterion (optional)",
+          shiny::p(class = "text-muted small mb-2",
+            "Enter the reliability of any criterion to see its corrected correlation. ",
+            "Leave a box empty to skip that criterion."),
+          do.call(bslib::layout_columns, c(
+            list(col_widths = bslib::breakpoints(sm = 12, md = 4)),
+            lapply(seq_along(crit_ok()), function(j)
+              shiny::numericInput(paste0("rel_crit_", j), crit_ok()[j],
+                                  value = rel_default()[j], min = 0.01, max = 1, step = 0.01))))),
         ctt_card("Validity coefficients", DT::DTOutput("valid_table")),
         bslib::layout_columns(col_widths = bslib::breakpoints(sm = 12, lg = c(6, 6)),
-          ctt_card("Score and criterion", ctt_plot("valid_plot", "340px")),
+          ctt_card("Score and criterion", shiny::selectInput("crit", "Criterion to plot", crit_ok()),
+                   ctt_plot("valid_plot", "340px")),
           ctt_card("Item validity index", shiny::uiOutput("ivi_ui"))),
         ctt_words("valid_words"))
     })
     shiny::observeEvent(input$to_data, go("data"))
     shiny::observeEvent(input$to_data2, go("data"))
+    # NFC example: Reliabilities of its three criteria, filled in for the student
+    rel_default <- shiny::reactive({
+      nfc <- identical(input$source, "example") && identical(input$example, "nfc") &&
+        identical(crit_ok(), ex$nfc$criteria)
+      if (nfc) c(0.791, 0.817, 0.783) else rep(NA_real_, length(crit_ok()))
+    })
+    # One reliability per criterion; empty or out-of-range boxes are NA (no correction)
     relc <- shiny::reactive({
-      v <- ctt_nums(input$rel_crit)
-      if (length(v) == length(crit_ok()) && all(v > 0 & v <= 1)) v
+      v <- vapply(seq_along(crit_ok()), function(j) {
+        r <- suppressWarnings(as.numeric(input[[paste0("rel_crit_", j)]]))
+        if (length(r) == 1 && !is.na(r) && r > 0 && r <= 1) r else NA_real_
+      }, numeric(1))
+      if (any(!is.na(v))) v
     })
     vd <- shiny::reactive({
       shiny::req(length(crit_ok()))

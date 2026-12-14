@@ -1,5 +1,12 @@
 # mirtverse (development version)
 
+* `launch_ctt()` fixes: The descriptive statistics table in the Explore
+  step shows the item names again. The Validity step has one reliability
+  box per criterion, so a reliability entered for one criterion corrects
+  that criterion's correlation; the "Criterion to plot" menu now sits with
+  the plots it controls. `ctt_validity()` accepts `NA` in `rel_criteria`
+  for criteria with unknown reliability.
+
 * The apps now cover a full course without R code. The Scores tab of
   `launch_workbench()` shows the empirical reliability of the chosen scores
   next to the model's marginal reliability. The Pipeline tab gains an

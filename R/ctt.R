@@ -569,7 +569,8 @@ spearman_brown <- function(rel, k = NULL, target = NULL, items = NULL) {
 #' @param score `"sum"` or `"mean"` of the items.
 #' @param rel_scale reliability of the scale. Defaults to coefficient alpha.
 #' @param rel_criteria optional reliabilities of the criteria, one per
-#'   criterion, for the correction for attenuation.
+#'   criterion, for the correction for attenuation. Use `NA` for a criterion
+#'   whose reliability is unknown: Its corrected correlation is then `NA`.
 #' @param conf confidence level.
 #' @return An object of class `ctt_validity` with `table` (a tibble:
 #'   `criterion`, `n`, `r`, `lower`, `upper`, `p.value`, `corrected`), `ivi`
@@ -595,7 +596,9 @@ ctt_validity <- function(x, criteria = NULL, score = c("sum", "mean"), rel_scale
   if (!ncol(crit)) stop("No numeric criterion columns; set them with ctt_data(criteria = ).",
                         call. = FALSE)
   if (!is.null(rel_criteria) && length(rel_criteria) != ncol(crit))
-    stop("`rel_criteria` needs one reliability per criterion.", call. = FALSE)
+    stop("`rel_criteria` needs one reliability per criterion (use NA for unknown ones).", call. = FALSE)
+  if (!is.null(rel_criteria) && any(rel_criteria <= 0 | rel_criteria > 1, na.rm = TRUE))
+    stop("Each value of `rel_criteria` must be above 0 and at most 1.", call. = FALSE)
   s <- if (score == "sum") rowSums(x$items) else rowMeans(x$items)
   if (is.null(rel_scale)) rel_scale <- ctt_reliability(x)$alpha
   tab <- do.call(rbind, lapply(seq_along(crit), function(j) {
